@@ -594,7 +594,7 @@
               <button type="button" class="btn" id="addTierBtn">+ Add Tier</button>
             </div>
             <div class="ot-row-head">
-              <span>OT Category</span>
+              <span>Overtime Categories</span>
               <span>Hours</span>
               <span>Rate (×)</span>
               <span style="text-align:right;">Pay</span>
@@ -1230,6 +1230,22 @@ calcValueEl.style.fontSize = len > 16 ? "1.35rem" : len > 11 ? "1.75rem" : "2.2r
     });
     updateCalcUI();
     renderStdHistory();
+    <div class="form-grid">
+  <div class="field">
+    <label for="currency">Currency</label>
+    <select id="currency">…</select>
+  </div>
+
+  <div class="field">
+    <label for="monthInput">Month</label>
+    <input type="month" id="monthInput" />
+  </div>
+
+  <div class="field">
+    <label for="payBasis">Pay Basis</label>
+    <select id="payBasis">…</select>
+  </div>
+</div>
   </script>
 </body>
 </html>
