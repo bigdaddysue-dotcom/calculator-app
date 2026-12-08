@@ -1,40 +1,75 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Simple Calculator</title>
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-  <main class="calculator" aria-label="Calculator">
-    <div class="display" id="display" aria-live="polite">0</div>
-    <div class="keys">
-      <button class="key key-action" data-action="clear">C</button>
-      <button class="key key-action" data-action="sign">±</button>
-      <button class="key key-action" data-action="percent">%</button>
-      <button class="key key-operator" data-value="/">÷</button>
+return;
+      }
+      stdHistoryListEl.innerHTML = stdHistory
+        .map(
+          (item, i) => 
+          <button type="button" class="calc-hist-item" data-hist="${i}">
+            <div style="font-size:0.75rem;color:var(--text-muted);">${item.expr}</div>
+            <div style="font-weight:700;">${formatDisplayNumber(item.result)}</div>
+          </button>
+        
+        )
+        .join("");
+    }
 
-      <button class="key" data-value="7">7</button>
-      <button class="key" data-value="8">8</button>
-      <button class="key" data-value="9">9</button>
-      <button class="key key-operator" data-value="*">×</button>
+    stdHistoryListEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-hist]");
+      if (!btn) return;
+      const item = stdHistory[Number(btn.dataset.hist)];
+      stdState.current = item.result;
+      stdState.resetNext = false;
+      stdState.error = false;
+      updateCalcUI();
+    });
 
-      <button class="key" data-value="4">4</button>
-      <button class="key" data-value="5">5</button>
-      <button class="key" data-value="6">6</button>
-      <button class="key key-operator" data-value="-">−</button>
+    document.getElementById("clearStdHistoryBtn").addEventListener("click", () => {
+      stdHistory = [];
+      localStorage.removeItem("paycalc_std_history");
+      renderStdHistory();
+    });
 
-      <button class="key" data-value="1">1</button>
-      <button class="key" data-value="2">2</button>
-      <button class="key" data-value="3">3</button>
-      <button class="key key-operator" data-value="+">+</button>
+    // Keyboard support for Standard Calculator
+    document.addEventListener("keydown", (e) => {
+      if (activeView !== "std-view") return;
+      if (["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
 
-      <button class="key key-zero" data-value="0">0</button>
-      <button class="key" data-value=".">.</button>
-      <button class="key key-equals" data-action="equals">=</button>
-    </div>
-  </main>
-  <script src="script.js"></script>
+      let selector = null;
+      if (/^[0-9]$/.test(e.key)) {
+        inputDigit(e.key);
+        selector = [data-digit="${e.key}"];
+      } else if (e.key === ".") {
+        inputDecimal();
+        selector = [data-action="decimal"];
+      } else if (["+", "-", "*", "/"].includes(e.key)) {
+        e.preventDefault();
+        inputOperator(e.key);
+        selector = [data-op="${e.key}"];
+      } else if (e.key === "Enter" || e.key === "=") {
+        e.preventDefault();
+        inputEquals();
+        selector = [data-action="equals"];
+      } else if (e.key === "Backspace") {
+        handleCalcAction("backspace");
+        selector = [data-action="backspace"];
+      } else if (e.key === "Escape") {
+        handleCalcAction("clear");
+        selector = [data-action="clear"];
+      } else if (e.key === "%") {
+        handleCalcAction("percent");
+        selector = [data-action="percent"];
+      }
+
+      if (selector) {
+        const keyEl = document.querySelector(selector);
+        if (keyEl) {
+          keyEl.classList.add("pressed");
+          setTimeout(() => keyEl.classList.remove("pressed"), 110);
+        }
+      }
+    });
+
+    updateCalcUI();
+    renderStdHistory();
+  </script>
 </body>
 </html>
