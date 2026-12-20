@@ -4,6 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PayCalc — OT, Salary &amp; Standard Calculator</title>
+  <!-- Prevent theme flash: apply stored theme before body renders -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("paycalc_theme") ||
+          (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) { /* storage unavailable — default theme applies */ }
+    })();
+  </script>
   <style>
     :root {
       --bg: #f3f5f9;
@@ -46,11 +56,7 @@
       --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
@@ -61,198 +67,105 @@
       transition: background 0.2s ease, color 0.2s ease;
     }
 
-    .app-shell {
-      max-width: 960px;
-      margin: 0 auto;
+    .app-shell { max-width: 960px; margin: 0 auto; }
+
+    button { font-family: inherit; }
+
+    button:focus-visible,
+    .tab-btn:focus-visible,
+    .icon-btn:focus-visible,
+    .btn:focus-visible,
+    .key:focus-visible,
+    .remove-btn:focus-visible,
+    .calc-hist-item:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+    input:focus-visible,
+    select:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
+      border-color: var(--primary);
     }
 
-    /* Header */
     .topbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 20px;
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 12px; margin-bottom: 20px;
     }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
+    .brand { display: flex; align-items: center; gap: 10px; }
     .brand-badge {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: var(--primary);
-      color: #fff;
-      display: grid;
-      place-items: center;
-      font-weight: 700;
-      font-size: 1rem;
+      width: 38px; height: 38px; border-radius: 10px;
+      background: var(--primary); color: #fff;
+      display: grid; place-items: center; font-weight: 700; font-size: 1rem;
     }
-
-    .brand h1 {
-      font-size: 1.2rem;
-      line-height: 1.2;
-    }
-
-    .brand p {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    .controls {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
+    .brand h1 { font-size: 1.2rem; line-height: 1.2; }
+    .brand p { font-size: 0.8rem; color: var(--text-muted); }
+    .controls { display: flex; align-items: center; gap: 10px; }
     .mode-tabs {
-      display: inline-flex;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 4px;
-      gap: 4px;
+      display: inline-flex; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 12px;
+      padding: 4px; gap: 4px;
     }
-
     .tab-btn {
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      touch-action: manipulation;
+      border: none; background: transparent; color: var(--text-muted);
+      padding: 8px 14px; border-radius: 8px; font-size: 0.88rem;
+      font-weight: 600; cursor: pointer; touch-action: manipulation;
       transition: all 0.15s ease;
     }
-
-    .tab-btn.active {
-      background: var(--primary);
-      color: #fff;
-    }
-
+    .tab-btn.active { background: var(--primary); color: #fff; }
     .icon-btn {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      height: 40px;
-      padding: 0 12px;
-      border-radius: 10px;
-      font-size: 0.9rem;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--text); height: 40px; padding: 0 12px;
+      border-radius: 10px; font-size: 0.9rem; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
       touch-action: manipulation;
     }
+    .icon-btn:hover { border-color: var(--primary); }
 
-    .icon-btn:hover {
-      border-color: var(--primary);
-    }
+    .view { display: none; }
+    .view.active { display: block; }
 
-    /* Views */
-    .view {
-      display: none;
-    }
-
-    .view.active {
-      display: block;
-    }
-
-    /* OT Calculator Layout */
     .ot-grid {
-      display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      gap: 20px;
-      align-items: start;
+      display: grid; grid-template-columns: 1.35fr 1fr;
+      gap: 20px; align-items: start;
     }
-
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px;
       box-shadow: var(--shadow);
     }
-
-    .card + .card {
-      margin-top: 16px;
-    }
-
+    .card + .card { margin-top: 16px; }
     .card-title {
-      font-size: 1rem;
-      font-weight: 700;
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      font-size: 1rem; font-weight: 700; margin-bottom: 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
-
     .form-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
     }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .field.full {
-      grid-column: 1 / -1;
-    }
-
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
     label {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--text-muted);
+      font-size: 0.8rem; font-weight: 600; color: var(--text-muted);
     }
-
     input[type="number"],
     input[type="text"],
+    input[type="month"],
+    input[type="date"],
     select {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: var(--surface-alt);
-      color: var(--text);
-      font-size: 0.95rem;
-      outline: none;
+      width: 100%; padding: 10px 12px; border: 1px solid var(--border);
+      border-radius: 10px; background: var(--surface-alt); color: var(--text);
+      font-size: 0.95rem; outline: none;
       transition: border-color 0.15s ease;
     }
-
-    input:focus,
-    select:focus {
-      border-color: var(--primary);
-    }
+    input:focus, select:focus { border-color: var(--primary); }
 
     .hourly-pill {
-      margin-top: 14px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: var(--primary-soft);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.9rem;
+      margin-top: 14px; padding: 12px 14px; border-radius: 12px;
+      background: var(--primary-soft); display: flex;
+      justify-content: space-between; align-items: center; font-size: 0.9rem;
     }
+    .hourly-pill strong { font-size: 1.05rem; color: var(--primary); }
 
-    .hourly-pill strong {
-      font-size: 1.05rem;
-      color: var(--primary);
-    }
-
-    /* OT Rows */
     .ot-row-head,
     .ot-row {
       display: grid;
@@ -260,329 +173,227 @@
       gap: 8px;
       align-items: center;
     }
-
     .ot-row-head {
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-bottom: 8px;
-      padding: 0 2px;
+      font-size: 0.75rem; font-weight: 600; color: var(--text-muted);
+      margin-bottom: 8px; padding: 0 2px;
     }
+    .ot-list { display: flex; flex-direction: column; gap: 10px; }
 
-    .ot-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+    .ot-cell { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .ot-label {
+      display: none; font-size: 0.72rem; font-weight: 600;
+      color: var(--text-muted);
     }
+    .ot-cell-remove { align-items: flex-end; }
 
     .ot-row .row-sub {
-      font-size: 0.88rem;
-      font-weight: 600;
-      text-align: right;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      font-size: 0.88rem; font-weight: 600; text-align: right;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      padding: 10px 0;
     }
 
     .remove-btn {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: transparent;
-      color: var(--text-muted);
-      cursor: pointer;
-      font-size: 1rem;
-      display: grid;
-      place-items: center;
-      touch-action: manipulation;
+      width: 30px; height: 30px; border-radius: 8px;
+      border: 1px solid var(--border); background: transparent;
+      color: var(--text-muted); cursor: pointer; font-size: 1rem;
+      display: grid; place-items: center; touch-action: manipulation;
     }
-
     .remove-btn:hover {
-      background: var(--danger-soft);
-      color: var(--danger);
-      border-color: var(--danger);
+      background: var(--danger-soft); color: var(--danger); border-color: var(--danger);
     }
+    .remove-btn:disabled { opacity: 0.25; cursor: not-allowed; }
 
-    .remove-btn:disabled {
-      opacity: 0.25;
-      cursor: not-allowed;
-    }
-
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 14px;
-    }
-
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
     .btn {
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--text);
-      padding: 9px 14px;
-      border-radius: 10px;
-      font-size: 0.86rem;
-      font-weight: 600;
-      cursor: pointer;
-      touch-action: manipulation;
-      transition: all 0.15s ease;
+      border: 1px solid var(--border); background: var(--surface-alt);
+      color: var(--text); padding: 9px 14px; border-radius: 10px;
+      font-size: 0.86rem; font-weight: 600; cursor: pointer;
+      touch-action: manipulation; transition: all 0.15s ease;
     }
+    .btn:hover { border-color: var(--primary); }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-danger { color: var(--danger); }
 
-    .btn:hover {
-      border-color: var(--primary);
+    .dashboard-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 12px;
     }
-
-    .btn-primary {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
+    .dashboard-head .card-title { margin: 0; }
+    .live-label {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.7rem; font-weight: 700; color: var(--accent);
+      background: var(--primary-soft); padding: 5px 8px; border-radius: 999px;
     }
-
-    .btn-primary:hover {
-      background: var(--primary-hover);
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+    .net-hero {
+      padding: 18px; border-radius: 15px;
+      background: linear-gradient(135deg, #0f766e, #115e59);
+      color: #fff; margin-bottom: 12px; position: relative; overflow: hidden;
     }
-
-    .btn-danger {
-      color: var(--danger);
+    .net-hero:after {
+      content: ""; position: absolute; width: 145px; height: 145px;
+      border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 50%;
+      right: -42px; top: -62px;
+      box-shadow: 0 0 0 18px rgba(255, 255, 255, 0.05), 0 0 0 38px rgba(255, 255, 255, 0.035);
     }
-
-    .pay-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}.pay-kpi{background:var(--surface-alt);border:1px solid var(--border);border-radius:12px;padding:12px;min-width:0}.pay-kpi span{display:block;color:var(--text-muted);font-size:.75rem;margin-bottom:5px}.pay-kpi strong{display:block;font-size:1rem;overflow-wrap:anywhere}.feature-note{color:var(--text-muted);font-size:.78rem;margin-top:8px;line-height:1.45}
-    /* Summary Card */
-    .total-box {
-      padding: 16px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, var(--primary), #1e40af);
-      color: #fff;
-      margin-bottom: 16px;
+    .net-hero-label { font-size: 0.8rem; opacity: 0.9; }
+    .net-hero-amount {
+      font-size: 2rem; font-weight: 850; letter-spacing: -0.035em;
+      margin: 5px 0; overflow-wrap: anywhere; position: relative; z-index: 1;
     }
-
-    .total-box .label {
-      font-size: 0.82rem;
-      opacity: 0.9;
+    .net-hero-sub { font-size: 0.76rem; opacity: 0.88; }
+    .gross-strip {
+      display: flex; justify-content: space-between; gap: 10px;
+      padding: 11px 13px; border: 1px solid var(--border);
+      background: var(--surface-alt); border-radius: 11px;
+      margin-bottom: 14px; font-size: 0.82rem;
     }
-
-    .total-box .amount {
-      font-size: 1.9rem;
-      font-weight: 800;
-      margin: 4px 0;
-      word-break: break-word;
+    .gross-strip span { color: var(--text-muted); }
+    .pay-kpis {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px; margin: 12px 0;
     }
-
-    .total-box .sub {
-      font-size: 0.82rem;
-      opacity: 0.9;
+    .pay-kpi {
+      background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px; min-width: 0;
     }
+    .pay-kpi span { display: block; color: var(--text-muted); font-size: 0.72rem; margin-bottom: 5px; }
+    .pay-kpi strong { display: block; font-size: 1rem; overflow-wrap: anywhere; }
+    .pay-kpi small { display: block; color: var(--text-muted); font-size: 0.68rem; margin-top: 4px; }
+    .pay-composition { margin: 14px 0 16px; }
+    .composition-head {
+      display: flex; justify-content: space-between; gap: 10px;
+      font-size: 0.75rem; margin-bottom: 7px;
+    }
+    .composition-head span:last-child { color: var(--text-muted); }
+    .composition-bar {
+      height: 9px; border-radius: 999px; background: var(--border);
+      overflow: hidden; display: flex;
+    }
+    .composition-base { background: #2563eb; width: 0; }
+    .composition-ot { background: #0d9488; width: 0; }
+    .composition-other { background: #a78bfa; width: 0; }
+    .composition-legend {
+      display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px;
+      font-size: 0.68rem; color: var(--text-muted);
+    }
+    .legend-dot {
+      display: inline-block; width: 7px; height: 7px;
+      border-radius: 50%; margin-right: 4px;
+    }
+    .feature-note { color: var(--text-muted); font-size: 0.74rem; margin-top: 10px; line-height: 1.45; }
+    .attendance-panel {
+      margin-top: 16px; padding: 13px; border: 1px solid var(--border);
+      border-radius: 12px; background: var(--surface-alt);
+    }
+    .attendance-heading, .attendance-entry, .history-actions {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; flex-wrap: wrap;
+    }
+    .attendance-entry { margin: 10px 0; }
+    .attendance-entry input { flex: 1; min-width: 130px; }
+    .attendance-entry select { flex: 1; min-width: 130px; }
+    .attendance-list { display: grid; gap: 6px; margin: 8px 0; }
+    .attendance-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; padding: 8px 10px; border: 1px solid var(--border);
+      border-radius: 8px; background: var(--surface);
+    }
+    .attendance-row small, .muted-note { color: var(--text-muted); font-size: 0.72rem; }
+    .attendance-row button {
+      border: 0; background: transparent; color: var(--danger);
+      cursor: pointer; font-size: 1.1rem;
+    }
+    .history-actions { justify-content: flex-end; }
 
     .breakdown-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 14px;
+      display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px;
     }
-
     .breakdown-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 10px;
-      font-size: 0.9rem;
-      padding-bottom: 8px;
+      display: flex; justify-content: space-between; align-items: baseline;
+      gap: 10px; font-size: 0.9rem; padding-bottom: 8px;
       border-bottom: 1px dashed var(--border);
     }
-
-    .breakdown-item:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
+    .breakdown-item:last-child { border-bottom: none; padding-bottom: 0; }
     .breakdown-item .meta {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      display: block;
+      font-size: 0.78rem; color: var(--text-muted); display: block;
     }
+    .breakdown-item .val { font-weight: 700; white-space: nowrap; }
 
-    .breakdown-item .val {
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    /* History */
     .history-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      max-height: 240px;
-      overflow-y: auto;
+      display: flex; flex-direction: column; gap: 8px;
+      max-height: 240px; overflow-y: auto;
     }
-
     .history-item {
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      font-size: 0.84rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
+      padding: 10px 12px; border-radius: 10px;
+      background: var(--surface-alt); border: 1px solid var(--border);
+      font-size: 0.84rem; display: flex; justify-content: space-between;
+      align-items: center; gap: 10px;
     }
-
     .history-item small {
-      display: block;
-      color: var(--text-muted);
-      font-size: 0.75rem;
+      display: block; color: var(--text-muted); font-size: 0.75rem;
     }
+    .empty-note { color: var(--text-muted); font-size: 0.85rem; }
 
-    .empty-note {
-      color: var(--text-muted);
-      font-size: 0.85rem;
-    }
-
-    /* Standard Calculator */
-    .std-wrap {
-      max-width: 400px;
-      margin: 0 auto;
-    }
-
+    .std-wrap { max-width: 400px; margin: 0 auto; }
     .calc-display {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 16px;
-      text-align: right;
-      margin-bottom: 14px;
-      cursor: pointer;
-      position: relative;
+      background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px 16px; text-align: right;
+      margin-bottom: 14px; cursor: pointer; position: relative;
       user-select: none;
     }
-
-    .calc-display:hover {
-      border-color: var(--primary);
-    }
-
+    .calc-display:hover { border-color: var(--primary); }
     .calc-expr {
-      min-height: 20px;
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      overflow-x: auto;
-      white-space: nowrap;
+      min-height: 20px; font-size: 0.88rem; color: var(--text-muted);
+      overflow-x: auto; white-space: nowrap;
     }
-
     .calc-value {
-      font-size: 2.2rem;
-      font-weight: 700;
-      line-height: 1.25;
-      overflow-x: auto;
-      white-space: nowrap;
+      font-size: 2.2rem; font-weight: 700; line-height: 1.25;
+      overflow-x: auto; white-space: nowrap;
     }
-
     .copy-badge {
-      position: absolute;
-      top: 8px;
-      left: 10px;
-      font-size: 0.72rem;
-      color: var(--primary);
-      opacity: 0;
-      transition: opacity 0.15s ease;
+      position: absolute; top: 8px; left: 10px; font-size: 0.72rem;
+      color: var(--primary); opacity: 0; transition: opacity 0.15s ease;
     }
-
-    .copy-badge.show {
-      opacity: 1;
-    }
-
+    .copy-badge.show { opacity: 1; }
     .calc-keys {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
     }
-
     .key {
-      height: 58px;
-      border: none;
-      border-radius: 12px;
-      background: var(--key-bg);
-      color: var(--text);
-      font-size: 1.2rem;
-      font-weight: 600;
-      cursor: pointer;
+      height: 58px; border: none; border-radius: 12px;
+      background: var(--key-bg); color: var(--text);
+      font-size: 1.2rem; font-weight: 600; cursor: pointer;
       touch-action: manipulation;
       transition: transform 0.06s ease, background 0.12s ease;
     }
-
-    .key:hover {
-      background: var(--key-hover);
-    }
-
-    .key:active,
-    .key.pressed {
-      transform: scale(0.95);
-      filter: brightness(0.94);
-    }
-
-    .key.op {
-      background: var(--key-op);
-      color: var(--key-op-text);
-    }
-
-    .key.fn {
-      color: var(--text-muted);
-    }
-
-    .key.eq {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    .key.eq:hover {
-      background: var(--primary-hover);
-    }
+    .key:hover { background: var(--key-hover); }
+    .key:active, .key.pressed { transform: scale(0.95); filter: brightness(0.94); }
+    .key.op { background: var(--key-op); color: var(--key-op-text); }
+    .key.fn { color: var(--text-muted); }
+    .key.eq { background: var(--primary); color: #fff; }
+    .key.eq:hover { background: var(--primary-hover); }
 
     .calc-hist-item {
-      width: 100%;
-      text-align: right;
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--text);
-      border-radius: 10px;
-      padding: 8px 12px;
-      cursor: pointer;
+      width: 100%; text-align: right; border: 1px solid var(--border);
+      background: var(--surface-alt); color: var(--text);
+      border-radius: 10px; padding: 8px 12px; cursor: pointer;
+      font-family: inherit;
     }
-
-    .calc-hist-item:hover {
-      border-color: var(--primary);
-    }
+    .calc-hist-item:hover { border-color: var(--primary); }
 
     .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
+      position: fixed; bottom: 20px; left: 50%;
       transform: translateX(-50%) translateY(20px);
-      background: #0f172a;
-      color: #fff;
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-size: 0.86rem;
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.2s ease;
-      z-index: 50;
+      background: #0f172a; color: #fff; padding: 10px 16px;
+      border-radius: 999px; font-size: 0.86rem; opacity: 0;
+      pointer-events: none; transition: all 0.2s ease; z-index: 50;
     }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     @media (max-width: 780px) {
-      .ot-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .ot-row-head {
-        display: none;
-      }
-
+      .ot-grid { grid-template-columns: 1fr; }
+      .ot-row-head { display: none; }
       .ot-row {
         grid-template-columns: 1fr 1fr;
         padding: 10px;
@@ -590,14 +401,15 @@
         border-radius: 12px;
         background: var(--surface-alt);
       }
+      .ot-cell-name { grid-column: 1 / -1; }
+      .ot-label { display: block; }
+      .ot-row .row-sub { text-align: left; padding: 0; }
+    }
 
-      .ot-row .ot-name {
-        grid-column: 1 / -1;
-      }
-
-      .ot-row .row-sub {
-        text-align: left;
-      }
+    @media (max-width: 560px) {
+      .net-hero-amount { font-size: 1.65rem; }
+      .pay-kpi { padding: 10px; }
+      .pay-kpi strong { font-size: 0.9rem; }
     }
   </style>
 </head>
@@ -614,15 +426,14 @@
 
       <div class="controls">
         <div class="mode-tabs" role="tablist" aria-label="Calculator Mode">
-          <button type="button" class="tab-btn active" data-view="ot-view" role="tab" aria-selected="true">OT &amp; Salary</button>
-          <button type="button" class="tab-btn" data-view="std-view" role="tab" aria-selected="false">Standard</button>
+          <button type="button" class="tab-btn active" data-view="ot-view" role="tab" aria-selected="true" aria-controls="ot-view">OT &amp; Salary</button>
+          <button type="button" class="tab-btn" data-view="std-view" role="tab" aria-selected="false" aria-controls="std-view">Standard</button>
         </div>
         <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
       </div>
     </header>
 
-    <!-- OT & SALARY VIEW -->
-    <main id="ot-view" class="view active">
+    <main id="ot-view" class="view active" role="tabpanel">
       <div class="ot-grid">
         <div>
           <section class="card">
@@ -630,6 +441,22 @@
               <span>1. Base Salary &amp; Schedule</span>
             </div>
             <div class="form-grid">
+              <div class="field">
+                <label for="employeeName">Employee Name</label>
+                <input type="text" id="employeeName" maxlength="80" placeholder="Employee full name" />
+              </div>
+              <div class="field">
+                <label for="employeeId">Employee ID (Optional)</label>
+                <input type="text" id="employeeId" maxlength="40" placeholder="e.g. EMP-001" />
+              </div>
+              <div class="field">
+                <label for="companyName">Company Name (Optional)</label>
+                <input type="text" id="companyName" maxlength="100" placeholder="Company / employer" />
+              </div>
+              <div class="field">
+                <label for="payPeriod">Pay Period</label>
+                <input type="month" id="payPeriod" />
+              </div>
               <div class="field">
                 <label for="currency">Currency</label>
                 <select id="currency">
@@ -682,6 +509,27 @@
               </div>
             </div>
 
+            <div class="attendance-panel">
+              <div class="attendance-heading">
+                <strong>Attendance Calendar</strong>
+                <span class="muted-note">Record days for this pay period</span>
+              </div>
+              <div class="attendance-entry">
+                <input type="date" id="attendanceDate" aria-label="Attendance date" />
+                <select id="attendanceStatus" aria-label="Attendance status">
+                  <option value="present">Present</option>
+                  <option value="paid-leave">Paid leave</option>
+                  <option value="unpaid-absence">Unpaid absence</option>
+                  <option value="holiday">Holiday</option>
+                </select>
+                <button type="button" class="btn" id="addAttendanceBtn">Add Day</button>
+              </div>
+              <div id="attendanceList" class="attendance-list">
+                <p class="empty-note">No attendance days recorded.</p>
+              </div>
+              <small class="muted-note">Unpaid absence entries automatically update the unpaid absence days field when attendance is being used. Paid leave and holidays do not reduce base pay.</small>
+            </div>
+
             <div class="hourly-pill">
               <span>Calculated Base Hourly Rate</span>
               <strong id="hourlyRateDisplay">$4.81 / hr</strong>
@@ -716,28 +564,51 @@
 
         <div>
           <section class="card">
-            <div class="card-title"><span>Pay Summary</span></div>
-
-            <div class="total-box">
-              <div class="label">Estimated Total Gross Pay</div>
-              <div class="amount" id="grossTotalDisplay">$1,000.00</div>
-              <div class="sub" id="totalOtHoursDisplay">Total OT: 0 hrs ($0.00)</div>
+            <div class="dashboard-head">
+              <div class="card-title"><span>Salary Dashboard</span></div>
+              <span class="live-label"><i class="live-dot"></i> LIVE ESTIMATE</span>
             </div>
-
+            <div class="net-hero">
+              <div class="net-hero-label">Estimated Net Take-Home</div>
+              <div class="net-hero-amount" id="kpiNetHero">—</div>
+              <div class="net-hero-sub">After estimated tax deduction</div>
+            </div>
+            <div class="gross-strip">
+              <span>Total Gross Pay</span>
+              <strong id="grossTotalDisplay">$1,000.00</strong>
+            </div>
             <div class="pay-kpis" aria-label="Salary dashboard">
-              <div class="pay-kpi"><span>Base Salary</span><strong id="kpiBasePay">—</strong></div>
-              <div class="pay-kpi"><span>Overtime Earnings</span><strong id="kpiOtPay">—</strong></div>
-              <div class="pay-kpi"><span>Tax Deduction</span><strong id="kpiTax">—</strong></div>
-              <div class="pay-kpi"><span>Net Take-Home</span><strong id="kpiNet">—</strong></div>
+              <div class="pay-kpi"><span>Base Salary</span><strong id="kpiBasePay">—</strong><small>After unpaid absence</small></div>
+              <div class="pay-kpi"><span>Overtime Earnings</span><strong id="kpiOtPay">—</strong><small id="kpiOtHours">0 OT hours</small></div>
+              <div class="pay-kpi"><span>Tax Deduction</span><strong id="kpiTax">—</strong><small id="kpiTaxRate">0% estimated rate</small></div>
+              <div class="pay-kpi"><span>Bonus / Allowance</span><strong id="kpiAllowance">—</strong><small>Additional earnings</small></div>
             </div>
-            <div class="breakdown-list" id="breakdownList"></div>
-            <p class="feature-note">Estimates only. Confirm applicable tax rules and payroll deductions with your employer or local authority.</p>
+            <div class="pay-composition">
+              <div class="composition-head"><strong>Gross Pay Composition</strong><span id="compositionTotal">—</span></div>
+              <div class="composition-bar" role="img" aria-label="Breakdown of gross salary">
+                <div class="composition-base" id="compositionBase"></div>
+                <div class="composition-ot" id="compositionOt"></div>
+                <div class="composition-other" id="compositionOther"></div>
+              </div>
+              <div class="composition-legend">
+                <span><i class="legend-dot" style="background:#2563eb"></i>Base pay</span>
+                <span><i class="legend-dot" style="background:#0d9488"></i>Overtime</span>
+                <span><i class="legend-dot" style="background:#a78bfa"></i>Allowance</span>
+              </div>
+            </div>
+            <div class="breakdown-list" id="breakdownList" aria-live="polite"></div>
+            <p class="feature-note">Estimates only. Tax is calculated using the manual rate entered above, not an automatic tax assessment.</p>
           </section>
 
           <section class="card">
             <div class="card-title">
               <span>Saved Calculations</span>
-              <button type="button" class="btn" id="clearOtHistoryBtn">Clear</button>
+              <div class="history-actions">
+                <button type="button" class="btn" id="backupDataBtn">Backup</button>
+                <button type="button" class="btn" id="restoreDataBtn">Restore</button>
+                <button type="button" class="btn" id="clearOtHistoryBtn">Clear</button>
+                <input type="file" id="restoreDataFile" accept="application/json,.json" hidden />
+              </div>
             </div>
             <div class="history-list" id="otHistoryList">
               <p class="empty-note">No saved OT calculations yet.</p>
@@ -747,8 +618,7 @@
       </div>
     </main>
 
-    <!-- STANDARD CALCULATOR VIEW -->
-    <section id="std-view" class="view">
+    <section id="std-view" class="view" role="tabpanel">
       <div class="std-wrap">
         <div class="card">
           <div class="calc-display" id="calcDisplay" title="Click to copy result">
@@ -801,6 +671,68 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
+    /* ================= SHARED UTILITIES ================= */
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/[&<>"']/g, (ch) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+      }[ch]));
+    }
+
+    function debounce(fn, ms = 150) {
+      let timer;
+      return function (...args) {
+        clearTimeout(timer);
+        timer = setTimeout(() => fn.apply(this, args), ms);
+      };
+    }
+
+    function confirmAction(message) {
+      return window.confirm(message);
+    }
+
+    const toastEl = document.getElementById("toast");
+    let toastTimer;
+    function showToast(msg) {
+      if (!toastEl) return;
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2000);
+    }
+
+    const safeStorage = {
+      get(key, fallback = null) {
+        try {
+          const raw = localStorage.getItem(key);
+          if (raw === null) return fallback;
+          return JSON.parse(raw);
+        } catch { return fallback; }
+      },
+      getString(key, fallback = null) {
+        try { return localStorage.getItem(key) ?? fallback; }
+        catch { return fallback; }
+      },
+      set(key, value) {
+        try { localStorage.setItem(key, JSON.stringify(value)); return true; }
+        catch { showToast("Could not save — storage unavailable"); return false; }
+      },
+      setString(key, value) {
+        try { localStorage.setItem(key, value); return true; }
+        catch { showToast("Could not save — storage unavailable"); return false; }
+      },
+      remove(key) { try { localStorage.removeItem(key); } catch { /* ignore */ } },
+    };
+
+    function readStoredArray(key) {
+      const v = safeStorage.get(key, []);
+      return Array.isArray(v) ? v : [];
+    }
+
+    function readStoredObject(key) {
+      const v = safeStorage.get(key, {});
+      return v && typeof v === "object" && !Array.isArray(v) ? v : {};
+    }
+
     /* ================= THEME & TABS ================= */
     const root = document.documentElement;
     const themeToggle = document.getElementById("themeToggle");
@@ -808,41 +740,34 @@
     function applyTheme(theme) {
       root.setAttribute("data-theme", theme);
       themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
-      localStorage.setItem("paycalc_theme", theme);
+      safeStorage.setString("paycalc_theme", theme);
     }
 
-    const savedTheme =
-      localStorage.getItem("paycalc_theme") ||
-      (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-    applyTheme(savedTheme);
-
-    themeToggle.addEventListener("click", () => {
-      applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
-    });
+    function initTheme() {
+      const savedTheme = safeStorage.getString("paycalc_theme") ||
+        (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      applyTheme(savedTheme);
+      themeToggle.addEventListener("click", () => {
+        applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+      });
+    }
 
     const tabBtns = document.querySelectorAll(".tab-btn");
     const views = document.querySelectorAll(".view");
     let activeView = "ot-view";
 
-    tabBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        activeView = btn.dataset.view;
-        tabBtns.forEach((b) => {
-          const isCurrent = b === btn;
-          b.classList.toggle("active", isCurrent);
-          b.setAttribute("aria-selected", String(isCurrent));
+    function initTabs() {
+      tabBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeView = btn.dataset.view;
+          tabBtns.forEach((b) => {
+            const isCurrent = b === btn;
+            b.classList.toggle("active", isCurrent);
+            b.setAttribute("aria-selected", String(isCurrent));
+          });
+          views.forEach((v) => v.classList.toggle("active", v.id === activeView));
         });
-        views.forEach((v) => v.classList.toggle("active", v.id === activeView));
       });
-    });
-
-    const toastEl = document.getElementById("toast");
-    let toastTimer;
-    function showToast(msg) {
-      toastEl.textContent = msg;
-      toastEl.classList.add("show");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2000);
     }
 
     /* ================= OT & SALARY CALCULATOR ================= */
@@ -861,12 +786,68 @@
       { id: "night_hol", name: "Night + Holiday OT", hours: 0, rate: 2.5, locked: true },
     ];
 
-    let otTiers = DEFAULT_TIERS.map((t) => ({ ...t }));
-    function readStoredArray(key) {
-      try { const value = JSON.parse(localStorage.getItem(key) || "[]"); return Array.isArray(value) ? value : []; }
-      catch { return []; }
+    const ATTENDANCE_LABELS = {
+      present: "Present",
+      "paid-leave": "Paid leave",
+      "unpaid-absence": "Unpaid absence",
+      holiday: "Holiday",
+    };
+
+    function normalizeTier(t, i) {
+      return {
+        id: t && t.id ? String(t.id) : `tier_${i}_${Date.now()}`,
+        name: t && t.name != null ? String(t.name) : "Custom OT",
+        hours: Math.max(0, Number(t && t.hours) || 0),
+        rate: Math.max(0, Number(t && t.rate) || 1),
+        locked: Boolean(t && t.locked),
+      };
     }
-    let otHistory = readStoredArray("paycalc_ot_history");
+
+    function normalizeOtHistory(arr) {
+      return arr
+        .filter((h) => h && typeof h === "object")
+        .slice(0, 100)
+        .map((h) => ({
+          gross: String(h.gross ?? ""),
+          detail: String(h.detail ?? ""),
+          time: String(h.time ?? ""),
+          employee: String(h.employee ?? ""),
+          employeeId: String(h.employeeId ?? ""),
+          company: String(h.company ?? ""),
+          period: String(h.period ?? ""),
+        }));
+    }
+
+    function normalizeStdHistory(arr) {
+      return arr
+        .filter((h) => h && typeof h === "object" && h.expr != null && h.result != null)
+        .slice(0, 20)
+        .map((h) => ({ expr: String(h.expr), result: String(h.result) }));
+    }
+
+    function normalizeAttendance(arr) {
+      return arr
+        .filter((e) => e && typeof e === "object"
+          && typeof e.date === "string" && e.date
+          && e.status && ATTENDANCE_LABELS[e.status])
+        .map((e) => ({
+          date: e.date,
+          status: e.status,
+          statusLabel: e.statusLabel || ATTENDANCE_LABELS[e.status],
+        }));
+    }
+
+    let otTiers = DEFAULT_TIERS.map((t) => ({ ...t }));
+    let otHistory = normalizeOtHistory(readStoredArray("paycalc_ot_history"));
+    let attendanceEntries = normalizeAttendance(readStoredArray("paycalc_attendance"));
+
+    const savedProfile = readStoredObject("paycalc_employee_profile");
+    const savedTiers = readStoredArray("paycalc_ot_tiers");
+    if (savedTiers.length) {
+      otTiers = savedTiers.map(normalizeTier);
+    }
+
+    let unpaidSource = null;
 
     const currencyEl = document.getElementById("currency");
     const payBasisEl = document.getElementById("payBasis");
@@ -876,12 +857,72 @@
     const hoursPerDayEl = document.getElementById("hoursPerDay");
     const unpaidAbsenceDaysEl = document.getElementById("unpaidAbsenceDays");
     const allowanceInputEl = document.getElementById("allowanceInput");
+    const taxRateEl = document.getElementById("taxRateInput");
     const hourlyRateDisplayEl = document.getElementById("hourlyRateDisplay");
     const otListEl = document.getElementById("otList");
     const grossTotalDisplayEl = document.getElementById("grossTotalDisplay");
-    const totalOtHoursDisplayEl = document.getElementById("totalOtHoursDisplay");
     const breakdownListEl = document.getElementById("breakdownList");
     const otHistoryListEl = document.getElementById("otHistoryList");
+    const attendanceListEl = document.getElementById("attendanceList");
+    const employeeNameEl = document.getElementById("employeeName");
+    const employeeIdEl = document.getElementById("employeeId");
+    const companyNameEl = document.getElementById("companyName");
+    const payPeriodEl = document.getElementById("payPeriod");
+
+    employeeNameEl.value = savedProfile.name || "";
+    employeeIdEl.value = savedProfile.id || "";
+    companyNameEl.value = savedProfile.company || "";
+    payPeriodEl.value = savedProfile.period || new Date().toISOString().slice(0, 7);
+
+    const DRAFT_KEY = "paycalc_draft";
+
+    function saveDraft() {
+      safeStorage.set(DRAFT_KEY, {
+        currency: currencyEl.value,
+        payBasis: payBasisEl.value,
+        salary: salaryInputEl.value,
+        workDays: workDaysEl.value,
+        hoursPerDay: hoursPerDayEl.value,
+        unpaidAbsenceDays: unpaidAbsenceDaysEl.value,
+        allowance: allowanceInputEl.value,
+        taxRate: taxRateEl.value,
+      });
+    }
+
+    function setSelectValue(el, val) {
+      if (!el || !val) return;
+      if ([...el.options].some((o) => o.value === val)) el.value = val;
+    }
+
+    function loadDraft() {
+      const d = safeStorage.get(DRAFT_KEY);
+      if (!d || typeof d !== "object") return;
+      setSelectValue(currencyEl, d.currency);
+      setSelectValue(payBasisEl, d.payBasis);
+      if (d.salary != null) salaryInputEl.value = d.salary;
+      if (d.workDays != null) workDaysEl.value = d.workDays;
+      if (d.hoursPerDay != null) hoursPerDayEl.value = d.hoursPerDay;
+      if (d.unpaidAbsenceDays != null) unpaidAbsenceDaysEl.value = d.unpaidAbsenceDays;
+      if (d.allowance != null) allowanceInputEl.value = d.allowance;
+      if (d.taxRate != null) taxRateEl.value = d.taxRate;
+    }
+
+    function saveEmployeeProfile() {
+      safeStorage.set("paycalc_employee_profile", {
+        name: employeeNameEl.value,
+        id: employeeIdEl.value,
+        company: companyNameEl.value,
+        period: payPeriodEl.value,
+      });
+    }
+
+    [employeeNameEl, employeeIdEl, companyNameEl].forEach((el) =>
+      el.addEventListener("input", saveEmployeeProfile)
+    );
+    payPeriodEl.addEventListener("input", () => {
+      saveEmployeeProfile();
+      renderAttendance();
+    });
 
     function formatMoney(amount, currencyCode = currencyEl.value) {
       const cfg = CURRENCY_MAP[currencyCode] || CURRENCY_MAP.USD;
@@ -898,18 +939,111 @@
       return Number.isFinite(n) && n >= 0 ? n : 0;
     }
 
+    /* ---------- Attendance ---------- */
+    function persistAttendance() {
+      safeStorage.set("paycalc_attendance", attendanceEntries);
+    }
+
+    function renderAttendance() {
+      const selectedPeriod = payPeriodEl.value;
+      const visible = selectedPeriod
+        ? attendanceEntries.filter((e) => e.date && e.date.startsWith(selectedPeriod))
+        : attendanceEntries.slice();
+
+      if (!visible.length) {
+        attendanceListEl.innerHTML =
+          `<p class="empty-note">No attendance days recorded for this period.</p>`;
+      } else {
+        visible.sort((a, b) => a.date.localeCompare(b.date));
+        attendanceListEl.innerHTML = visible
+          .map((entry) => {
+            const originalIndex = attendanceEntries.indexOf(entry);
+            return `
+              <div class="attendance-row">
+                <span><strong>${escapeHtml(entry.date)}</strong><br><small>${escapeHtml(entry.statusLabel)}</small></span>
+                <button type="button" data-attendance-remove="${originalIndex}" aria-label="Remove attendance entry">×</button>
+              </div>`;
+          })
+          .join("");
+      }
+
+      if (visible.length > 0) {
+        const derived = visible.filter((e) => e.status === "unpaid-absence").length;
+        if (unpaidAbsenceDaysEl.value !== String(derived)) {
+          unpaidAbsenceDaysEl.value = String(derived);
+          saveDraft();
+        }
+        unpaidSource = "attendance";
+      } else if (unpaidSource === "attendance") {
+        if (unpaidAbsenceDaysEl.value !== "0") {
+          unpaidAbsenceDaysEl.value = "0";
+          saveDraft();
+        }
+      }
+
+      recalculateOt();
+    }
+
+    function initAttendance() {
+      document.getElementById("addAttendanceBtn").addEventListener("click", () => {
+        const date = document.getElementById("attendanceDate").value;
+        const status = document.getElementById("attendanceStatus").value;
+        if (!date) { showToast("Choose an attendance date first"); return; }
+        if (attendanceEntries.some((e) => e.date === date)) {
+          showToast("That date is already recorded"); return;
+        }
+        attendanceEntries.push({
+          date,
+          status,
+          statusLabel: ATTENDANCE_LABELS[status],
+        });
+        persistAttendance();
+        renderAttendance();
+        showToast("Attendance day added");
+      });
+
+      attendanceListEl.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-attendance-remove]");
+        if (!btn) return;
+        const idx = Number(btn.dataset.attendanceRemove);
+        if (!Number.isInteger(idx) || idx < 0 || idx >= attendanceEntries.length) return;
+        attendanceEntries.splice(idx, 1);
+        persistAttendance();
+        renderAttendance();
+      });
+    }
+
+    /* ---------- OT rows ---------- */
     function renderOtRows() {
+      if (!otTiers.length) {
+        otTiers = DEFAULT_TIERS.map((t) => ({ ...t }));
+      }
+      safeStorage.set("paycalc_ot_tiers", otTiers);
       otListEl.innerHTML = "";
       otTiers.forEach((tier, idx) => {
         const row = document.createElement("div");
         row.className = "ot-row";
         row.dataset.index = idx;
         row.innerHTML = `
-          <input type="text" class="ot-name" data-field="name" value="${tier.name.replace(/"/g, "&quot;")}" aria-label="OT Category Name" />
-          <input type="number" min="0" step="0.5" data-field="hours" value="${tier.hours}" aria-label="OT Hours" />
-          <input type="number" min="0" step="0.1" data-field="rate" value="${tier.rate}" aria-label="OT Multiplier" />
-          <div class="row-sub" data-subtotal="${idx}">${formatMoney(0)}</div>
-          <button type="button" class="remove-btn" data-remove="${idx}" ${tier.locked ? "disabled" : ""} aria-label="Remove tier">×</button>
+          <div class="ot-cell ot-cell-name">
+            <span class="ot-label">OT Category</span>
+            <input type="text" class="ot-name" data-field="name" value="${escapeHtml(tier.name)}" aria-label="OT Category Name" />
+          </div>
+          <div class="ot-cell">
+            <span class="ot-label">Hours</span>
+            <input type="number" min="0" step="0.5" data-field="hours" value="${tier.hours}" aria-label="OT Hours" />
+          </div>
+          <div class="ot-cell">
+            <span class="ot-label">Rate (×)</span>
+            <input type="number" min="0" step="0.1" data-field="rate" value="${tier.rate}" aria-label="OT Multiplier" />
+          </div>
+          <div class="ot-cell">
+            <span class="ot-label">Pay</span>
+            <div class="row-sub" data-subtotal="${idx}">${formatMoney(0)}</div>
+          </div>
+          <div class="ot-cell ot-cell-remove">
+            <button type="button" class="remove-btn" data-remove="${idx}" ${tier.locked ? "disabled" : ""} aria-label="Remove tier">×</button>
+          </div>
         `;
         otListEl.appendChild(row);
       });
@@ -925,7 +1059,7 @@
       const unpaidAbsenceDays = Math.min(workDays, numVal(unpaidAbsenceDaysEl));
       const payableDays = Math.max(0, workDays - unpaidAbsenceDays);
       const allowance = numVal(allowanceInputEl);
-      const taxRate = Math.min(100, numVal(document.getElementById("taxRateInput")));
+      const taxRate = Math.min(100, numVal(taxRateEl));
 
       let baseHourly = 0;
       let basePay = 0;
@@ -962,21 +1096,9 @@
       const netPay = gross - taxAmount;
 
       return {
-        currency,
-        basis,
-        baseHourly,
-        basePay,
-        baseNote,
-        allowance,
-        unpaidAbsenceDays,
-        payableDays,
-        items,
-        totalOtHours,
-        totalOtPay,
-        gross,
-        taxRate,
-        taxAmount,
-        netPay,
+        currency, basis, baseHourly, basePay, baseNote,
+        allowance, unpaidAbsenceDays, payableDays,
+        items, totalOtHours, totalOtPay, gross, taxRate, taxAmount, netPay,
       };
     }
 
@@ -991,11 +1113,22 @@
       const state = computeOtState();
       hourlyRateDisplayEl.textContent = `${formatMoney(state.baseHourly, state.currency)} / hr`;
       grossTotalDisplayEl.textContent = formatMoney(state.gross, state.currency);
+      document.getElementById("kpiNetHero").textContent = formatMoney(state.netPay, state.currency);
       document.getElementById("kpiBasePay").textContent = formatMoney(state.basePay, state.currency);
       document.getElementById("kpiOtPay").textContent = formatMoney(state.totalOtPay, state.currency);
       document.getElementById("kpiTax").textContent = formatMoney(state.taxAmount, state.currency);
-      document.getElementById("kpiNet").textContent = formatMoney(state.netPay, state.currency);
-      totalOtHoursDisplayEl.textContent = `Total OT: ${state.totalOtHours} hrs (${formatMoney(state.totalOtPay, state.currency)})`;
+      document.getElementById("kpiAllowance").textContent = formatMoney(state.allowance, state.currency);
+      document.getElementById("kpiOtHours").textContent = `${state.totalOtHours} OT hours`;
+      document.getElementById("kpiTaxRate").textContent = `${state.taxRate.toFixed(2)}% estimated rate`;
+      document.getElementById("compositionTotal").textContent = formatMoney(state.gross, state.currency);
+
+      const grossForBar = Math.max(0, state.gross);
+      const basePct = grossForBar ? (Math.max(0, state.basePay) / grossForBar) * 100 : 0;
+      const otPct = grossForBar ? (Math.max(0, state.totalOtPay) / grossForBar) * 100 : 0;
+      const allowancePct = grossForBar ? (Math.max(0, state.allowance) / grossForBar) * 100 : 0;
+      document.getElementById("compositionBase").style.width = `${basePct}%`;
+      document.getElementById("compositionOt").style.width = `${otPct}%`;
+      document.getElementById("compositionOther").style.width = `${allowancePct}%`;
 
       state.items.forEach((item, idx) => {
         const subEl = otListEl.querySelector(`[data-subtotal="${idx}"]`);
@@ -1004,7 +1137,7 @@
 
       const rowsHtml = [
         `<div class="breakdown-item">
-          <div>Base Pay<span class="meta">${state.baseNote}</span></div>
+          <div>Base Pay<span class="meta">${escapeHtml(state.baseNote)}</span></div>
           <div class="val">${formatMoney(state.basePay, state.currency)}</div>
         </div>`,
       ];
@@ -1013,7 +1146,7 @@
         if (item.hours > 0) {
           rowsHtml.push(`
             <div class="breakdown-item">
-              <div>${item.name}<span class="meta">${item.hours} hrs × ${item.rate}× (${formatMoney(state.baseHourly * item.rate, state.currency)}/hr)</span></div>
+              <div>${escapeHtml(item.name)}<span class="meta">${item.hours} hrs × ${item.rate}× (${formatMoney(state.baseHourly * item.rate, state.currency)}/hr)</span></div>
               <div class="val">${formatMoney(item.pay, state.currency)}</div>
             </div>
           `);
@@ -1024,12 +1157,7 @@
         rowsHtml.push(`<div class="breakdown-item"><div>Unpaid Absence<span class="meta">${state.unpaidAbsenceDays} day(s) deducted from base pay</span></div><div class="val">${state.payableDays} payable days</div></div>`);
       }
       if (state.allowance > 0) {
-        rowsHtml.push(`
-          <div class="breakdown-item">
-            <div>Bonus / Allowance</div>
-            <div class="val">${formatMoney(state.allowance, state.currency)}</div>
-          </div>
-        `);
+        rowsHtml.push(`<div class="breakdown-item"><div>Bonus / Allowance</div><div class="val">${formatMoney(state.allowance, state.currency)}</div></div>`);
       }
 
       rowsHtml.push(`
@@ -1050,9 +1178,21 @@
       breakdownListEl.innerHTML = rowsHtml.join("");
     }
 
-    [currencyEl, payBasisEl, salaryInputEl, workDaysEl, hoursPerDayEl, unpaidAbsenceDaysEl, allowanceInputEl, document.getElementById("taxRateInput")].forEach((el) => {
-      el.addEventListener("input", recalculateOt);
-      el.addEventListener("change", recalculateOt);
+    const debouncedRecalc = debounce(recalculateOt, 100);
+    const debouncedSaveDraft = debounce(saveDraft, 300);
+
+    [currencyEl, payBasisEl, salaryInputEl, workDaysEl, hoursPerDayEl,
+      unpaidAbsenceDaysEl, allowanceInputEl, taxRateEl].forEach((el) => {
+      el.addEventListener("input", () => {
+        if (el === unpaidAbsenceDaysEl) unpaidSource = "manual";
+        debouncedRecalc();
+        debouncedSaveDraft();
+      });
+      el.addEventListener("change", () => {
+        if (el === unpaidAbsenceDaysEl) unpaidSource = "manual";
+        recalculateOt();
+        saveDraft();
+      });
     });
 
     otListEl.addEventListener("input", (e) => {
@@ -1060,139 +1200,314 @@
       if (!row) return;
       const idx = Number(row.dataset.index);
       const field = e.target.dataset.field;
+      if (!otTiers[idx]) return;
       if (field === "name") {
         otTiers[idx].name = e.target.value;
       } else if (field === "hours" || field === "rate") {
         otTiers[idx][field] = parseFloat(e.target.value) || 0;
       }
+      safeStorage.set("paycalc_ot_tiers", otTiers);
       recalculateOt();
     });
 
     otListEl.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-remove]");
       if (!btn || btn.disabled) return;
-      otTiers.splice(Number(btn.dataset.remove), 1);
+      const idx = Number(btn.dataset.remove);
+      if (!Number.isInteger(idx) || !otTiers[idx]) return;
+      otTiers.splice(idx, 1);
       renderOtRows();
     });
 
-    document.getElementById("addTierBtn").addEventListener("click", () => {
-      otTiers.push({
-        id: `custom_${Date.now()}`,
-        name: `Custom OT ${otTiers.length - 3}`,
-        hours: 0,
-        rate: 2.0,
-        locked: false,
-      });
-      renderOtRows();
-    });
-
-    document.getElementById("resetOtBtn").addEventListener("click", () => {
-      currencyEl.value = "USD";
-      payBasisEl.value = "monthly";
-      salaryInputEl.value = "1000";
-      workDaysEl.value = "26";
-      hoursPerDayEl.value = "8";
-      unpaidAbsenceDaysEl.value = "0";
-      allowanceInputEl.value = "0";
-      document.getElementById("taxRateInput").value = "0";
-      otTiers = DEFAULT_TIERS.map((t) => ({ ...t }));
-      renderOtRows();
-      showToast("OT calculator reset");
-    });
-
-    document.getElementById("copyOtBtn").addEventListener("click", async () => {
-      const s = computeOtState();
-      const lines = [
-        `PayCalc OT Summary (${s.currency})`,
-        `Base Pay: ${formatMoney(s.basePay, s.currency)} (${s.baseNote})`,
-        `Unpaid Absence Days: ${s.unpaidAbsenceDays}`,
-        `Hourly Rate: ${formatMoney(s.baseHourly, s.currency)}/hr`,
-        ...s.items
-          .filter((i) => i.hours > 0)
-          .map((i) => `- ${i.name}: ${i.hours}h × ${i.rate}× = ${formatMoney(i.pay, s.currency)}`),
-        ...(s.allowance > 0 ? [`Bonus/Allowance: ${formatMoney(s.allowance, s.currency)}`] : []),
-        `Total OT: ${s.totalOtHours}h (${formatMoney(s.totalOtPay, s.currency)})`,
-        `Total Gross Pay: ${formatMoney(s.gross, s.currency)}`,
-        `Estimated Tax (${s.taxRate.toFixed(2)}%): ${formatMoney(s.taxAmount, s.currency)}`,
-        `Estimated Net Pay: ${formatMoney(s.netPay, s.currency)}`,
-      ];
-      try {
-        await navigator.clipboard.writeText(lines.join("\n"));
-        showToast("Summary copied to clipboard");
-      } catch {
-        showToast("Copy failed — clipboard blocked");
-      }
-    });
-
-    function escapeHtml(value) {
-      return String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
-    }
+    /* ---------- History ---------- */
     function renderOtHistory() {
       if (!otHistory.length) {
         otHistoryListEl.innerHTML = `<p class="empty-note">No saved OT calculations yet.</p>`;
         return;
       }
       otHistoryListEl.innerHTML = otHistory
-        .map(
-          (h) => `
+        .map((h) => `
           <div class="history-item">
             <div>
               <strong>${escapeHtml(h.gross)}</strong>
               <small>${escapeHtml(h.detail)}</small>
             </div>
             <small>${escapeHtml(h.time)}</small>
-          </div>
-        `
-        )
+          </div>`)
         .join("");
     }
 
-    document.getElementById("saveOtBtn").addEventListener("click", () => {
-      const s = computeOtState();
-      otHistory.unshift({
-        gross: formatMoney(s.gross, s.currency),
-        detail: `Net ${formatMoney(s.netPay, s.currency)} · Tax ${s.taxRate.toFixed(2)}% (${formatMoney(s.taxAmount, s.currency)}) · Base ${formatMoney(s.basePay, s.currency)} + OT ${s.totalOtHours}h (${formatMoney(s.totalOtPay, s.currency)})`,
-        time: new Date().toLocaleDateString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }),
+    /* ---------- OT action buttons ---------- */
+    function initOtActions() {
+      document.getElementById("addTierBtn").addEventListener("click", () => {
+        otTiers.push({
+          id: `custom_${Date.now()}`,
+          name: `Custom OT ${otTiers.length - 3}`,
+          hours: 0,
+          rate: 2.0,
+          locked: false,
+        });
+        renderOtRows();
       });
-      otHistory = otHistory.slice(0, 15);
-      localStorage.setItem("paycalc_ot_history", JSON.stringify(otHistory));
-      renderOtHistory();
-      showToast("Saved to history");
-    });
 
-    document.getElementById("clearOtHistoryBtn").addEventListener("click", () => {
-      otHistory = [];
-      localStorage.removeItem("paycalc_ot_history");
-      renderOtHistory();
-    });
+      document.getElementById("resetOtBtn").addEventListener("click", () => {
+        const hasOt = otTiers.some((t) => (Number(t.hours) || 0) > 0);
+        if (hasOt && !confirmAction("Reset the OT calculator? Current hours and salary fields will be cleared.")) return;
+        currencyEl.value = "USD";
+        payBasisEl.value = "monthly";
+        salaryInputEl.value = "1000";
+        workDaysEl.value = "26";
+        hoursPerDayEl.value = "8";
+        unpaidAbsenceDaysEl.value = "0";
+        allowanceInputEl.value = "0";
+        taxRateEl.value = "0";
+        unpaidSource = null;
+        otTiers = DEFAULT_TIERS.map((t) => ({ ...t }));
+        saveDraft();
+        renderOtRows();
+        renderAttendance();
+        showToast("OT calculator reset");
+      });
+
+      document.getElementById("copyOtBtn").addEventListener("click", async () => {
+        const s = computeOtState();
+        const lines = [
+          `PayCalc OT Summary (${s.currency})`,
+          `Employee: ${employeeNameEl.value || "Not specified"}`,
+          `Employee ID: ${employeeIdEl.value || "Not specified"}`,
+          `Company: ${companyNameEl.value || "Not specified"}`,
+          `Pay Period: ${payPeriodEl.value || "Not specified"}`,
+          `Base Pay: ${formatMoney(s.basePay, s.currency)} (${s.baseNote})`,
+          `Unpaid Absence Days: ${s.unpaidAbsenceDays}`,
+          `Hourly Rate: ${formatMoney(s.baseHourly, s.currency)}/hr`,
+          ...s.items.filter((i) => i.hours > 0)
+            .map((i) => `- ${i.name}: ${i.hours}h × ${i.rate}× = ${formatMoney(i.pay, s.currency)}`),
+          ...(s.allowance > 0 ? [`Bonus/Allowance: ${formatMoney(s.allowance, s.currency)}`] : []),
+          `Total OT: ${s.totalOtHours}h (${formatMoney(s.totalOtPay, s.currency)})`,
+          `Total Gross Pay: ${formatMoney(s.gross, s.currency)}`,
+          `Estimated Tax (${s.taxRate.toFixed(2)}%): ${formatMoney(s.taxAmount, s.currency)}`,
+          `Estimated Net Pay: ${formatMoney(s.netPay, s.currency)}`,
+        ];
+        try {
+          await navigator.clipboard.writeText(lines.join("\n"));
+          showToast("Summary copied to clipboard");
+        } catch {
+          showToast("Copy failed — clipboard blocked");
+        }
+      });
+
+      document.getElementById("saveOtBtn").addEventListener("click", () => {
+        const s = computeOtState();
+        otHistory.unshift({
+          gross: formatMoney(s.gross, s.currency),
+          employee: employeeNameEl.value,
+          employeeId: employeeIdEl.value,
+          company: companyNameEl.value,
+          period: payPeriodEl.value,
+          detail: `${employeeNameEl.value ? employeeNameEl.value + " · " : ""}${payPeriodEl.value || "No period"} · Net ${formatMoney(s.netPay, s.currency)} · Tax ${s.taxRate.toFixed(2)}% (${formatMoney(s.taxAmount, s.currency)}) · Base ${formatMoney(s.basePay, s.currency)} + OT ${s.totalOtHours}h (${formatMoney(s.totalOtPay, s.currency)})`,
+          time: new Date().toLocaleDateString(undefined, {
+            month: "short", day: "numeric", hour: "2-digit", minute: "2-digit",
+          }),
+        });
+        otHistory = otHistory.slice(0, 15);
+        safeStorage.set("paycalc_ot_history", otHistory);
+        renderOtHistory();
+        showToast("Saved to history");
+      });
+
+      document.getElementById("clearOtHistoryBtn").addEventListener("click", () => {
+        if (!otHistory.length) return;
+        if (!confirmAction("Delete all saved OT calculations? This cannot be undone.")) return;
+        otHistory = [];
+        safeStorage.remove("paycalc_ot_history");
+        renderOtHistory();
+        showToast("History cleared");
+      });
+
+      document.getElementById("printPayslipBtn").addEventListener("click", () => {
+        const win = window.open("", "_blank");
+        if (!win) { showToast("Allow pop-ups to print the payslip"); return; }
+        win.document.open();
+        win.document.write(buildPayslipHtml(computeOtState()));
+        win.document.close();
+      });
+
+      document.getElementById("exportOtCsvBtn").addEventListener("click", () => {
+        const s = computeOtState();
+        const rows = [
+          ["PayCalc Salary Report"],
+          ["Date", new Date().toLocaleString()],
+          ["Employee", employeeNameEl.value],
+          ["Employee ID", employeeIdEl.value],
+          ["Company", companyNameEl.value],
+          ["Pay Period", payPeriodEl.value],
+          ["Currency", s.currency],
+          ["Pay Basis", s.basis],
+          ["Base Pay", s.basePay],
+          ["Unpaid Absence Days", s.unpaidAbsenceDays],
+          ["Overtime Hours", s.totalOtHours],
+          ["Overtime Pay", s.totalOtPay],
+          ["Bonus / Allowance", s.allowance],
+          ["Gross Pay", s.gross],
+          ["Tax Rate (%)", s.taxRate],
+          ["Tax Amount", s.taxAmount],
+          ["Net Pay", s.netPay],
+          [],
+          ["OT Category", "Hours", "Multiplier", "Pay"],
+          ...s.items.filter((i) => i.hours > 0).map((i) => [i.name, i.hours, i.rate, i.pay]),
+        ];
+        const csv = rows
+          .map((row) => row.map((cell) => `"${String(cell ?? "").replace(/"/g, '""')}"`).join(","))
+          .join("\r\n");
+        const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `paycalc-report-${new Date().toISOString().slice(0, 10)}.csv`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("CSV report exported");
+      });
+    }
 
     function buildPayslipHtml(s) {
       const rows = [
         ["Base Pay", formatMoney(s.basePay, s.currency)],
-        ...s.items.filter(i => i.hours > 0).map(i => [`${i.name} (${i.hours}h × ${i.rate}×)`, formatMoney(i.pay, s.currency)]),
+        ...s.items.filter((i) => i.hours > 0)
+          .map((i) => [`${i.name} (${i.hours}h × ${i.rate}×)`, formatMoney(i.pay, s.currency)]),
         ["Bonus / Allowance", formatMoney(s.allowance, s.currency)],
         ["Total Gross Pay", formatMoney(s.gross, s.currency)],
         [`Estimated Tax (${s.taxRate.toFixed(2)}%)`, `−${formatMoney(s.taxAmount, s.currency)}`],
-        ["NET TAKE-HOME PAY", formatMoney(s.netPay, s.currency)]
+        ["NET TAKE-HOME PAY", formatMoney(s.netPay, s.currency)],
       ];
-      const tableRows = rows.map(([label,value]) => `<tr><td>${escapeHtml(label)}</td><td style="text-align:right">${escapeHtml(value)}</td></tr>`).join("");
-      return `<!doctype html><html><head><meta charset="utf-8"><title>PayCalc Payslip</title><style>body{font:15px Arial;max-width:760px;margin:40px auto;color:#172033;padding:0 20px}h1{margin-bottom:4px}p{color:#667085}.meta{margin:22px 0}table{width:100%;border-collapse:collapse}td{padding:12px;border-bottom:1px solid #ddd}tr:last-child{font-weight:bold;font-size:1.1em}.foot{margin-top:28px;font-size:12px;color:#667085}</style></head><body><h1>PayCalc Payslip</h1><p>Estimated salary statement</p><div class="meta">Date: ${escapeHtml(new Date().toLocaleDateString())}<br>Currency: ${escapeHtml(s.currency)}<br>Pay basis: ${escapeHtml(s.basis)}<br>Schedule: ${s.payableDays} payable days of ${numVal(workDaysEl)} working days</div><table>${tableRows}</table><p class="foot">Estimate only. Not an official employer payslip or tax assessment.</p><script>window.onload=()=>window.print();<\/script></body></html>`;
+      const tableRows = rows
+        .map(([label, value]) => `<tr><td>${escapeHtml(label)}</td><td style="text-align:right">${escapeHtml(value)}</td></tr>`)
+        .join("");
+      return `<!doctype html><html><head><meta charset="utf-8"><title>PayCalc Payslip</title><style>
+        body{font:15px Arial;max-width:760px;margin:40px auto;color:#172033;padding:0 20px}
+        h1{margin-bottom:4px}p{color:#667085}.meta{margin:22px 0;line-height:1.8}
+        .identity{padding:14px;background:#f3f6fa;border-radius:8px;margin-top:20px}
+        table{width:100%;border-collapse:collapse}td{padding:12px;border-bottom:1px solid #ddd}
+        tr:last-child{font-weight:bold;font-size:1.1em}.foot{margin-top:28px;font-size:12px;color:#667085}
+      </style></head><body>
+        <h1>${escapeHtml(companyNameEl.value || "PayCalc")}</h1>
+        <p>Salary statement / payslip</p>
+        <div class="identity">
+          <strong>Employee:</strong> ${escapeHtml(employeeNameEl.value || "Not specified")}<br>
+          <strong>Employee ID:</strong> ${escapeHtml(employeeIdEl.value || "Not specified")}<br>
+          <strong>Pay Period:</strong> ${escapeHtml(payPeriodEl.value || "Not specified")}
+        </div>
+        <div class="meta">
+          Generated: ${escapeHtml(new Date().toLocaleDateString())}<br>
+          Currency: ${escapeHtml(s.currency)}<br>
+          Pay basis: ${escapeHtml(s.basis)}<br>
+          Schedule: ${s.payableDays} payable days of ${numVal(workDaysEl)} working days
+        </div>
+        <table>${tableRows}</table>
+        <p class="foot">Estimate only. Not an official employer payslip or tax assessment. Use the print dialog to save as PDF.</p>
+        <script>window.onload=()=>window.print();<\/script>
+      </body></html>`;
     }
-    document.getElementById("printPayslipBtn").addEventListener("click", () => {
-      const win = window.open("", "_blank");
-      if (!win) { showToast("Allow pop-ups to print the payslip"); return; }
-      win.document.open(); win.document.write(buildPayslipHtml(computeOtState())); win.document.close();
-    });
-    document.getElementById("exportOtCsvBtn").addEventListener("click", () => {
-      const s = computeOtState();
-      const rows = [["PayCalc Salary Report"],["Date",new Date().toLocaleString()],["Currency",s.currency],["Pay Basis",s.basis],["Base Pay",s.basePay],["Unpaid Absence Days",s.unpaidAbsenceDays],["Overtime Hours",s.totalOtHours],["Overtime Pay",s.totalOtPay],["Bonus / Allowance",s.allowance],["Gross Pay",s.gross],["Tax Rate (%)",s.taxRate],["Tax Amount",s.taxAmount],["Net Pay",s.netPay],[],["OT Category","Hours","Multiplier","Pay"],...s.items.filter(i=>i.hours>0).map(i=>[i.name,i.hours,i.rate,i.pay])];
-      const csv=rows.map(row=>row.map(cell=>`"${String(cell??"").replace(/"/g,'""')}"`).join(",")).join("\r\n");
-      const blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"}); const url=URL.createObjectURL(blob); const a=document.createElement("a");
-      a.href=url; a.download=`paycalc-report-${new Date().toISOString().slice(0,10)}.csv`; a.click(); URL.revokeObjectURL(url); showToast("CSV report exported");
-    });
 
-    renderOtRows();
-    renderOtHistory();
+    /* ---------- Backup / Restore ---------- */
+    function initBackupRestore() {
+      document.getElementById("backupDataBtn").addEventListener("click", () => {
+        const backup = {
+          app: "PayCalc",
+          version: 1,
+          createdAt: new Date().toISOString(),
+          data: {
+            otHistory,
+            stdHistory: readStoredArray("paycalc_std_history"),
+            attendanceEntries,
+            employeeProfile: {
+              name: employeeNameEl.value,
+              id: employeeIdEl.value,
+              company: companyNameEl.value,
+              period: payPeriodEl.value,
+            },
+            otTiers,
+            draft: safeStorage.get(DRAFT_KEY),
+          },
+        };
+        const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `paycalc-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("Backup downloaded");
+      });
+
+      const restoreInput = document.getElementById("restoreDataFile");
+      document.getElementById("restoreDataBtn").addEventListener("click", () => restoreInput.click());
+
+      restoreInput.addEventListener("change", async () => {
+        const file = restoreInput.files && restoreInput.files[0];
+        if (!file) return;
+        try {
+          let parsed;
+          try { parsed = JSON.parse(await file.text()); }
+          catch { throw new Error("Invalid JSON file"); }
+
+          if (parsed.app !== "PayCalc" || !parsed.data ||
+              !Array.isArray(parsed.data.otHistory) || !Array.isArray(parsed.data.otTiers)) {
+            throw new Error("Not a valid PayCalc backup");
+          }
+
+          if (!confirmAction("Restoring will replace all current data. Continue?")) {
+            restoreInput.value = "";
+            return;
+          }
+
+          const restoredTiers = parsed.data.otTiers
+            .filter((t) => t && typeof t === "object")
+            .map(normalizeTier);
+          otTiers = restoredTiers.length
+            ? restoredTiers
+            : DEFAULT_TIERS.map((t) => ({ ...t }));
+
+          otHistory = normalizeOtHistory(parsed.data.otHistory);
+          attendanceEntries = Array.isArray(parsed.data.attendanceEntries)
+            ? normalizeAttendance(parsed.data.attendanceEntries)
+            : [];
+
+          safeStorage.set("paycalc_ot_history", otHistory);
+          safeStorage.set("paycalc_attendance", attendanceEntries);
+          safeStorage.set("paycalc_ot_tiers", otTiers);
+
+          if (Array.isArray(parsed.data.stdHistory)) {
+            stdHistory = normalizeStdHistory(parsed.data.stdHistory);
+            safeStorage.set("paycalc_std_history", stdHistory);
+            renderStdHistory();
+          }
+
+          if (parsed.data.draft && typeof parsed.data.draft === "object") {
+            safeStorage.set(DRAFT_KEY, parsed.data.draft);
+            loadDraft();
+          }
+
+          const profile = parsed.data.employeeProfile || {};
+          employeeNameEl.value = profile.name || "";
+          employeeIdEl.value = profile.id || "";
+          companyNameEl.value = profile.company || "";
+          payPeriodEl.value = profile.period || new Date().toISOString().slice(0, 7);
+          saveEmployeeProfile();
+
+          unpaidSource = null;
+
+          renderOtRows();
+          renderAttendance();
+          renderOtHistory();
+          showToast("Backup restored successfully");
+        } catch (err) {
+          showToast("Restore failed: " + (err && err.message ? err.message : "unknown error"));
+        } finally {
+          restoreInput.value = "";
+        }
+      });
+    }
 
     /* ================= STANDARD CALCULATOR ================= */
     const calcExprEl = document.getElementById("calcExpr");
@@ -1212,7 +1527,7 @@
       error: false,
     };
 
-    let stdHistory = readStoredArray("paycalc_std_history");
+    let stdHistory = normalizeStdHistory(readStoredArray("paycalc_std_history"));
 
     const OP_SYMBOL = { "+": "+", "-": "−", "*": "×", "/": "÷" };
 
@@ -1222,7 +1537,10 @@
     }
 
     function formatDisplayNumber(str) {
+      if (str == null) return "0";
+      str = String(str);
       if (str === "Cannot divide by 0" || str === "Error") return str;
+      if (str === "NaN" || str === "Infinity" || str === "-Infinity") return "Error";
       const isNeg = str.startsWith("-");
       const unsigned = isNeg ? str.slice(1) : str;
       const [intPart, decPart] = unsigned.split(".");
@@ -1323,7 +1641,7 @@
 
       stdHistory.unshift({ expr: exprStr, result: String(res) });
       stdHistory = stdHistory.slice(0, 20);
-      localStorage.setItem("paycalc_std_history", JSON.stringify(stdHistory));
+      safeStorage.set("paycalc_std_history", stdHistory);
       renderStdHistory();
       updateCalcUI();
     }
@@ -1349,14 +1667,8 @@
           stdState.error = false;
         } else {
           stdState = {
-            current: "0",
-            prev: null,
-            op: null,
-            resetNext: false,
-            lastOp: null,
-            lastOperand: null,
-            expr: "",
-            error: false,
+            current: "0", prev: null, op: null, resetNext: false,
+            lastOp: null, lastOperand: null, expr: "", error: false,
           };
         }
         updateCalcUI();
@@ -1366,21 +1678,23 @@
           stdState.error = false;
           stdState.resetNext = false;
         } else {
-          stdState.current = stdState.current.length <= 1 || stdState.current === "-0" ? "0" : stdState.current.slice(0, -1);
+          stdState.current = stdState.current.length <= 1 || stdState.current === "-0"
+            ? "0" : stdState.current.slice(0, -1);
           if (stdState.current === "-") stdState.current = "0";
         }
         updateCalcUI();
       } else if (action === "sign") {
         if (stdState.error || stdState.current === "0") return;
-        stdState.current = stdState.current.startsWith("-") ? stdState.current.slice(1) : "-" + stdState.current;
+        stdState.current = stdState.current.startsWith("-")
+          ? stdState.current.slice(1)
+          : "-" + stdState.current;
         updateCalcUI();
       } else if (action === "percent") {
         if (stdState.error) return;
         const val = parseFloat(stdState.current);
-        const pct =
-          stdState.prev !== null && (stdState.op === "+" || stdState.op === "-")
-            ? cleanFloat((stdState.prev * val) / 100)
-            : cleanFloat(val / 100);
+        const pct = stdState.prev !== null && (stdState.op === "+" || stdState.op === "-")
+          ? cleanFloat((stdState.prev * val) / 100)
+          : cleanFloat(val / 100);
         stdState.current = String(pct);
         updateCalcUI();
       } else if (action === "decimal") {
@@ -1390,100 +1704,124 @@
       }
     }
 
-    document.getElementById("calcKeys").addEventListener("click", (e) => {
-      const btn = e.target.closest("button");
-      if (!btn) return;
-      if (btn.dataset.digit) inputDigit(btn.dataset.digit);
-      else if (btn.dataset.op) inputOperator(btn.dataset.op);
-      else if (btn.dataset.action) handleCalcAction(btn.dataset.action);
-    });
-
-    document.getElementById("calcDisplay").addEventListener("click", async () => {
-      if (stdState.error) return;
-      try {
-        await navigator.clipboard.writeText(stdState.current);
-        copyBadgeEl.classList.add("show");
-        setTimeout(() => copyBadgeEl.classList.remove("show"), 1200);
-      } catch {
-        showToast("Copy failed");
-      }
-    });
-
     function renderStdHistory() {
       if (!stdHistory.length) {
         stdHistoryListEl.innerHTML = `<p class="empty-note">Calculations appear here. Click any entry to reuse its result.</p>`;
         return;
       }
       stdHistoryListEl.innerHTML = stdHistory
-        .map(
-          (item, i) => `
+        .map((item, i) => `
           <button type="button" class="calc-hist-item" data-hist="${i}">
-            <div style="font-size:0.75rem;color:var(--text-muted);">${item.expr}</div>
-            <div style="font-weight:700;">${formatDisplayNumber(item.result)}</div>
-          </button>
-        `
-        )
+            <div style="font-size:0.75rem;color:var(--text-muted);">${escapeHtml(item.expr)}</div>
+            <div style="font-weight:700;">${escapeHtml(formatDisplayNumber(item.result))}</div>
+          </button>`)
         .join("");
     }
 
-    stdHistoryListEl.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-hist]");
-      if (!btn) return;
-      const item = stdHistory[Number(btn.dataset.hist)];
-      stdState.current = item.result;
-      stdState.resetNext = false;
-      stdState.error = false;
+    function initStdCalculator() {
+      document.getElementById("calcKeys").addEventListener("click", (e) => {
+        const btn = e.target.closest("button");
+        if (!btn) return;
+        if (btn.dataset.digit) inputDigit(btn.dataset.digit);
+        else if (btn.dataset.op) inputOperator(btn.dataset.op);
+        else if (btn.dataset.action) handleCalcAction(btn.dataset.action);
+      });
+
+      document.getElementById("calcDisplay").addEventListener("click", async () => {
+        if (stdState.error) return;
+        try {
+          await navigator.clipboard.writeText(stdState.current);
+          copyBadgeEl.classList.add("show");
+          setTimeout(() => copyBadgeEl.classList.remove("show"), 1200);
+        } catch {
+          showToast("Copy failed");
+        }
+      });
+
+      stdHistoryListEl.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-hist]");
+        if (!btn) return;
+        const item = stdHistory[Number(btn.dataset.hist)];
+        if (!item) return;
+        stdState.current = item.result;
+        stdState.resetNext = false;
+        stdState.error = false;
+        updateCalcUI();
+      });
+
+      document.getElementById("clearStdHistoryBtn").addEventListener("click", () => {
+        if (!stdHistory.length) return;
+        if (!confirmAction("Clear the standard calculator history?")) return;
+        stdHistory = [];
+        safeStorage.remove("paycalc_std_history");
+        renderStdHistory();
+        showToast("Calculator history cleared");
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (activeView !== "std-view") return;
+        if (["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
+
+        let selector = null;
+        if (/^[0-9]$/.test(e.key)) {
+          inputDigit(e.key);
+          selector = `[data-digit="${e.key}"]`;
+        } else if (e.key === ".") {
+          inputDecimal();
+          selector = `[data-action="decimal"]`;
+        } else if (["+", "-", "*", "/"].includes(e.key)) {
+          e.preventDefault();
+          inputOperator(e.key);
+          selector = `[data-op="${e.key}"]`;
+        } else if (e.key === "Enter" || e.key === "=") {
+          e.preventDefault();
+          inputEquals();
+          selector = `[data-action="equals"]`;
+        } else if (e.key === "Backspace") {
+          handleCalcAction("backspace");
+          selector = `[data-action="backspace"]`;
+        } else if (e.key === "Escape") {
+          handleCalcAction("clear");
+          selector = `[data-action="clear"]`;
+        } else if (e.key === "%") {
+          handleCalcAction("percent");
+          selector = `[data-action="percent"]`;
+        }
+
+        if (selector) {
+          const keyEl = document.querySelector(selector);
+          if (keyEl) {
+            keyEl.classList.add("pressed");
+            setTimeout(() => keyEl.classList.remove("pressed"), 110);
+          }
+        }
+      });
+
       updateCalcUI();
-    });
-
-    document.getElementById("clearStdHistoryBtn").addEventListener("click", () => {
-      stdHistory = [];
-      localStorage.removeItem("paycalc_std_history");
       renderStdHistory();
-    });
+    }
 
-    // Keyboard support for Standard Calculator
-    document.addEventListener("keydown", (e) => {
-      if (activeView !== "std-view") return;
-      if (["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
-
-      let selector = null;
-      if (/^[0-9]$/.test(e.key)) {
-        inputDigit(e.key);
-        selector = `[data-digit="${e.key}"]`;
-      } else if (e.key === ".") {
-        inputDecimal();
-        selector = `[data-action="decimal"]`;
-      } else if (["+", "-", "*", "/"].includes(e.key)) {
-        e.preventDefault();
-        inputOperator(e.key);
-        selector = `[data-op="${e.key}"]`;
-      } else if (e.key === "Enter" || e.key === "=") {
-        e.preventDefault();
-        inputEquals();
-        selector = `[data-action="equals"]`;
-      } else if (e.key === "Backspace") {
-        handleCalcAction("backspace");
-        selector = `[data-action="backspace"]`;
-      } else if (e.key === "Escape") {
-        handleCalcAction("clear");
-        selector = `[data-action="clear"]`;
-      } else if (e.key === "%") {
-        handleCalcAction("percent");
-        selector = `[data-action="percent"]`;
-      }
-
-      if (selector) {
-        const keyEl = document.querySelector(selector);
-        if (keyEl) {
-          keyEl.classList.add("pressed");
-          setTimeout(() => keyEl.classList.remove("pressed"), 110);
+    /* ================= BOOTSTRAP ================= */
+    function initApp() {
+      const steps = [
+        ["theme",       initTheme],
+        ["tabs",        initTabs],
+        ["loadDraft",   loadDraft],
+        ["otActions",   initOtActions],
+        ["attendance",  initAttendance],
+        ["backup",      initBackupRestore],
+        ["otRender",    () => { renderOtRows(); renderAttendance(); renderOtHistory(); }],
+        ["stdCalc",     initStdCalculator],
+      ];
+      for (const [name, fn] of steps) {
+        try { fn(); }
+        catch (err) {
+          console.error(`[PayCalc] init failed in step "${name}"`, err);
         }
       }
-    });
+    }
 
-    updateCalcUI();
-    renderStdHistory();
+    initApp();
   </script>
 </body>
 </html>
