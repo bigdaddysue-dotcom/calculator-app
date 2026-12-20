@@ -347,6 +347,7 @@
       color: var(--danger);
     }
 
+    .pay-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}.pay-kpi{background:var(--surface-alt);border:1px solid var(--border);border-radius:12px;padding:12px;min-width:0}.pay-kpi span{display:block;color:var(--text-muted);font-size:.75rem;margin-bottom:5px}.pay-kpi strong{display:block;font-size:1rem;overflow-wrap:anywhere}.feature-note{color:var(--text-muted);font-size:.78rem;margin-top:8px;line-height:1.45}
     /* Summary Card */
     .total-box {
       padding: 16px;
@@ -665,8 +666,19 @@
               </div>
 
               <div class="field full">
+                <label for="unpaidAbsenceDays">Unpaid Absence Days (Optional)</label>
+                <input type="number" id="unpaidAbsenceDays" min="0" max="31" step="0.5" value="0" />
+                <small style="color:var(--text-muted);font-size:0.75rem;">Prorates base pay only. Do not enter paid leave here.</small>
+              </div>
+              <div class="field full">
                 <label for="allowanceInput">Bonus / Allowance (Optional)</label>
                 <input type="number" id="allowanceInput" min="0" step="any" placeholder="0" value="0" />
+              </div>
+
+              <div class="field full">
+                <label for="taxRateInput">Manual Tax Rate (%)</label>
+                <input type="number" id="taxRateInput" min="0" max="100" step="0.01" placeholder="0" value="0" />
+                <small style="color:var(--text-muted);font-size:0.75rem;">Enter your own estimated tax percentage. Tax is deducted from gross pay.</small>
               </div>
             </div>
 
@@ -695,6 +707,8 @@
             <div class="btn-row">
               <button type="button" class="btn btn-primary" id="saveOtBtn">Save to History</button>
               <button type="button" class="btn" id="copyOtBtn">Copy Summary</button>
+              <button type="button" class="btn" id="printPayslipBtn">Print Payslip</button>
+              <button type="button" class="btn" id="exportOtCsvBtn">Export CSV</button>
               <button type="button" class="btn btn-danger" id="resetOtBtn">Reset</button>
             </div>
           </section>
@@ -710,7 +724,14 @@
               <div class="sub" id="totalOtHoursDisplay">Total OT: 0 hrs ($0.00)</div>
             </div>
 
+            <div class="pay-kpis" aria-label="Salary dashboard">
+              <div class="pay-kpi"><span>Base Salary</span><strong id="kpiBasePay">—</strong></div>
+              <div class="pay-kpi"><span>Overtime Earnings</span><strong id="kpiOtPay">—</strong></div>
+              <div class="pay-kpi"><span>Tax Deduction</span><strong id="kpiTax">—</strong></div>
+              <div class="pay-kpi"><span>Net Take-Home</span><strong id="kpiNet">—</strong></div>
+            </div>
             <div class="breakdown-list" id="breakdownList"></div>
+            <p class="feature-note">Estimates only. Confirm applicable tax rules and payroll deductions with your employer or local authority.</p>
           </section>
 
           <section class="card">
@@ -841,7 +862,11 @@
     ];
 
     let otTiers = DEFAULT_TIERS.map((t) => ({ ...t }));
-    let otHistory = JSON.parse(localStorage.getItem("paycalc_ot_history") || "[]");
+    function readStoredArray(key) {
+      try { const value = JSON.parse(localStorage.getItem(key) || "[]"); return Array.isArray(value) ? value : []; }
+      catch { return []; }
+    }
+    let otHistory = readStoredArray("paycalc_ot_history");
 
     const currencyEl = document.getElementById("currency");
     const payBasisEl = document.getElementById("payBasis");
@@ -849,6 +874,7 @@
     const salaryInputEl = document.getElementById("salaryInput");
     const workDaysEl = document.getElementById("workDays");
     const hoursPerDayEl = document.getElementById("hoursPerDay");
+    const unpaidAbsenceDaysEl = document.getElementById("unpaidAbsenceDays");
     const allowanceInputEl = document.getElementById("allowanceInput");
     const hourlyRateDisplayEl = document.getElementById("hourlyRateDisplay");
     const otListEl = document.getElementById("otList");
@@ -896,24 +922,27 @@
       const salary = numVal(salaryInputEl);
       const workDays = Math.max(0.5, numVal(workDaysEl) || 26);
       const hoursPerDay = Math.max(0.5, numVal(hoursPerDayEl) || 8);
+      const unpaidAbsenceDays = Math.min(workDays, numVal(unpaidAbsenceDaysEl));
+      const payableDays = Math.max(0, workDays - unpaidAbsenceDays);
       const allowance = numVal(allowanceInputEl);
+      const taxRate = Math.min(100, numVal(document.getElementById("taxRateInput")));
 
       let baseHourly = 0;
       let basePay = 0;
       let baseNote = "";
 
       if (basis === "monthly") {
-        basePay = salary;
+        basePay = salary * (payableDays / workDays);
         baseHourly = salary / (workDays * hoursPerDay);
-        baseNote = `Monthly (${workDays}d × ${hoursPerDay}h)`;
+        baseNote = `Monthly (${payableDays} of ${workDays} payable days)`;
       } else if (basis === "daily") {
         baseHourly = salary / hoursPerDay;
-        basePay = salary * workDays;
-        baseNote = `${formatMoney(salary, currency)}/day × ${workDays} days`;
+        basePay = salary * payableDays;
+        baseNote = `${formatMoney(salary, currency)}/day × ${payableDays} payable days`;
       } else {
         baseHourly = salary;
-        basePay = salary * hoursPerDay * workDays;
-        baseNote = `${formatMoney(salary, currency)}/hr × ${workDays * hoursPerDay} hrs`;
+        basePay = salary * hoursPerDay * payableDays;
+        baseNote = `${formatMoney(salary, currency)}/hr × ${payableDays * hoursPerDay} payable hrs`;
       }
 
       let totalOtHours = 0;
@@ -929,6 +958,8 @@
       });
 
       const gross = basePay + totalOtPay + allowance;
+      const taxAmount = gross * (taxRate / 100);
+      const netPay = gross - taxAmount;
 
       return {
         currency,
@@ -937,10 +968,15 @@
         basePay,
         baseNote,
         allowance,
+        unpaidAbsenceDays,
+        payableDays,
         items,
         totalOtHours,
         totalOtPay,
         gross,
+        taxRate,
+        taxAmount,
+        netPay,
       };
     }
 
@@ -955,6 +991,10 @@
       const state = computeOtState();
       hourlyRateDisplayEl.textContent = `${formatMoney(state.baseHourly, state.currency)} / hr`;
       grossTotalDisplayEl.textContent = formatMoney(state.gross, state.currency);
+      document.getElementById("kpiBasePay").textContent = formatMoney(state.basePay, state.currency);
+      document.getElementById("kpiOtPay").textContent = formatMoney(state.totalOtPay, state.currency);
+      document.getElementById("kpiTax").textContent = formatMoney(state.taxAmount, state.currency);
+      document.getElementById("kpiNet").textContent = formatMoney(state.netPay, state.currency);
       totalOtHoursDisplayEl.textContent = `Total OT: ${state.totalOtHours} hrs (${formatMoney(state.totalOtPay, state.currency)})`;
 
       state.items.forEach((item, idx) => {
@@ -980,6 +1020,9 @@
         }
       });
 
+      if (state.unpaidAbsenceDays > 0) {
+        rowsHtml.push(`<div class="breakdown-item"><div>Unpaid Absence<span class="meta">${state.unpaidAbsenceDays} day(s) deducted from base pay</span></div><div class="val">${state.payableDays} payable days</div></div>`);
+      }
       if (state.allowance > 0) {
         rowsHtml.push(`
           <div class="breakdown-item">
@@ -994,12 +1037,20 @@
           <div><strong>Total OT Pay</strong><span class="meta">${state.totalOtHours} overtime hours</span></div>
           <div class="val" style="color:var(--primary);">${formatMoney(state.totalOtPay, state.currency)}</div>
         </div>
+        <div class="breakdown-item">
+          <div>Estimated Tax Deduction<span class="meta">${state.taxRate.toFixed(2)}% of gross pay</span></div>
+          <div class="val" style="color:var(--danger);">−${formatMoney(state.taxAmount, state.currency)}</div>
+        </div>
+        <div class="breakdown-item">
+          <div><strong>Estimated Net Take-Home Pay</strong><span class="meta">Gross pay minus estimated tax</span></div>
+          <div class="val" style="color:var(--accent);font-size:1.05rem;">${formatMoney(state.netPay, state.currency)}</div>
+        </div>
       `);
 
       breakdownListEl.innerHTML = rowsHtml.join("");
     }
 
-    [currencyEl, payBasisEl, salaryInputEl, workDaysEl, hoursPerDayEl, allowanceInputEl].forEach((el) => {
+    [currencyEl, payBasisEl, salaryInputEl, workDaysEl, hoursPerDayEl, unpaidAbsenceDaysEl, allowanceInputEl, document.getElementById("taxRateInput")].forEach((el) => {
       el.addEventListener("input", recalculateOt);
       el.addEventListener("change", recalculateOt);
     });
@@ -1036,10 +1087,14 @@
     });
 
     document.getElementById("resetOtBtn").addEventListener("click", () => {
+      currencyEl.value = "USD";
+      payBasisEl.value = "monthly";
       salaryInputEl.value = "1000";
       workDaysEl.value = "26";
       hoursPerDayEl.value = "8";
+      unpaidAbsenceDaysEl.value = "0";
       allowanceInputEl.value = "0";
+      document.getElementById("taxRateInput").value = "0";
       otTiers = DEFAULT_TIERS.map((t) => ({ ...t }));
       renderOtRows();
       showToast("OT calculator reset");
@@ -1050,6 +1105,7 @@
       const lines = [
         `PayCalc OT Summary (${s.currency})`,
         `Base Pay: ${formatMoney(s.basePay, s.currency)} (${s.baseNote})`,
+        `Unpaid Absence Days: ${s.unpaidAbsenceDays}`,
         `Hourly Rate: ${formatMoney(s.baseHourly, s.currency)}/hr`,
         ...s.items
           .filter((i) => i.hours > 0)
@@ -1057,6 +1113,8 @@
         ...(s.allowance > 0 ? [`Bonus/Allowance: ${formatMoney(s.allowance, s.currency)}`] : []),
         `Total OT: ${s.totalOtHours}h (${formatMoney(s.totalOtPay, s.currency)})`,
         `Total Gross Pay: ${formatMoney(s.gross, s.currency)}`,
+        `Estimated Tax (${s.taxRate.toFixed(2)}%): ${formatMoney(s.taxAmount, s.currency)}`,
+        `Estimated Net Pay: ${formatMoney(s.netPay, s.currency)}`,
       ];
       try {
         await navigator.clipboard.writeText(lines.join("\n"));
@@ -1066,6 +1124,9 @@
       }
     });
 
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+    }
     function renderOtHistory() {
       if (!otHistory.length) {
         otHistoryListEl.innerHTML = `<p class="empty-note">No saved OT calculations yet.</p>`;
@@ -1076,10 +1137,10 @@
           (h) => `
           <div class="history-item">
             <div>
-              <strong>${h.gross}</strong>
-              <small>${h.detail}</small>
+              <strong>${escapeHtml(h.gross)}</strong>
+              <small>${escapeHtml(h.detail)}</small>
             </div>
-            <small>${h.time}</small>
+            <small>${escapeHtml(h.time)}</small>
           </div>
         `
         )
@@ -1090,7 +1151,7 @@
       const s = computeOtState();
       otHistory.unshift({
         gross: formatMoney(s.gross, s.currency),
-        detail: `Base ${formatMoney(s.basePay, s.currency)} + OT ${s.totalOtHours}h (${formatMoney(s.totalOtPay, s.currency)})`,
+        detail: `Net ${formatMoney(s.netPay, s.currency)} · Tax ${s.taxRate.toFixed(2)}% (${formatMoney(s.taxAmount, s.currency)}) · Base ${formatMoney(s.basePay, s.currency)} + OT ${s.totalOtHours}h (${formatMoney(s.totalOtPay, s.currency)})`,
         time: new Date().toLocaleDateString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }),
       });
       otHistory = otHistory.slice(0, 15);
@@ -1103,6 +1164,31 @@
       otHistory = [];
       localStorage.removeItem("paycalc_ot_history");
       renderOtHistory();
+    });
+
+    function buildPayslipHtml(s) {
+      const rows = [
+        ["Base Pay", formatMoney(s.basePay, s.currency)],
+        ...s.items.filter(i => i.hours > 0).map(i => [`${i.name} (${i.hours}h × ${i.rate}×)`, formatMoney(i.pay, s.currency)]),
+        ["Bonus / Allowance", formatMoney(s.allowance, s.currency)],
+        ["Total Gross Pay", formatMoney(s.gross, s.currency)],
+        [`Estimated Tax (${s.taxRate.toFixed(2)}%)`, `−${formatMoney(s.taxAmount, s.currency)}`],
+        ["NET TAKE-HOME PAY", formatMoney(s.netPay, s.currency)]
+      ];
+      const tableRows = rows.map(([label,value]) => `<tr><td>${escapeHtml(label)}</td><td style="text-align:right">${escapeHtml(value)}</td></tr>`).join("");
+      return `<!doctype html><html><head><meta charset="utf-8"><title>PayCalc Payslip</title><style>body{font:15px Arial;max-width:760px;margin:40px auto;color:#172033;padding:0 20px}h1{margin-bottom:4px}p{color:#667085}.meta{margin:22px 0}table{width:100%;border-collapse:collapse}td{padding:12px;border-bottom:1px solid #ddd}tr:last-child{font-weight:bold;font-size:1.1em}.foot{margin-top:28px;font-size:12px;color:#667085}</style></head><body><h1>PayCalc Payslip</h1><p>Estimated salary statement</p><div class="meta">Date: ${escapeHtml(new Date().toLocaleDateString())}<br>Currency: ${escapeHtml(s.currency)}<br>Pay basis: ${escapeHtml(s.basis)}<br>Schedule: ${s.payableDays} payable days of ${numVal(workDaysEl)} working days</div><table>${tableRows}</table><p class="foot">Estimate only. Not an official employer payslip or tax assessment.</p><script>window.onload=()=>window.print();<\/script></body></html>`;
+    }
+    document.getElementById("printPayslipBtn").addEventListener("click", () => {
+      const win = window.open("", "_blank");
+      if (!win) { showToast("Allow pop-ups to print the payslip"); return; }
+      win.document.open(); win.document.write(buildPayslipHtml(computeOtState())); win.document.close();
+    });
+    document.getElementById("exportOtCsvBtn").addEventListener("click", () => {
+      const s = computeOtState();
+      const rows = [["PayCalc Salary Report"],["Date",new Date().toLocaleString()],["Currency",s.currency],["Pay Basis",s.basis],["Base Pay",s.basePay],["Unpaid Absence Days",s.unpaidAbsenceDays],["Overtime Hours",s.totalOtHours],["Overtime Pay",s.totalOtPay],["Bonus / Allowance",s.allowance],["Gross Pay",s.gross],["Tax Rate (%)",s.taxRate],["Tax Amount",s.taxAmount],["Net Pay",s.netPay],[],["OT Category","Hours","Multiplier","Pay"],...s.items.filter(i=>i.hours>0).map(i=>[i.name,i.hours,i.rate,i.pay])];
+      const csv=rows.map(row=>row.map(cell=>`"${String(cell??"").replace(/"/g,'""')}"`).join(",")).join("\r\n");
+      const blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"}); const url=URL.createObjectURL(blob); const a=document.createElement("a");
+      a.href=url; a.download=`paycalc-report-${new Date().toISOString().slice(0,10)}.csv`; a.click(); URL.revokeObjectURL(url); showToast("CSV report exported");
     });
 
     renderOtRows();
@@ -1126,7 +1212,7 @@
       error: false,
     };
 
-    let stdHistory = JSON.parse(localStorage.getItem("paycalc_std_history") || "[]");
+    let stdHistory = readStoredArray("paycalc_std_history");
 
     const OP_SYMBOL = { "+": "+", "-": "−", "*": "×", "/": "÷" };
 
