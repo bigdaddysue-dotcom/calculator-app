@@ -3,91 +3,64 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PayCalc — OT, Salary &amp; Standard Calculator</title>
-  <!-- Prevent theme flash: apply stored theme before body renders -->
+  <title>PayCalc — Salary, Calculator, CASA, Term Deposit, Credit Card &amp; Loan</title>
   <script>
     (function () {
       try {
         var t = localStorage.getItem("paycalc_theme") ||
           (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
         document.documentElement.setAttribute("data-theme", t);
-      } catch (e) { /* storage unavailable — default theme applies */ }
+      } catch (e) {}
     })();
   </script>
   <style>
     :root {
-      --bg: #f3f5f9;
-      --surface: #ffffff;
-      --surface-alt: #f8fafc;
-      --border: #e2e8f0;
-      --text: #0f172a;
-      --text-muted: #64748b;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --primary-soft: #eff6ff;
-      --accent: #0f766e;
-      --danger: #dc2626;
-      --danger-soft: #fef2f2;
-      --key-bg: #f1f5f9;
-      --key-hover: #e2e8f0;
-      --key-op: #dbeafe;
-      --key-op-text: #1d4ed8;
-      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
-      --radius: 16px;
+      --bg: #f3f5f9; --surface: #ffffff; --surface-alt: #f8fafc;
+      --border: #e2e8f0; --text: #0f172a; --text-muted: #64748b;
+      --primary: #2563eb; --primary-hover: #1d4ed8; --primary-soft: #eff6ff;
+      --accent: #0f766e; --danger: #dc2626; --danger-soft: #fef2f2;
+      --key-bg: #f1f5f9; --key-hover: #e2e8f0;
+      --key-op: #dbeafe; --key-op-text: #1d4ed8;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08); --radius: 16px;
+      --hero-gradient: linear-gradient(135deg, #0f766e, #115e59);
     }
-
     [data-theme="dark"] {
-      --bg: #0b1120;
-      --surface: #111827;
-      --surface-alt: #1e293b;
-      --border: #334155;
-      --text: #f8fafc;
-      --text-muted: #94a3b8;
-      --primary: #3b82f6;
-      --primary-hover: #60a5fa;
+      --bg: #0b1120; --surface: #111827; --surface-alt: #1e293b;
+      --border: #334155; --text: #f8fafc; --text-muted: #94a3b8;
+      --primary: #3b82f6; --primary-hover: #60a5fa;
       --primary-soft: rgba(59, 130, 246, 0.15);
-      --accent: #2dd4bf;
-      --danger: #f87171;
+      --accent: #2dd4bf; --danger: #f87171;
       --danger-soft: rgba(248, 113, 113, 0.15);
-      --key-bg: #1e293b;
-      --key-hover: #334155;
-      --key-op: rgba(59, 130, 246, 0.22);
-      --key-op-text: #93c5fd;
+      --key-bg: #1e293b; --key-hover: #334155;
+      --key-op: rgba(59, 130, 246, 0.22); --key-op-text: #93c5fd;
       --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
+      background: var(--bg); color: var(--text); min-height: 100vh;
       padding: 20px 16px 40px;
       transition: background 0.2s ease, color 0.2s ease;
     }
-
-    .app-shell { max-width: 960px; margin: 0 auto; }
-
     button { font-family: inherit; }
-
-    button:focus-visible,
-    .tab-btn:focus-visible,
-    .icon-btn:focus-visible,
-    .btn:focus-visible,
-    .key:focus-visible,
-    .remove-btn:focus-visible,
-    .calc-hist-item:focus-visible {
-      outline: 2px solid var(--primary);
-      outline-offset: 2px;
+    button:focus-visible, .tab-btn:focus-visible, .icon-btn:focus-visible,
+    .btn:focus-visible, .key:focus-visible, .remove-btn:focus-visible,
+    .calc-hist-item:focus-visible, .preset-pill:focus-visible,
+    .cal-cell:focus-visible, .info-tip:focus-visible, .sticky-result-btn:focus-visible,
+    .seg-btn:focus-visible, input[type="range"]:focus-visible {
+      outline: 2px solid var(--primary); outline-offset: 2px;
     }
-    input:focus-visible,
-    select:focus-visible {
-      outline: 2px solid var(--primary);
-      outline-offset: 1px;
+    input:focus-visible, select:focus-visible {
+      outline: 2px solid var(--primary); outline-offset: 1px;
       border-color: var(--primary);
     }
-
+    .net-hero-amount, .pay-kpi strong, .gross-strip strong,
+    .history-item strong, .breakdown-item .val, .calc-value,
+    .sticky-result-value, .cal-cell, .slider-value-row strong {
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+    }
+    .app-shell { max-width: 960px; margin: 0 auto; }
     .topbar {
       display: flex; flex-wrap: wrap; align-items: center;
       justify-content: space-between; gap: 12px; margin-bottom: 20px;
@@ -97,20 +70,28 @@
       width: 38px; height: 38px; border-radius: 10px;
       background: var(--primary); color: #fff;
       display: grid; place-items: center; font-weight: 700; font-size: 1rem;
+      transition: background 0.2s ease;
     }
     .brand h1 { font-size: 1.2rem; line-height: 1.2; }
     .brand p { font-size: 0.8rem; color: var(--text-muted); }
-    .controls { display: flex; align-items: center; gap: 10px; }
+    .controls {
+      display: flex; align-items: center; gap: 10px;
+      flex: 1 1 auto; min-width: 0; justify-content: flex-end;
+    }
     .mode-tabs {
-      display: inline-flex; background: var(--surface);
+      display: flex; background: var(--surface);
       border: 1px solid var(--border); border-radius: 12px;
       padding: 4px; gap: 4px;
+      overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none;
+      -webkit-overflow-scrolling: touch;
+      max-width: 100%; flex: 0 1 auto;
     }
+    .mode-tabs::-webkit-scrollbar { display: none; }
     .tab-btn {
       border: none; background: transparent; color: var(--text-muted);
-      padding: 8px 14px; border-radius: 8px; font-size: 0.88rem;
+      padding: 8px 12px; border-radius: 8px; font-size: 0.85rem;
       font-weight: 600; cursor: pointer; touch-action: manipulation;
-      transition: all 0.15s ease;
+      transition: all 0.15s ease; flex-shrink: 0; white-space: nowrap;
     }
     .tab-btn.active { background: var(--primary); color: #fff; }
     .icon-btn {
@@ -118,14 +99,12 @@
       color: var(--text); height: 40px; padding: 0 12px;
       border-radius: 10px; font-size: 0.9rem; cursor: pointer;
       display: inline-flex; align-items: center; gap: 6px;
-      touch-action: manipulation;
+      touch-action: manipulation; flex-shrink: 0;
     }
     .icon-btn:hover { border-color: var(--primary); }
-
     .view { display: none; }
     .view.active { display: block; }
-
-    .ot-grid {
+    .ot-grid, .bank-grid {
       display: grid; grid-template-columns: 1.35fr 1fr;
       gap: 20px; align-items: start;
     }
@@ -144,20 +123,138 @@
     }
     .field { display: flex; flex-direction: column; gap: 6px; }
     .field.full { grid-column: 1 / -1; }
-    label {
-      font-size: 0.8rem; font-weight: 600; color: var(--text-muted);
+    label { font-size: 0.8rem; font-weight: 600; color: var(--text-muted); }
+    .info-tip {
+      display: inline-block; width: 14px; height: 14px;
+      border-radius: 50%; background: var(--text-muted); color: var(--surface);
+      font-size: 9px; font-weight: 700; line-height: 14px;
+      text-align: center; cursor: help; margin-left: 4px;
+      position: relative; vertical-align: middle; user-select: none;
     }
-    input[type="number"],
-    input[type="text"],
-    input[type="month"],
-    input[type="date"],
-    select {
+    .info-tip::after {
+      content: attr(data-tip); position: absolute;
+      bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%);
+      background: #0f172a; color: #fff;
+      padding: 8px 12px; border-radius: 8px;
+      font-size: 0.75rem; font-weight: 400;
+      white-space: normal; width: 240px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+      opacity: 0; visibility: hidden;
+      transition: opacity 0.15s ease, visibility 0.15s ease;
+      transition-delay: 0s, 0s;
+      z-index: 100; pointer-events: none; text-align: left; line-height: 1.4;
+    }
+    .info-tip::before {
+      content: ""; position: absolute;
+      bottom: 100%; left: 50%; transform: translateX(-50%);
+      border: 4px solid transparent; border-top-color: #0f172a;
+      opacity: 0; visibility: hidden;
+      transition: opacity 0.15s ease, visibility 0.15s ease;
+      transition-delay: 0s, 0s; z-index: 100;
+    }
+    .info-tip:hover::after, .info-tip:focus-visible::after,
+    .info-tip:hover::before, .info-tip:focus-visible::before {
+      opacity: 1; visibility: visible;
+      transition-delay: 0.35s, 0.35s;
+    }
+    input[type="number"], input[type="text"], input[type="month"],
+    input[type="date"], select {
       width: 100%; padding: 10px 12px; border: 1px solid var(--border);
-      border-radius: 10px; background: var(--surface-alt); color: var(--text);
-      font-size: 0.95rem; outline: none;
-      transition: border-color 0.15s ease;
+      border-radius: 10px; background-color: var(--surface-alt); color: var(--text);
+      font-size: 0.95rem; outline: none; font-family: inherit;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
     }
     input:focus, select:focus { border-color: var(--primary); }
+    input[type="month"] {
+      font-weight: 700; font-size: 1rem; letter-spacing: 0.01em;
+    }
+    select {
+      appearance: none; -webkit-appearance: none; -moz-appearance: none;
+      padding-right: 36px; cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5L6 8l3.5-3.5' stroke='%2364748b' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 12px center;
+      background-size: 12px 12px; background-color: var(--surface-alt);
+    }
+    [data-theme="dark"] select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5L6 8l3.5-3.5' stroke='%2394a3b8' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    }
+    select:hover, select:focus { border-color: var(--primary); background-color: var(--surface); }
+
+    input[type="range"] {
+      -webkit-appearance: none; appearance: none;
+      width: 100%; height: 6px; border-radius: 999px;
+      background: var(--border); outline: none;
+      padding: 0; cursor: pointer; margin: 4px 0;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none;
+      width: 22px; height: 22px; border-radius: 50%;
+      background: var(--primary); cursor: pointer;
+      border: 2px solid var(--surface);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+      transition: transform 0.1s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.1); }
+    input[type="range"]::-moz-range-thumb {
+      width: 22px; height: 22px; border-radius: 50%;
+      background: var(--primary); cursor: pointer;
+      border: 2px solid var(--surface);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+    }
+    input[type="range"]::-moz-range-track {
+      height: 6px; border-radius: 999px; background: var(--border);
+    }
+
+    .slider-value-row {
+      display: flex; justify-content: space-between; align-items: baseline;
+      gap: 10px; margin-bottom: 6px;
+    }
+    .slider-value-row strong {
+      font-size: 1.3rem; color: var(--primary); font-weight: 800;
+    }
+    .slider-value-row span {
+      font-size: 0.72rem; color: var(--text-muted);
+    }
+    .slider-bounds {
+      display: flex; justify-content: space-between;
+      font-size: 0.72rem; color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .segmented-control {
+      display: flex; background: var(--surface-alt);
+      border: 1px solid var(--border); border-radius: 10px;
+      padding: 3px; gap: 3px; width: 100%;
+    }
+    .seg-btn {
+      flex: 1; border: none; background: transparent;
+      color: var(--text-muted); padding: 9px 12px;
+      border-radius: 8px; font-size: 0.86rem; font-weight: 600;
+      cursor: pointer; transition: all 0.15s ease; touch-action: manipulation;
+    }
+    .seg-btn:hover { color: var(--text); }
+    .seg-btn.active { background: var(--primary); color: #fff; }
+
+    .method-explain {
+      margin-top: 10px; padding: 12px 14px;
+      background: var(--surface-alt); border-radius: 10px;
+      border-left: 3px solid var(--primary);
+      font-size: 0.8rem; line-height: 1.5; color: var(--text);
+    }
+    .method-explain strong { color: var(--text); }
+    .method-compare {
+      margin-top: 8px; padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.78rem; color: var(--text-muted);
+    }
+    .method-compare strong { color: var(--text); }
+
+    .comparison-note {
+      margin: 12px 0; padding: 10px 12px;
+      background: var(--primary-soft); border-radius: 10px;
+      font-size: 0.82rem; line-height: 1.5;
+      color: var(--text);
+    }
 
     .hourly-pill {
       margin-top: 14px; padding: 12px 14px; border-radius: 12px;
@@ -165,33 +262,25 @@
       justify-content: space-between; align-items: center; font-size: 0.9rem;
     }
     .hourly-pill strong { font-size: 1.05rem; color: var(--primary); }
-
-    .ot-row-head,
-    .ot-row {
-      display: grid;
-      grid-template-columns: 1.5fr 0.85fr 0.85fr 1fr 32px;
-      gap: 8px;
-      align-items: center;
+    .ot-row-head, .ot-row {
+      display: grid; grid-template-columns: 1.5fr 0.85fr 0.85fr 1fr 32px;
+      gap: 8px; align-items: center;
     }
     .ot-row-head {
       font-size: 0.75rem; font-weight: 600; color: var(--text-muted);
       margin-bottom: 8px; padding: 0 2px;
     }
     .ot-list { display: flex; flex-direction: column; gap: 10px; }
-
     .ot-cell { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
     .ot-label {
-      display: none; font-size: 0.72rem; font-weight: 600;
-      color: var(--text-muted);
+      display: none; font-size: 0.72rem; font-weight: 600; color: var(--text-muted);
     }
     .ot-cell-remove { align-items: flex-end; }
-
     .ot-row .row-sub {
       font-size: 0.88rem; font-weight: 600; text-align: right;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
       padding: 10px 0;
     }
-
     .remove-btn {
       width: 30px; height: 30px; border-radius: 8px;
       border: 1px solid var(--border); background: transparent;
@@ -202,7 +291,6 @@
       background: var(--danger-soft); color: var(--danger); border-color: var(--danger);
     }
     .remove-btn:disabled { opacity: 0.25; cursor: not-allowed; }
-
     .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
     .btn {
       border: 1px solid var(--border); background: var(--surface-alt);
@@ -228,8 +316,9 @@
     .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
     .net-hero {
       padding: 18px; border-radius: 15px;
-      background: linear-gradient(135deg, #0f766e, #115e59);
+      background: var(--hero-gradient);
       color: #fff; margin-bottom: 12px; position: relative; overflow: hidden;
+      transition: background 0.25s ease;
     }
     .net-hero:after {
       content: ""; position: absolute; width: 145px; height: 145px;
@@ -261,6 +350,7 @@
     .pay-kpi span { display: block; color: var(--text-muted); font-size: 0.72rem; margin-bottom: 5px; }
     .pay-kpi strong { display: block; font-size: 1rem; overflow-wrap: anywhere; }
     .pay-kpi small { display: block; color: var(--text-muted); font-size: 0.68rem; margin-top: 4px; }
+    .pay-kpi.kpi-accent strong { color: var(--accent); }
     .pay-composition { margin: 14px 0 16px; }
     .composition-head {
       display: flex; justify-content: space-between; gap: 10px;
@@ -283,30 +373,115 @@
       border-radius: 50%; margin-right: 4px;
     }
     .feature-note { color: var(--text-muted); font-size: 0.74rem; margin-top: 10px; line-height: 1.45; }
+
     .attendance-panel {
       margin-top: 16px; padding: 13px; border: 1px solid var(--border);
       border-radius: 12px; background: var(--surface-alt);
     }
-    .attendance-heading, .attendance-entry, .history-actions {
+    .attendance-heading, .history-actions {
       display: flex; align-items: center; justify-content: space-between;
       gap: 8px; flex-wrap: wrap;
     }
-    .attendance-entry { margin: 10px 0; }
-    .attendance-entry input { flex: 1; min-width: 130px; }
-    .attendance-entry select { flex: 1; min-width: 130px; }
-    .attendance-list { display: grid; gap: 6px; margin: 8px 0; }
-    .attendance-row {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 8px; padding: 8px 10px; border: 1px solid var(--border);
-      border-radius: 8px; background: var(--surface);
+    .attendance-paint-row {
+      display: flex; align-items: center; gap: 10px;
+      margin: 10px 0; flex-wrap: wrap;
     }
-    .attendance-row small, .muted-note { color: var(--text-muted); font-size: 0.72rem; }
-    .attendance-row button {
-      border: 0; background: transparent; color: var(--danger);
-      cursor: pointer; font-size: 1.1rem;
+    .attendance-paint-row label {
+      font-size: 0.78rem; font-weight: 600; color: var(--text-muted);
+      margin: 0; white-space: nowrap;
     }
-    .history-actions { justify-content: flex-end; }
+    .attendance-paint-row select {
+      flex: 1; min-width: 140px; padding: 8px 36px 8px 10px; font-size: 0.88rem;
+    }
+    .attendance-calendar {
+      display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 4px; margin: 12px 0 10px;
+    }
+    .cal-head {
+      text-align: center; font-size: 0.68rem; font-weight: 700;
+      color: var(--text-muted); padding: 4px 0;
+      text-transform: uppercase; letter-spacing: 0.02em;
+    }
+    .cal-cell {
+      aspect-ratio: 1 / 1; border: 1px solid var(--border);
+      background: var(--surface); border-radius: 6px;
+      font-size: 0.82rem; font-weight: 600; color: var(--text);
+      cursor: pointer; display: grid; place-items: center;
+      transition: transform 0.1s ease, border-color 0.1s ease;
+      touch-action: manipulation; padding: 0; min-width: 0;
+    }
+    .cal-cell:hover { border-color: var(--primary); transform: scale(1.06); z-index: 1; }
+    .cal-cell:active { transform: scale(0.95); }
+    .cal-cell.cal-empty {
+      border: none; background: transparent; cursor: default; pointer-events: none;
+    }
+    .cal-cell.cal-empty:hover { transform: none; }
+    .cal-present { background: #d1fae5; border-color: #10b981; color: #065f46; }
+    .cal-paid-leave { background: #fef3c7; border-color: #f59e0b; color: #78350f; }
+    .cal-unpaid-absence { background: #fee2e2; border-color: #ef4444; color: #7f1d1d; }
+    .cal-holiday { background: #e5e7eb; border-color: #6b7280; color: #374151; }
+    .cal-cell.cal-today { border-width: 2px; border-color: var(--primary); font-weight: 800; }
+    [data-theme="dark"] .cal-present { background: rgba(16, 185, 129, 0.28); border-color: #10b981; color: #a7f3d0; }
+    [data-theme="dark"] .cal-paid-leave { background: rgba(245, 158, 11, 0.28); border-color: #f59e0b; color: #fde68a; }
+    [data-theme="dark"] .cal-unpaid-absence { background: rgba(239, 68, 68, 0.28); border-color: #ef4444; color: #fecaca; }
+    [data-theme="dark"] .cal-holiday { background: rgba(107, 114, 128, 0.35); border-color: #6b7280; color: #d1d5db; }
+    [data-theme="dark"] .cal-cell.cal-today { border-color: var(--primary); }
 
+    .calendar-legend {
+      display: flex; flex-wrap: wrap; gap: 12px;
+      margin: 6px 0 10px; font-size: 0.72rem; color: var(--text-muted);
+    }
+    .calendar-legend span { display: inline-flex; align-items: center; }
+    .cal-dot {
+      display: inline-block; width: 10px; height: 10px;
+      border-radius: 3px; margin-right: 4px;
+    }
+    .cal-dot.present { background: #10b981; }
+    .cal-dot.paid-leave { background: #f59e0b; }
+    .cal-dot.unpaid-absence { background: #ef4444; }
+    .cal-dot.holiday { background: #6b7280; }
+    .muted-note { color: var(--text-muted); font-size: 0.72rem; }
+
+    .sparkline-container {
+      margin: 14px 0; padding: 12px;
+      background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .sparkline-label {
+      font-size: 0.74rem; font-weight: 600;
+      color: var(--text-muted); margin-bottom: 6px;
+    }
+    .sparkline-svg-wrap { width: 100%; height: 48px; }
+    .sparkline-svg-wrap svg { width: 100%; height: 100%; display: block; }
+
+    .sticky-result {
+      display: none;
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: var(--surface); border-top: 1px solid var(--border);
+      padding: 10px 16px;
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.12);
+      z-index: 40; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .sticky-result:not([hidden]) { display: flex; }
+    .sticky-result-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+    .sticky-result-label {
+      font-size: 0.68rem; font-weight: 700; color: var(--text-muted);
+      text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    .sticky-result-value {
+      font-size: 1.1rem; font-weight: 700; color: var(--primary);
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .sticky-result-btn {
+      border: 1px solid var(--border); background: var(--surface-alt);
+      color: var(--text); width: 38px; height: 38px; border-radius: 10px;
+      cursor: pointer; font-size: 1rem; flex-shrink: 0;
+      display: grid; place-items: center; touch-action: manipulation;
+    }
+    .sticky-result-btn:hover { border-color: var(--primary); color: var(--primary); }
+    @media (max-width: 780px) { body { padding-bottom: 80px; } }
+
+    .history-actions { justify-content: flex-end; }
     .breakdown-list {
       display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px;
     }
@@ -320,7 +495,6 @@
       font-size: 0.78rem; color: var(--text-muted); display: block;
     }
     .breakdown-item .val { font-weight: 700; white-space: nowrap; }
-
     .history-list {
       display: flex; flex-direction: column; gap: 8px;
       max-height: 240px; overflow-y: auto;
@@ -331,17 +505,82 @@
       font-size: 0.84rem; display: flex; justify-content: space-between;
       align-items: center; gap: 10px;
     }
-    .history-item small {
-      display: block; color: var(--text-muted); font-size: 0.75rem;
-    }
+    .history-item small { display: block; color: var(--text-muted); font-size: 0.75rem; }
     .empty-note { color: var(--text-muted); font-size: 0.85rem; }
+    .preset-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .preset-pill {
+      border: 1px solid var(--border); background: var(--surface-alt);
+      color: var(--text-muted); padding: 5px 11px; border-radius: 999px;
+      font-size: 0.76rem; font-weight: 600; cursor: pointer;
+      transition: all 0.15s ease; touch-action: manipulation;
+    }
+    .preset-pill:hover { border-color: var(--primary); color: var(--primary); }
+    .preset-pill.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+    .breakdown-details {
+      margin-top: 14px; border-top: 1px solid var(--border); padding-top: 12px;
+    }
+    .breakdown-details summary {
+      cursor: pointer; font-weight: 600; font-size: 0.88rem; color: var(--text);
+      padding: 4px 0; list-style: none; display: flex;
+      align-items: center; gap: 6px; user-select: none;
+    }
+    .breakdown-details summary::before {
+      content: "▸"; display: inline-block;
+      transition: transform 0.15s ease; width: 12px;
+    }
+    .breakdown-details[open] summary::before { transform: rotate(90deg); }
+    .breakdown-details summary::-webkit-details-marker { display: none; }
+
+    .breakdown-section {
+      margin-top: 14px;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+    .breakdown-section-title {
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--text);
+      padding: 4px 0;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .breakdown-section-title .muted-note {
+      font-weight: 400;
+      font-size: 0.72rem;
+    }
+
+    .breakdown-table-wrap {
+      margin-top: 10px; max-height: 320px; overflow-y: auto;
+      overflow-x: auto;
+      border: 1px solid var(--border); border-radius: 10px;
+      background: var(--surface);
+    }
+    .breakdown-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+    .breakdown-table th {
+      position: sticky; top: 0; background: var(--surface-alt);
+      padding: 8px 10px; text-align: right; font-weight: 600;
+      color: var(--text-muted); border-bottom: 1px solid var(--border);
+      font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.03em;
+    }
+    .breakdown-table th:first-child { text-align: left; }
+    .breakdown-table td {
+      padding: 6px 10px; text-align: right;
+      border-bottom: 1px solid var(--border); font-variant-numeric: tabular-nums;
+    }
+    .breakdown-table td:first-child { text-align: left; }
+    .breakdown-table tbody tr:last-child td { border-bottom: none; }
+    .breakdown-table tbody tr:hover { background: var(--surface-alt); }
 
     .std-wrap { max-width: 400px; margin: 0 auto; }
     .calc-display {
       background: var(--surface-alt); border: 1px solid var(--border);
       border-radius: 14px; padding: 14px 16px; text-align: right;
-      margin-bottom: 14px; cursor: pointer; position: relative;
-      user-select: none;
+      margin-bottom: 14px; cursor: pointer; position: relative; user-select: none;
     }
     .calc-display:hover { border-color: var(--primary); }
     .calc-expr {
@@ -357,9 +596,7 @@
       color: var(--primary); opacity: 0; transition: opacity 0.15s ease;
     }
     .copy-badge.show { opacity: 1; }
-    .calc-keys {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
-    }
+    .calc-keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
     .key {
       height: 58px; border: none; border-radius: 12px;
       background: var(--key-bg); color: var(--text);
@@ -373,7 +610,6 @@
     .key.fn { color: var(--text-muted); }
     .key.eq { background: var(--primary); color: #fff; }
     .key.eq:hover { background: var(--primary-hover); }
-
     .calc-hist-item {
       width: 100%; text-align: right; border: 1px solid var(--border);
       background: var(--surface-alt); color: var(--text);
@@ -381,35 +617,36 @@
       font-family: inherit;
     }
     .calc-hist-item:hover { border-color: var(--primary); }
-
     .toast {
       position: fixed; bottom: 20px; left: 50%;
       transform: translateX(-50%) translateY(20px);
       background: #0f172a; color: #fff; padding: 10px 16px;
       border-radius: 999px; font-size: 0.86rem; opacity: 0;
-      pointer-events: none; transition: all 0.2s ease; z-index: 50;
+      pointer-events: none; transition: all 0.2s ease; z-index: 100;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
     @media (max-width: 780px) {
-      .ot-grid { grid-template-columns: 1fr; }
+      .ot-grid, .bank-grid { grid-template-columns: 1fr; }
       .ot-row-head { display: none; }
       .ot-row {
-        grid-template-columns: 1fr 1fr;
-        padding: 10px;
-        border: 1px solid var(--border);
-        border-radius: 12px;
+        grid-template-columns: 1fr 1fr; padding: 10px;
+        border: 1px solid var(--border); border-radius: 12px;
         background: var(--surface-alt);
       }
       .ot-cell-name { grid-column: 1 / -1; }
       .ot-label { display: block; }
       .ot-row .row-sub { text-align: left; padding: 0; }
+      .toast { bottom: 88px; }
     }
-
     @media (max-width: 560px) {
       .net-hero-amount { font-size: 1.65rem; }
       .pay-kpi { padding: 10px; }
       .pay-kpi strong { font-size: 0.9rem; }
+      .tab-btn { padding: 8px 10px; font-size: 0.78rem; }
+      .brand p { display: none; }
+      .brand h1 { font-size: 1.05rem; }
+      .cal-cell { font-size: 0.72rem; border-radius: 4px; }
+      .attendance-calendar { gap: 3px; }
     }
   </style>
 </head>
@@ -417,17 +654,20 @@
   <div class="app-shell">
     <header class="topbar">
       <div class="brand">
-        <div class="brand-badge">OT</div>
+        <div class="brand-badge">PC</div>
         <div>
           <h1>PayCalc</h1>
-          <p>Overtime, Salary &amp; Standard Calculator</p>
+          <p>Salary · Savings · Credit · Loans</p>
         </div>
       </div>
-
       <div class="controls">
         <div class="mode-tabs" role="tablist" aria-label="Calculator Mode">
-          <button type="button" class="tab-btn active" data-view="ot-view" role="tab" aria-selected="true" aria-controls="ot-view">OT &amp; Salary</button>
-          <button type="button" class="tab-btn" data-view="std-view" role="tab" aria-selected="false" aria-controls="std-view">Standard</button>
+          <button type="button" class="tab-btn active" data-view="ot-view" role="tab" aria-selected="true" aria-controls="ot-view">Salary</button>
+          <button type="button" class="tab-btn" data-view="std-view" role="tab" aria-selected="false" aria-controls="std-view">Calculator</button>
+          <button type="button" class="tab-btn" data-view="casa-view" role="tab" aria-selected="false" aria-controls="casa-view">CASA</button>
+          <button type="button" class="tab-btn" data-view="term-view" role="tab" aria-selected="false" aria-controls="term-view">Term Deposit</button>
+          <button type="button" class="tab-btn" data-view="cc-view" role="tab" aria-selected="false" aria-controls="cc-view">Credit Card</button>
+          <button type="button" class="tab-btn" data-view="loan-view" role="tab" aria-selected="false" aria-controls="loan-view">Loan</button>
         </div>
         <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
       </div>
@@ -437,28 +677,13 @@
       <div class="ot-grid">
         <div>
           <section class="card">
-            <div class="card-title">
-              <span>1. Base Salary &amp; Schedule</span>
-            </div>
+            <div class="card-title"><span>1. Base Salary &amp; Schedule</span></div>
             <div class="form-grid">
-              <div class="field">
-                <label for="employeeName">Employee Name</label>
-                <input type="text" id="employeeName" maxlength="80" placeholder="Employee full name" />
-              </div>
-              <div class="field">
-                <label for="employeeId">Employee ID (Optional)</label>
-                <input type="text" id="employeeId" maxlength="40" placeholder="e.g. EMP-001" />
-              </div>
-              <div class="field">
-                <label for="companyName">Company Name (Optional)</label>
-                <input type="text" id="companyName" maxlength="100" placeholder="Company / employer" />
-              </div>
-              <div class="field">
-                <label for="payPeriod">Pay Period</label>
-                <input type="month" id="payPeriod" />
-              </div>
-              <div class="field">
-                <label for="currency">Currency</label>
+              <div class="field"><label for="employeeName">Employee Name</label><input type="text" id="employeeName" maxlength="80" placeholder="Employee full name" /></div>
+              <div class="field"><label for="employeeId">Employee ID (Optional)</label><input type="text" id="employeeId" maxlength="40" placeholder="e.g. EMP-001" /></div>
+              <div class="field"><label for="companyName">Company Name (Optional)</label><input type="text" id="companyName" maxlength="100" placeholder="Company / employer" /></div>
+              <div class="field"><label for="payPeriod">Paid by Month</label><input type="month" id="payPeriod" /></div>
+              <div class="field"><label for="currency">Currency</label>
                 <select id="currency">
                   <option value="USD" selected>USD ($)</option>
                   <option value="KHR">KHR (៛)</option>
@@ -467,91 +692,57 @@
                   <option value="GBP">GBP (£)</option>
                 </select>
               </div>
-
-              <div class="field">
-                <label for="payBasis">Pay Basis</label>
+              <div class="field"><label for="payBasis">Pay Basis</label>
                 <select id="payBasis">
                   <option value="monthly" selected>Monthly Salary</option>
                   <option value="daily">Daily Rate</option>
                   <option value="hourly">Hourly Rate</option>
                 </select>
               </div>
-
+              <div class="field full"><label for="salaryInput" id="salaryLabel">Base Monthly Salary</label><input type="number" id="salaryInput" min="0" step="any" placeholder="e.g. 1200" value="1000" /></div>
+              <div class="field"><label for="workDays">Working Days / Month</label><input type="number" id="workDays" min="1" max="31" step="0.5" value="26" /></div>
+              <div class="field"><label for="hoursPerDay">Standard Hours / Day</label><input type="number" id="hoursPerDay" min="1" max="24" step="0.5" value="8" /></div>
               <div class="field full">
-                <label for="salaryInput" id="salaryLabel">Base Monthly Salary</label>
-                <input type="number" id="salaryInput" min="0" step="any" placeholder="e.g. 1200" value="1000" />
-              </div>
-
-              <div class="field">
-                <label for="workDays">Working Days / Month</label>
-                <input type="number" id="workDays" min="1" max="31" step="0.5" value="26" />
-              </div>
-
-              <div class="field">
-                <label for="hoursPerDay">Standard Hours / Day</label>
-                <input type="number" id="hoursPerDay" min="1" max="24" step="0.5" value="8" />
-              </div>
-
-              <div class="field full">
-                <label for="unpaidAbsenceDays">Unpaid Absence Days (Optional)</label>
+                <label for="unpaidAbsenceDays">Unpaid Absence Days (Optional)<span class="info-tip" tabindex="0" data-tip="Prorates base pay only. Paid leave and holidays are not entered here — use the attendance calendar to record them.">i</span></label>
                 <input type="number" id="unpaidAbsenceDays" min="0" max="31" step="0.5" value="0" />
                 <small style="color:var(--text-muted);font-size:0.75rem;">Prorates base pay only. Do not enter paid leave here.</small>
               </div>
-              <div class="field full">
-                <label for="allowanceInput">Bonus / Allowance (Optional)</label>
-                <input type="number" id="allowanceInput" min="0" step="any" placeholder="0" value="0" />
-              </div>
-
+              <div class="field full"><label for="allowanceInput">Bonus / Allowance (Optional)</label><input type="number" id="allowanceInput" min="0" step="any" placeholder="0" value="0" /></div>
               <div class="field full">
                 <label for="taxRateInput">Manual Tax Rate (%)</label>
                 <input type="number" id="taxRateInput" min="0" max="100" step="0.01" placeholder="0" value="0" />
                 <small style="color:var(--text-muted);font-size:0.75rem;">Enter your own estimated tax percentage. Tax is deducted from gross pay.</small>
               </div>
             </div>
-
             <div class="attendance-panel">
-              <div class="attendance-heading">
-                <strong>Attendance Calendar</strong>
-                <span class="muted-note">Record days for this pay period</span>
-              </div>
-              <div class="attendance-entry">
-                <input type="date" id="attendanceDate" aria-label="Attendance date" />
-                <select id="attendanceStatus" aria-label="Attendance status">
-                  <option value="present">Present</option>
+              <div class="attendance-heading"><strong>Attendance Calendar</strong><span class="muted-note">Click days to mark status</span></div>
+              <div class="attendance-paint-row">
+                <label for="paintStatus">Brush:</label>
+                <select id="paintStatus">
+                  <option value="present" selected>Present</option>
                   <option value="paid-leave">Paid leave</option>
                   <option value="unpaid-absence">Unpaid absence</option>
                   <option value="holiday">Holiday</option>
+                  <option value="clear">— Clear —</option>
                 </select>
-                <button type="button" class="btn" id="addAttendanceBtn">Add Day</button>
               </div>
-              <div id="attendanceList" class="attendance-list">
-                <p class="empty-note">No attendance days recorded.</p>
+              <div id="attendanceCalendar" class="attendance-calendar"><p class="empty-note">Select a pay period to view the calendar.</p></div>
+              <div class="calendar-legend">
+                <span><i class="cal-dot present"></i>Present</span>
+                <span><i class="cal-dot paid-leave"></i>Paid leave</span>
+                <span><i class="cal-dot unpaid-absence"></i>Unpaid absence</span>
+                <span><i class="cal-dot holiday"></i>Holiday</span>
               </div>
-              <small class="muted-note">Unpaid absence entries automatically update the unpaid absence days field when attendance is being used. Paid leave and holidays do not reduce base pay.</small>
+              <div class="btn-row"><button type="button" class="btn btn-danger" id="clearAttendanceBtn">Clear this period</button></div>
+              <small class="muted-note">Unpaid absence entries automatically update the unpaid absence days field.</small>
             </div>
-
-            <div class="hourly-pill">
-              <span>Calculated Base Hourly Rate</span>
-              <strong id="hourlyRateDisplay">$4.81 / hr</strong>
-            </div>
+            <div class="hourly-pill"><span>Calculated Base Hourly Rate</span><strong id="hourlyRateDisplay">$4.81 / hr</strong></div>
           </section>
 
           <section class="card">
-            <div class="card-title">
-              <span>2. Overtime Hours &amp; Rate Multipliers</span>
-              <button type="button" class="btn" id="addTierBtn">+ Add Tier</button>
-            </div>
-
-            <div class="ot-row-head">
-              <span>OT Category</span>
-              <span>Hours</span>
-              <span>Rate (×)</span>
-              <span style="text-align:right;">Pay</span>
-              <span></span>
-            </div>
-
+            <div class="card-title"><span>2. Overtime Hours &amp; Rate Multipliers</span><button type="button" class="btn" id="addTierBtn">+ Add Tier</button></div>
+            <div class="ot-row-head"><span>OT Category</span><span>Hours</span><span>Rate (%)</span><span style="text-align:right;">Pay</span><span></span></div>
             <div class="ot-list" id="otList"></div>
-
             <div class="btn-row">
               <button type="button" class="btn btn-primary" id="saveOtBtn">Save to History</button>
               <button type="button" class="btn" id="copyOtBtn">Copy Summary</button>
@@ -569,14 +760,11 @@
               <span class="live-label"><i class="live-dot"></i> LIVE ESTIMATE</span>
             </div>
             <div class="net-hero">
-              <div class="net-hero-label">Estimated Net Take-Home</div>
+              <div class="net-hero-label">Estimate Net Salary</div>
               <div class="net-hero-amount" id="kpiNetHero">—</div>
               <div class="net-hero-sub">After estimated tax deduction</div>
             </div>
-            <div class="gross-strip">
-              <span>Total Gross Pay</span>
-              <strong id="grossTotalDisplay">$1,000.00</strong>
-            </div>
+            <div class="gross-strip"><span>Total Gross Pay</span><strong id="grossTotalDisplay">$1,000.00</strong></div>
             <div class="pay-kpis" aria-label="Salary dashboard">
               <div class="pay-kpi"><span>Base Salary</span><strong id="kpiBasePay">—</strong><small>After unpaid absence</small></div>
               <div class="pay-kpi"><span>Overtime Earnings</span><strong id="kpiOtPay">—</strong><small id="kpiOtHours">0 OT hours</small></div>
@@ -610,9 +798,7 @@
                 <input type="file" id="restoreDataFile" accept="application/json,.json" hidden />
               </div>
             </div>
-            <div class="history-list" id="otHistoryList">
-              <p class="empty-note">No saved OT calculations yet.</p>
-            </div>
+            <div class="history-list" id="otHistoryList"><p class="empty-note">No saved OT calculations yet.</p></div>
           </section>
         </div>
       </div>
@@ -626,46 +812,449 @@
             <div class="calc-expr" id="calcExpr">&nbsp;</div>
             <div class="calc-value" id="calcValue" aria-live="polite">0</div>
           </div>
-
           <div class="calc-keys" id="calcKeys">
             <button type="button" class="key fn" data-action="clear" id="clearKey">AC</button>
             <button type="button" class="key fn" data-action="backspace" aria-label="Backspace">⌫</button>
             <button type="button" class="key fn" data-action="percent" aria-label="Percent">%</button>
             <button type="button" class="key op" data-op="/" aria-label="Divide">÷</button>
-
             <button type="button" class="key" data-digit="7">7</button>
             <button type="button" class="key" data-digit="8">8</button>
             <button type="button" class="key" data-digit="9">9</button>
             <button type="button" class="key op" data-op="*" aria-label="Multiply">×</button>
-
             <button type="button" class="key" data-digit="4">4</button>
             <button type="button" class="key" data-digit="5">5</button>
             <button type="button" class="key" data-digit="6">6</button>
             <button type="button" class="key op" data-op="-" aria-label="Subtract">−</button>
-
             <button type="button" class="key" data-digit="1">1</button>
             <button type="button" class="key" data-digit="2">2</button>
             <button type="button" class="key" data-digit="3">3</button>
             <button type="button" class="key op" data-op="+" aria-label="Add">+</button>
-
             <button type="button" class="key fn" data-action="sign" aria-label="Toggle positive or negative">±</button>
             <button type="button" class="key" data-digit="0">0</button>
             <button type="button" class="key" data-action="decimal" aria-label="Decimal point">.</button>
             <button type="button" class="key eq" data-action="equals" aria-label="Equals">=</button>
           </div>
         </div>
-
         <div class="card">
-          <div class="card-title">
-            <span>History</span>
-            <button type="button" class="btn" id="clearStdHistoryBtn">Clear</button>
-          </div>
-          <div class="history-list" id="stdHistoryList">
-            <p class="empty-note">Calculations appear here. Click any entry to reuse its result.</p>
-          </div>
+          <div class="card-title"><span>History</span><button type="button" class="btn" id="clearStdHistoryBtn">Clear</button></div>
+          <div class="history-list" id="stdHistoryList"><p class="empty-note">Calculations appear here. Click any entry to reuse its result.</p></div>
         </div>
       </div>
     </section>
+
+    <section id="casa-view" class="view" role="tabpanel">
+      <div class="bank-grid">
+        <div>
+          <section class="card">
+            <div class="card-title"><span>Current and Savings Account Amount Input</span></div>
+            <div class="form-grid">
+              <div class="field full"><label for="casaCurrency">Currency</label>
+                <select id="casaCurrency">
+                  <option value="USD" selected>USD ($)</option>
+                  <option value="KHR">KHR (៛)</option>
+                  <option value="THB">THB (฿)</option>
+                  <option value="EUR">EUR (€)</option>
+                  <option value="GBP">GBP (£)</option>
+                </select>
+              </div>
+              <div class="field full"><label for="casaInitial">Initial Deposit</label><input type="number" id="casaInitial" min="0" step="any" value="1000" /></div>
+              <div class="field full">
+                <label for="casaMonthly">Monthly Contribution</label>
+                <input type="number" id="casaMonthly" min="0" step="any" value="100" />
+                <small style="color:var(--text-muted);font-size:0.75rem;">Deposited at the end of each month.</small>
+                <div class="preset-pills" data-target="casaMonthly">
+                  <button type="button" class="preset-pill" data-value="0">None</button>
+                  <button type="button" class="preset-pill" data-value="50">$50</button>
+                  <button type="button" class="preset-pill" data-value="100">$100</button>
+                  <button type="button" class="preset-pill" data-value="200">$200</button>
+                  <button type="button" class="preset-pill" data-value="500">$500</button>
+                </div>
+              </div>
+              <div class="field"><label for="casaRate">Annual Interest Rate (%)</label><input type="number" id="casaRate" min="0" max="100" step="0.01" value="2.5" /></div>
+              <div class="field">
+                <label for="casaMonths">Duration (months)</label>
+                <input type="number" id="casaMonths" min="1" max="600" step="1" value="12" />
+                <div class="preset-pills" data-target="casaMonths">
+                  <button type="button" class="preset-pill" data-value="6">6M</button>
+                  <button type="button" class="preset-pill" data-value="12">1Y</button>
+                  <button type="button" class="preset-pill" data-value="24">2Y</button>
+                  <button type="button" class="preset-pill" data-value="36">3Y</button>
+                  <button type="button" class="preset-pill" data-value="60">5Y</button>
+                </div>
+              </div>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn" id="casaCopyBtn">Copy Summary</button>
+              <button type="button" class="btn" id="casaExportCsvBtn">Export CSV</button>
+              <button type="button" class="btn btn-danger" id="casaResetBtn">Reset</button>
+            </div>
+          </section>
+        </div>
+        <div>
+          <section class="card">
+            <div class="dashboard-head">
+              <div class="card-title"><span>Projection</span></div>
+              <span class="live-label"><i class="live-dot"></i> LIVE</span>
+            </div>
+            <div class="net-hero">
+              <div class="net-hero-label">Final Balance</div>
+              <div class="net-hero-amount" id="casaFinalBalance">—</div>
+              <div class="net-hero-sub" id="casaFinalSub">After 12 months</div>
+            </div>
+            <div class="gross-strip">
+              <span>Total Contributed<span class="info-tip" tabindex="0" data-tip="Initial deposit plus all monthly contributions over the chosen duration.">i</span></span>
+              <strong id="casaTotalDeposits">—</strong>
+            </div>
+            <div class="pay-kpis">
+              <div class="pay-kpi"><span>Initial Deposit</span><strong id="casaInitialDisplay">—</strong></div>
+              <div class="pay-kpi"><span>Monthly Contribution</span><strong id="casaMonthlyDisplay">—</strong></div>
+              <div class="pay-kpi"><span>Interest Earned</span><strong id="casaInterestEarned">—</strong></div>
+              <div class="pay-kpi">
+                <span>Effective APR<span class="info-tip" tabindex="0" data-tip="The annualized rate after monthly compounding. A nominal 2.5% rate compounded monthly is ≈ 2.53% effective.">i</span></span>
+                <strong id="casaEffectiveApr">—</strong>
+                <small id="casaMonthlyRateSub">Monthly rate: —</small>
+              </div>
+            </div>
+            <div class="pay-composition">
+              <div class="composition-head"><strong>Balance Composition</strong><span id="casaCompositionTotal">—</span></div>
+              <div class="composition-bar" role="img" aria-label="Breakdown of balance">
+                <div class="composition-base" id="casaCompPrincipal"></div>
+                <div class="composition-ot" id="casaCompInterest"></div>
+              </div>
+              <div class="composition-legend">
+                <span><i class="legend-dot" style="background:#2563eb"></i>Principal (deposits)</span>
+                <span><i class="legend-dot" style="background:#0d9488"></i>Interest earned</span>
+              </div>
+            </div>
+            <div class="sparkline-container">
+              <div class="sparkline-label">Balance Growth</div>
+              <div id="casaSparkline" class="sparkline-svg-wrap"></div>
+            </div>
+            <details class="breakdown-details">
+              <summary>Monthly Breakdown</summary>
+              <div class="breakdown-table-wrap">
+                <table class="breakdown-table" id="casaMonthlyTable">
+                  <thead><tr><th>Month</th><th>Deposit</th><th>Interest</th><th>Balance</th></tr></thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </details>
+            <p class="feature-note">Simulation only. Actual bank rates, fees, and withdrawal rules may differ. Interest compounds monthly on the balance.</p>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section id="term-view" class="view" role="tabpanel">
+      <div class="bank-grid">
+        <div>
+          <section class="card">
+            <div class="card-title"><span>Term Deposit Inputs</span></div>
+            <div class="form-grid">
+              <div class="field full"><label for="termCurrency">Currency</label>
+                <select id="termCurrency">
+                  <option value="USD" selected>USD ($)</option>
+                  <option value="KHR">KHR (៛)</option>
+                  <option value="THB">THB (฿)</option>
+                  <option value="EUR">EUR (€)</option>
+                  <option value="GBP">GBP (£)</option>
+                </select>
+              </div>
+              <div class="field full"><label for="termPrincipal">Principal Amount</label><input type="number" id="termPrincipal" min="0" step="any" value="1000" /></div>
+              <div class="field"><label for="termRate">Annual Interest Rate (%)</label><input type="number" id="termRate" min="0" max="100" step="0.01" value="4.5" /></div>
+              <div class="field">
+                <label for="termMonths">Term (months)</label>
+                <input type="number" id="termMonths" min="1" max="600" step="1" value="12" />
+                <div class="preset-pills" data-target="termMonths">
+                  <button type="button" class="preset-pill" data-value="3">3M</button>
+                  <button type="button" class="preset-pill" data-value="6">6M</button>
+                  <button type="button" class="preset-pill" data-value="12">1Y</button>
+                  <button type="button" class="preset-pill" data-value="24">2Y</button>
+                  <button type="button" class="preset-pill" data-value="36">3Y</button>
+                </div>
+              </div>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn" id="termCopyBtn">Copy Summary</button>
+              <button type="button" class="btn" id="termExportCsvBtn">Export CSV</button>
+              <button type="button" class="btn btn-danger" id="termResetBtn">Reset</button>
+            </div>
+          </section>
+        </div>
+        <div>
+          <section class="card">
+            <div class="dashboard-head">
+              <div class="card-title"><span>Expect Returns</span></div>
+              <span class="live-label"><i class="live-dot"></i> LIVE</span>
+            </div>
+            <div class="net-hero">
+              <div class="net-hero-label">Maturity Value</div>
+              <div class="net-hero-amount" id="termMaturityValue">—</div>
+              <div class="net-hero-sub" id="termMaturitySub">Matures on —</div>
+            </div>
+            <div class="gross-strip"><span>Principal Amount</span><strong id="termPrincipalDisplay">—</strong></div>
+            <div class="pay-kpis">
+              <div class="pay-kpi"><span>Total Interest</span><strong id="termTotalInterest">—</strong></div>
+              <div class="pay-kpi">
+                <span>Effective Annual Yield<span class="info-tip" tabindex="0" data-tip="Annualized return accounting for monthly compounding. A 4.5% nominal rate compounded monthly is ≈ 4.59% effective.">i</span></span>
+                <strong id="termEffectiveYield">—</strong>
+              </div>
+              <div class="pay-kpi"><span>Term</span><strong id="termTermDisplay">—</strong></div>
+              <div class="pay-kpi"><span>Compounding</span><strong id="termCompoundingDisplay">—</strong></div>
+            </div>
+            <div class="pay-composition">
+              <div class="composition-head"><strong>Maturity Composition</strong><span id="termCompositionTotal">—</span></div>
+              <div class="composition-bar" role="img" aria-label="Breakdown of maturity value">
+                <div class="composition-base" id="termCompPrincipal"></div>
+                <div class="composition-ot" id="termCompInterest"></div>
+              </div>
+              <div class="composition-legend">
+                <span><i class="legend-dot" style="background:#2563eb"></i>Principal</span>
+                <span><i class="legend-dot" style="background:#0d9488"></i>Interest earned</span>
+              </div>
+            </div>
+            <details class="breakdown-details">
+              <summary>Compounding Breakdown</summary>
+              <div class="breakdown-table-wrap">
+                <table class="breakdown-table" id="termBreakdownTable">
+                  <thead><tr><th>Period</th><th>Interest</th><th>Balance</th></tr></thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </details>
+            <p class="feature-note">Simulation only. Actual bank terms, penalties for early withdrawal, and tax treatment may differ.</p>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CREDIT CARD ================= -->
+    <section id="cc-view" class="view" role="tabpanel">
+      <div class="bank-grid">
+        <div>
+          <section class="card">
+            <div class="card-title"><span>Credit Card Inputs</span></div>
+            <div class="form-grid">
+              <div class="field full"><label for="ccCurrency">Currency</label>
+                <select id="ccCurrency">
+                  <option value="USD" selected>USD ($)</option>
+                  <option value="KHR">KHR (៛)</option>
+                  <option value="THB">THB (฿)</option>
+                  <option value="EUR">EUR (€)</option>
+                  <option value="GBP">GBP (£)</option>
+                </select>
+              </div>
+              <div class="field full"><label for="ccBalance">Amount Owed</label><input type="number" id="ccBalance" min="0" step="any" value="5000" /></div>
+              <div class="field"><label for="ccApr">Interest Rate (APR %)</label><input type="number" id="ccApr" min="0" max="100" step="0.01" value="19.99" /></div>
+              <div class="field">
+                <label for="ccMinPct">Minimum Payment (% of balance)<span class="info-tip" tabindex="0" data-tip="What your card requires as the absolute minimum. Typically 1–3% of balance with a $25 floor.">i</span></label>
+                <input type="number" id="ccMinPct" min="0.5" max="100" step="0.5" value="2" />
+              </div>
+              <div class="field">
+                <label for="ccStartDate">From Date<span class="info-tip" tabindex="0" data-tip="The date the payoff simulation starts. Debt-free date = From Date + months to pay off.">i</span></label>
+                <input type="date" id="ccStartDate" />
+              </div>
+              <div class="field">
+                <label for="ccInvoiceDate">Invoice Date<span class="info-tip" tabindex="0" data-tip="Pick the day your invoice generates each month. Example: 20 Dec 2026 → invoice generates on the 20th of every month.">i</span></label>
+                <input type="date" id="ccInvoiceDate" />
+              </div>
+              <div class="field full">
+                <label for="ccPaymentNum">Monthly Repayment<span class="info-tip" tabindex="0" data-tip="Drag the slider from $0 to 100% of debt, or type an exact amount. Slider 0% = $0 payment (never pays off). 100% = payment equal to the full balance.">i</span></label>
+                <div class="slider-value-row">
+                  <strong id="ccPaymentBigValue">—</strong>
+                  <span id="ccPaymentRangeInfo">—</span>
+                </div>
+                <input type="range" id="ccPaymentSlider" min="0" max="100" step="1" value="50" aria-label="Monthly repayment slider" />
+                <div class="slider-bounds">
+                  <span>0% = <strong id="ccPaymentMinLabel">$0</strong></span>
+                  <span>100% = <strong id="ccPaymentMaxLabel">$0</strong></span>
+                </div>
+                <input type="number" id="ccPaymentNum" min="0" step="any" value="150" aria-label="Monthly repayment amount" />
+              </div>
+              <div class="field full">
+                <label for="ccTargetMonths">Target Payoff (months)</label>
+                <input type="number" id="ccTargetMonths" min="1" max="600" step="1" placeholder="e.g. 24" />
+                <small style="color:var(--text-muted);font-size:0.75rem;">Enter a target duration — the required monthly repayment is calculated automatically.</small>
+              </div>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn" id="ccCopyBtn">Copy Summary</button>
+              <button type="button" class="btn" id="ccExportCsvBtn">Export CSV</button>
+              <button type="button" class="btn btn-danger" id="ccResetBtn">Reset</button>
+            </div>
+          </section>
+        </div>
+        <div>
+          <section class="card">
+            <div class="dashboard-head">
+              <div class="card-title"><span>Payoff Projection</span></div>
+              <span class="live-label"><i class="live-dot"></i> LIVE</span>
+            </div>
+            <div class="net-hero">
+              <div class="net-hero-label">Months to Pay Off</div>
+              <div class="net-hero-amount" id="ccMonthsToPayoff">—</div>
+              <div class="net-hero-sub" id="ccMonthsSub">—</div>
+            </div>
+            <div class="gross-strip"><span>Amount Owed</span><strong id="ccBalanceDisplay">—</strong></div>
+            <div class="pay-kpis">
+              <div class="pay-kpi"><span>Monthly Repayment</span><strong id="ccPaymentDisplay">—</strong></div>
+              <div class="pay-kpi"><span>Total Interest</span><strong id="ccTotalInterest">—</strong></div>
+              <div class="pay-kpi"><span>Total Paid</span><strong id="ccTotalPaid">—</strong></div>
+              <div class="pay-kpi"><span>Minimum Payment</span><strong id="ccMinPayment">—</strong><small id="ccMinPaymentSub">—</small></div>
+              <div class="pay-kpi"><span>Debt-Free Date</span><strong id="ccDebtFreeDate">—</strong><small id="ccDebtFreeSub">—</small></div>
+              <div class="pay-kpi"><span>Next Invoice</span><strong id="ccNextInvoice">—</strong><small>Statement date</small></div>
+            </div>
+            <div class="comparison-note" id="ccComparisonNote">—</div>
+            <div class="pay-composition">
+              <div class="composition-head"><strong>Payment Composition</strong><span id="ccCompositionTotal">—</span></div>
+              <div class="composition-bar" role="img" aria-label="Breakdown of total paid">
+                <div class="composition-base" id="ccCompPrincipal"></div>
+                <div class="composition-ot" id="ccCompInterest"></div>
+              </div>
+              <div class="composition-legend">
+                <span><i class="legend-dot" style="background:#2563eb"></i>Principal</span>
+                <span><i class="legend-dot" style="background:#0d9488"></i>Interest</span>
+              </div>
+            </div>
+
+            <!-- Amortization: always visible -->
+            <div class="breakdown-section">
+              <div class="breakdown-section-title">
+                <span>Amortization Schedule</span>
+              </div>
+              <div class="breakdown-table-wrap">
+                <table class="breakdown-table" id="ccAmortTable">
+                  <thead>
+                    <tr>
+                      <th>Month</th>
+                      <th>Payment</th>
+                      <th>Interest</th>
+                      <th>Principal</th>
+                      <th>Balance</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+            <p class="feature-note">Simulation only. Actual cards recalculate minimum payment monthly based on current balance. Fees and promos not included.</p>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LOAN ================= -->
+    <section id="loan-view" class="view" role="tabpanel">
+      <div class="bank-grid">
+        <div>
+          <section class="card">
+            <div class="card-title"><span>Loan Inputs</span></div>
+            <div class="form-grid">
+              <div class="field full"><label for="loanCurrency">Currency</label>
+                <select id="loanCurrency">
+                  <option value="USD" selected>USD ($)</option>
+                  <option value="KHR">KHR (៛)</option>
+                  <option value="THB">THB (฿)</option>
+                  <option value="EUR">EUR (€)</option>
+                  <option value="GBP">GBP (£)</option>
+                </select>
+              </div>
+              <div class="field full"><label for="loanAmount">Loan Amount</label><input type="number" id="loanAmount" min="0" step="any" value="10000" /></div>
+              <div class="field"><label for="loanApr">Interest Rate (APR %)</label><input type="number" id="loanApr" min="0" max="100" step="0.01" value="8.5" /></div>
+              <div class="field">
+                <label for="loanTerm">Term (months)</label>
+                <input type="number" id="loanTerm" min="1" max="600" step="1" value="36" />
+                <div class="preset-pills" data-target="loanTerm">
+                  <button type="button" class="preset-pill" data-value="6">6M</button>
+                  <button type="button" class="preset-pill" data-value="12">1Y</button>
+                  <button type="button" class="preset-pill" data-value="24">2Y</button>
+                  <button type="button" class="preset-pill" data-value="36">3Y</button>
+                  <button type="button" class="preset-pill" data-value="60">5Y</button>
+                  <button type="button" class="preset-pill" data-value="120">10Y</button>
+                </div>
+              </div>
+              <div class="field full">
+                <label>Payment Method<span class="info-tip" tabindex="0" data-tip="Annuity: equal payment every month. Linear: equal principal every month (payment decreases).">i</span></label>
+                <div class="segmented-control" role="radiogroup" aria-label="Payment method">
+                  <button type="button" class="seg-btn active" data-method="annuity" role="radio" aria-checked="true">Annuity</button>
+                  <button type="button" class="seg-btn" data-method="linear" role="radio" aria-checked="false">Linear</button>
+                </div>
+                <div class="method-explain" id="loanMethodExplain">
+                  <div id="loanMethodDesc"></div>
+                  <div class="method-compare" id="loanMethodCompare"></div>
+                </div>
+              </div>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn" id="loanCopyBtn">Copy Summary</button>
+              <button type="button" class="btn" id="loanExportCsvBtn">Export CSV</button>
+              <button type="button" class="btn btn-danger" id="loanResetBtn">Reset</button>
+            </div>
+          </section>
+        </div>
+        <div>
+          <section class="card">
+            <div class="dashboard-head">
+              <div class="card-title"><span>Repayment Schedule</span></div>
+              <span class="live-label"><i class="live-dot"></i> LIVE</span>
+            </div>
+            <div class="net-hero">
+              <div class="net-hero-label" id="loanHeroLabel">Monthly Payment</div>
+              <div class="net-hero-amount" id="loanHeroValue">—</div>
+              <div class="net-hero-sub" id="loanHeroSub">—</div>
+            </div>
+            <div class="gross-strip"><span>Loan Amount</span><strong id="loanPrincipalDisplay">—</strong></div>
+            <div class="pay-kpis">
+              <div class="pay-kpi"><span>Total Interest</span><strong id="loanTotalInterest">—</strong></div>
+              <div class="pay-kpi"><span>Total Paid</span><strong id="loanTotalPaid">—</strong></div>
+              <div class="pay-kpi"><span>Monthly Range</span><strong id="loanPaymentRange">—</strong><small id="loanPaymentRangeSub">—</small></div>
+              <div class="pay-kpi"><span>Effective APR</span><strong id="loanEffectiveApr">—</strong></div>
+            </div>
+            <div class="pay-composition">
+              <div class="composition-head"><strong>Payment Composition</strong><span id="loanCompositionTotal">—</span></div>
+              <div class="composition-bar" role="img" aria-label="Breakdown of total paid">
+                <div class="composition-base" id="loanCompPrincipal"></div>
+                <div class="composition-ot" id="loanCompInterest"></div>
+              </div>
+              <div class="composition-legend">
+                <span><i class="legend-dot" style="background:#2563eb"></i>Principal</span>
+                <span><i class="legend-dot" style="background:#0d9488"></i>Interest</span>
+              </div>
+            </div>
+
+            <!-- Amortization: always visible -->
+            <div class="breakdown-section">
+              <div class="breakdown-section-title">
+                <span>Amortization Schedule</span>
+              </div>
+              <div class="breakdown-table-wrap">
+                <table class="breakdown-table" id="loanAmortTable">
+                  <thead>
+                    <tr>
+                      <th>Month</th>
+                      <th>Payment</th>
+                      <th>Interest</th>
+                      <th>Principal</th>
+                      <th>Balance</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+            <p class="feature-note">Simulation only. Actual loan terms, origination fees, insurance, and taxes may differ.</p>
+          </section>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="sticky-result" id="stickyResult" hidden>
+    <div class="sticky-result-text">
+      <span class="sticky-result-label" id="stickyResultLabel">Estimate Net Salary</span>
+      <span class="sticky-result-value" id="stickyResultValue">—</span>
+    </div>
+    <button type="button" class="sticky-result-btn" id="stickyResultScroll" aria-label="Scroll to dashboard">↑</button>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -677,7 +1266,6 @@
         "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
       }[ch]));
     }
-
     function debounce(fn, ms = 150) {
       let timer;
       return function (...args) {
@@ -685,10 +1273,13 @@
         timer = setTimeout(() => fn.apply(this, args), ms);
       };
     }
-
-    function confirmAction(message) {
-      return window.confirm(message);
+    function confirmAction(message) { return window.confirm(message); }
+    function rateToPercentNum(m) {
+      const num = Number(m);
+      if (!Number.isFinite(num)) return 100;
+      return Number((num * 100).toFixed(2));
     }
+    function formatPercentFromMultiplier(m) { return `${rateToPercentNum(m)}%`; }
 
     const toastEl = document.getElementById("toast");
     let toastTimer;
@@ -720,27 +1311,126 @@
         try { localStorage.setItem(key, value); return true; }
         catch { showToast("Could not save — storage unavailable"); return false; }
       },
-      remove(key) { try { localStorage.removeItem(key); } catch { /* ignore */ } },
+      remove(key) { try { localStorage.removeItem(key); } catch {} },
     };
 
     function readStoredArray(key) {
       const v = safeStorage.get(key, []);
       return Array.isArray(v) ? v : [];
     }
-
     function readStoredObject(key) {
       const v = safeStorage.get(key, {});
       return v && typeof v === "object" && !Array.isArray(v) ? v : {};
     }
+    function addMonths(date, months) {
+      const d = new Date(date);
+      const targetMonth = d.getMonth() + months;
+      d.setDate(1);
+      d.setMonth(targetMonth);
+      const lastDayOfTargetMonth = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+      d.setDate(Math.min(date.getDate(), lastDayOfTargetMonth));
+      return d;
+    }
+    function getWorkingDaysInMonth(yearMonthStr) {
+      if (!yearMonthStr || !/^\d{4}-\d{2}$/.test(yearMonthStr)) return null;
+      const [y, m] = yearMonthStr.split("-").map(Number);
+      if (!y || !m || m < 1 || m > 12) return null;
+      const daysInMonth = new Date(y, m, 0).getDate();
+      let count = 0;
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dow = new Date(y, m - 1, d).getDay();
+        if (dow !== 0 && dow !== 6) count++;
+      }
+      return count;
+    }
+    function parseDateInput(val) {
+      if (!val || typeof val !== "string") return null;
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(val)) return null;
+      const parts = val.split("-").map(Number);
+      const d = new Date(parts[0], parts[1] - 1, parts[2]);
+      return isNaN(d.getTime()) ? null : d;
+    }
+    function toDateInputValue(d) {
+      if (!d) return "";
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+    function formatDateShort(d) {
+      if (!d) return "—";
+      return d.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+    }
 
-    /* ================= THEME & TABS ================= */
+    /* Next invoice date from anchor.
+       Anchor represents the first/selected invoice date (e.g. 20 Dec 2026).
+       Schedule: anchor, anchor+1 month, anchor+2 months, …
+       Returns the first occurrence strictly after "today".
+       If anchor is in the future, returns anchor itself. */
+    function nextInvoiceFromAnchor(anchor, today) {
+      if (!anchor) return null;
+      const a = new Date(anchor); a.setHours(0, 0, 0, 0);
+      const t = new Date(today); t.setHours(0, 0, 0, 0);
+      if (a > t) return a;
+      const day = Math.max(1, Math.min(28, a.getDate()));
+      let year = t.getFullYear();
+      let month = t.getMonth();
+      let candidate = new Date(year, month, day);
+      if (candidate <= t) {
+        month++;
+        if (month > 11) { month = 0; year++; }
+        candidate = new Date(year, month, day);
+      }
+      return candidate;
+    }
+
+    /* ================= THEME, TABS & ACCENTS ================= */
     const root = document.documentElement;
     const themeToggle = document.getElementById("themeToggle");
+    let activeView = "ot-view";
+
+    const TAB_THEME = {
+      "ot-view": {
+        light: { primary: "#2563eb", hover: "#1d4ed8", soft: "#eff6ff", heroFrom: "#0f766e", heroTo: "#115e59" },
+        dark:  { primary: "#3b82f6", hover: "#60a5fa", soft: "rgba(59, 130, 246, 0.15)", heroFrom: "#0f766e", heroTo: "#115e59" },
+      },
+      "std-view": {
+        light: { primary: "#6366f1", hover: "#4f46e5", soft: "#eef2ff", heroFrom: "#4338ca", heroTo: "#3730a3" },
+        dark:  { primary: "#818cf8", hover: "#a5b4fc", soft: "rgba(129, 140, 248, 0.15)", heroFrom: "#4338ca", heroTo: "#3730a3" },
+      },
+      "casa-view": {
+        light: { primary: "#059669", hover: "#047857", soft: "#ecfdf5", heroFrom: "#047857", heroTo: "#065f46" },
+        dark:  { primary: "#10b981", hover: "#34d399", soft: "rgba(16, 185, 129, 0.15)", heroFrom: "#047857", heroTo: "#065f46" },
+      },
+      "term-view": {
+        light: { primary: "#7c3aed", hover: "#6d28d9", soft: "#f5f3ff", heroFrom: "#6d28d9", heroTo: "#5b21b6" },
+        dark:  { primary: "#a78bfa", hover: "#c4b5fd", soft: "rgba(167, 139, 250, 0.15)", heroFrom: "#6d28d9", heroTo: "#5b21b6" },
+      },
+      "cc-view": {
+        light: { primary: "#d97706", hover: "#b45309", soft: "#fffbeb", heroFrom: "#b45309", heroTo: "#92400e" },
+        dark:  { primary: "#f59e0b", hover: "#fbbf24", soft: "rgba(245, 158, 11, 0.15)", heroFrom: "#b45309", heroTo: "#92400e" },
+      },
+      "loan-view": {
+        light: { primary: "#db2777", hover: "#be185d", soft: "#fdf2f8", heroFrom: "#be185d", heroTo: "#9d174d" },
+        dark:  { primary: "#f472b6", hover: "#f9a8d4", soft: "rgba(244, 114, 182, 0.15)", heroFrom: "#be185d", heroTo: "#9d174d" },
+      },
+    };
+
+    function applyTabTheme(viewId) {
+      const t = TAB_THEME[viewId] || TAB_THEME["ot-view"];
+      const isDark = root.getAttribute("data-theme") === "dark";
+      const c = isDark ? t.dark : t.light;
+      root.style.setProperty("--primary", c.primary);
+      root.style.setProperty("--primary-hover", c.hover);
+      root.style.setProperty("--primary-soft", c.soft);
+      root.style.setProperty("--hero-gradient", `linear-gradient(135deg, ${c.heroFrom}, ${c.heroTo})`);
+    }
 
     function applyTheme(theme) {
       root.setAttribute("data-theme", theme);
       themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
       safeStorage.setString("paycalc_theme", theme);
+      applyTabTheme(activeView);
     }
 
     function initTheme() {
@@ -754,7 +1444,6 @@
 
     const tabBtns = document.querySelectorAll(".tab-btn");
     const views = document.querySelectorAll(".view");
-    let activeView = "ot-view";
 
     function initTabs() {
       tabBtns.forEach((btn) => {
@@ -766,11 +1455,76 @@
             b.setAttribute("aria-selected", String(isCurrent));
           });
           views.forEach((v) => v.classList.toggle("active", v.id === activeView));
+          applyTabTheme(activeView);
+          updateStickyResult();
         });
       });
+      applyTabTheme(activeView);
+      updateStickyResult();
     }
 
-    /* ================= OT & SALARY CALCULATOR ================= */
+    function updateStickyResult() {
+      const el = document.getElementById("stickyResult");
+      if (!el) return;
+      if (activeView === "std-view" || window.innerWidth > 780) {
+        el.hidden = true;
+        return;
+      }
+      el.hidden = false;
+      let label = "Estimate Net Salary";
+      let valueEl = document.getElementById("kpiNetHero");
+      if (activeView === "casa-view") { label = "Final Balance"; valueEl = document.getElementById("casaFinalBalance"); }
+      else if (activeView === "term-view") { label = "Maturity Value"; valueEl = document.getElementById("termMaturityValue"); }
+      else if (activeView === "cc-view") { label = "Months to Pay Off"; valueEl = document.getElementById("ccMonthsToPayoff"); }
+      else if (activeView === "loan-view") {
+        label = document.getElementById("loanHeroLabel")?.textContent || "Monthly Payment";
+        valueEl = document.getElementById("loanHeroValue");
+      }
+      document.getElementById("stickyResultLabel").textContent = label;
+      const v = valueEl && valueEl.textContent ? valueEl.textContent : "—";
+      document.getElementById("stickyResultValue").textContent = v;
+    }
+
+    function initStickyBanner() {
+      const scrollBtn = document.getElementById("stickyResultScroll");
+      if (scrollBtn) {
+        scrollBtn.addEventListener("click", () => {
+          const view = document.getElementById(activeView);
+          if (!view) return;
+          const hero = view.querySelector(".net-hero");
+          if (hero) hero.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+      }
+      window.addEventListener("resize", debounce(updateStickyResult, 100));
+    }
+
+    /* ================= PRESET PILLS ================= */
+    function syncPills(inputEl) {
+      const group = document.querySelector(`.preset-pills[data-target="${inputEl.id}"]`);
+      if (!group) return;
+      group.querySelectorAll(".preset-pill").forEach((p) =>
+        p.classList.toggle("active", p.dataset.value === inputEl.value));
+    }
+    function attachPresetPills(inputEl) {
+      if (!inputEl) return;
+      const group = document.querySelector(`.preset-pills[data-target="${inputEl.id}"]`);
+      if (!group) return;
+      if (inputEl.dataset.pillsAttached !== "1") {
+        inputEl.dataset.pillsAttached = "1";
+        group.addEventListener("click", (e) => {
+          const pill = e.target.closest(".preset-pill");
+          if (!pill) return;
+          inputEl.value = pill.dataset.value;
+          syncPills(inputEl);
+          inputEl.dispatchEvent(new Event("input", { bubbles: true }));
+          inputEl.dispatchEvent(new Event("change", { bubbles: true }));
+        });
+        inputEl.addEventListener("input", () => syncPills(inputEl));
+      }
+      syncPills(inputEl);
+    }
+
+    /* ================= CURRENCY HELPERS ================= */
     const CURRENCY_MAP = {
       USD: { symbol: "$", decimals: 2, suffix: false },
       KHR: { symbol: "៛", decimals: 0, suffix: true },
@@ -779,60 +1533,80 @@
       GBP: { symbol: "£", decimals: 2, suffix: false },
     };
 
+    function formatMoney(amount, currencyCode = "USD") {
+      const cfg = CURRENCY_MAP[currencyCode] || CURRENCY_MAP.USD;
+      const safe = Number.isFinite(amount) ? amount : 0;
+      const formatted = safe.toLocaleString("en-US", {
+        minimumFractionDigits: cfg.decimals,
+        maximumFractionDigits: cfg.decimals,
+      });
+      return cfg.suffix ? `${formatted} ${cfg.symbol}` : `${cfg.symbol}${formatted}`;
+    }
+    function formatHeroMoney(amount, currencyCode = "USD") {
+      const cfg = CURRENCY_MAP[currencyCode] || CURRENCY_MAP.USD;
+      const safe = Number.isFinite(amount) ? amount : 0;
+      const abs = Math.abs(safe);
+      if (abs >= 1_000_000_000) {
+        const s = (safe / 1_000_000_000).toFixed(2) + "B";
+        return cfg.suffix ? `${s} ${cfg.symbol}` : `${cfg.symbol}${s}`;
+      }
+      if (abs >= 1_000_000) {
+        const s = (safe / 1_000_000).toFixed(2) + "M";
+        return cfg.suffix ? `${s} ${cfg.symbol}` : `${cfg.symbol}${s}`;
+      }
+      return formatMoney(safe, currencyCode);
+    }
+    function numVal(el) {
+      if (!el) return 0;
+      const n = parseFloat(el.value);
+      return Number.isFinite(n) && n >= 0 ? n : 0;
+    }
+    function setSelectValue(el, val) {
+      if (!el || !val) return;
+      if ([...el.options].some((o) => o.value === val)) el.value = val;
+    }
+
+    /* ================= SALARY CALCULATOR ================= */
     const DEFAULT_TIERS = [
       { id: "reg", name: "Regular OT", hours: 0, rate: 1.5, locked: true },
       { id: "night", name: "Night Shift OT", hours: 0, rate: 2.0, locked: true },
       { id: "holiday", name: "Holiday / Weekend OT", hours: 0, rate: 2.0, locked: true },
       { id: "night_hol", name: "Night + Holiday OT", hours: 0, rate: 2.5, locked: true },
     ];
-
     const ATTENDANCE_LABELS = {
-      present: "Present",
-      "paid-leave": "Paid leave",
-      "unpaid-absence": "Unpaid absence",
-      holiday: "Holiday",
+      present: "Present", "paid-leave": "Paid leave",
+      "unpaid-absence": "Unpaid absence", holiday: "Holiday",
     };
 
     function normalizeTier(t, i) {
+      const parsedRate = parseFloat(t && t.rate);
+      const safeRate = Number.isFinite(parsedRate) ? Math.max(0, parsedRate) : 1;
       return {
         id: t && t.id ? String(t.id) : `tier_${i}_${Date.now()}`,
         name: t && t.name != null ? String(t.name) : "Custom OT",
         hours: Math.max(0, Number(t && t.hours) || 0),
-        rate: Math.max(0, Number(t && t.rate) || 1),
-        locked: Boolean(t && t.locked),
+        rate: safeRate, locked: Boolean(t && t.locked),
       };
     }
-
     function normalizeOtHistory(arr) {
-      return arr
-        .filter((h) => h && typeof h === "object")
-        .slice(0, 100)
-        .map((h) => ({
-          gross: String(h.gross ?? ""),
-          detail: String(h.detail ?? ""),
-          time: String(h.time ?? ""),
-          employee: String(h.employee ?? ""),
-          employeeId: String(h.employeeId ?? ""),
-          company: String(h.company ?? ""),
-          period: String(h.period ?? ""),
-        }));
+      return arr.filter((h) => h && typeof h === "object").slice(0, 100).map((h) => ({
+        gross: String(h.gross ?? ""), detail: String(h.detail ?? ""),
+        time: String(h.time ?? ""), employee: String(h.employee ?? ""),
+        employeeId: String(h.employeeId ?? ""), company: String(h.company ?? ""),
+        period: String(h.period ?? ""),
+      }));
     }
-
     function normalizeStdHistory(arr) {
-      return arr
-        .filter((h) => h && typeof h === "object" && h.expr != null && h.result != null)
-        .slice(0, 20)
-        .map((h) => ({ expr: String(h.expr), result: String(h.result) }));
+      return arr.filter((h) => h && typeof h === "object" && h.expr != null && h.result != null)
+        .slice(0, 20).map((h) => ({ expr: String(h.expr), result: String(h.result) }));
     }
-
     function normalizeAttendance(arr) {
       return arr
         .filter((e) => e && typeof e === "object"
           && typeof e.date === "string" && e.date
           && e.status && ATTENDANCE_LABELS[e.status])
         .map((e) => ({
-          date: e.date,
-          status: e.status,
+          date: e.date, status: e.status,
           statusLabel: e.statusLabel || ATTENDANCE_LABELS[e.status],
         }));
     }
@@ -840,13 +1614,9 @@
     let otTiers = DEFAULT_TIERS.map((t) => ({ ...t }));
     let otHistory = normalizeOtHistory(readStoredArray("paycalc_ot_history"));
     let attendanceEntries = normalizeAttendance(readStoredArray("paycalc_attendance"));
-
     const savedProfile = readStoredObject("paycalc_employee_profile");
     const savedTiers = readStoredArray("paycalc_ot_tiers");
-    if (savedTiers.length) {
-      otTiers = savedTiers.map(normalizeTier);
-    }
-
+    if (savedTiers.length) otTiers = savedTiers.map(normalizeTier);
     let unpaidSource = null;
 
     const currencyEl = document.getElementById("currency");
@@ -863,7 +1633,6 @@
     const grossTotalDisplayEl = document.getElementById("grossTotalDisplay");
     const breakdownListEl = document.getElementById("breakdownList");
     const otHistoryListEl = document.getElementById("otHistoryList");
-    const attendanceListEl = document.getElementById("attendanceList");
     const employeeNameEl = document.getElementById("employeeName");
     const employeeIdEl = document.getElementById("employeeId");
     const companyNameEl = document.getElementById("companyName");
@@ -878,22 +1647,13 @@
 
     function saveDraft() {
       safeStorage.set(DRAFT_KEY, {
-        currency: currencyEl.value,
-        payBasis: payBasisEl.value,
-        salary: salaryInputEl.value,
-        workDays: workDaysEl.value,
+        currency: currencyEl.value, payBasis: payBasisEl.value,
+        salary: salaryInputEl.value, workDays: workDaysEl.value,
         hoursPerDay: hoursPerDayEl.value,
         unpaidAbsenceDays: unpaidAbsenceDaysEl.value,
-        allowance: allowanceInputEl.value,
-        taxRate: taxRateEl.value,
+        allowance: allowanceInputEl.value, taxRate: taxRateEl.value,
       });
     }
-
-    function setSelectValue(el, val) {
-      if (!el || !val) return;
-      if ([...el.options].some((o) => o.value === val)) el.value = val;
-    }
-
     function loadDraft() {
       const d = safeStorage.get(DRAFT_KEY);
       if (!d || typeof d !== "object") return;
@@ -906,121 +1666,130 @@
       if (d.allowance != null) allowanceInputEl.value = d.allowance;
       if (d.taxRate != null) taxRateEl.value = d.taxRate;
     }
-
     function saveEmployeeProfile() {
       safeStorage.set("paycalc_employee_profile", {
-        name: employeeNameEl.value,
-        id: employeeIdEl.value,
-        company: companyNameEl.value,
-        period: payPeriodEl.value,
+        name: employeeNameEl.value, id: employeeIdEl.value,
+        company: companyNameEl.value, period: payPeriodEl.value,
       });
     }
-
     [employeeNameEl, employeeIdEl, companyNameEl].forEach((el) =>
-      el.addEventListener("input", saveEmployeeProfile)
-    );
-    payPeriodEl.addEventListener("input", () => {
+      el.addEventListener("input", saveEmployeeProfile));
+
+    function syncWorkingDaysOnLoad() {
+      const d = safeStorage.get(DRAFT_KEY);
+      const draftWD = d && d.workDays != null ? String(d.workDays) : "";
+      if (draftWD && draftWD !== "26") return;
+      const wd = getWorkingDaysInMonth(payPeriodEl.value);
+      if (wd != null && wd > 0) { workDaysEl.value = wd; saveDraft(); }
+    }
+
+    function handlePayPeriodChange() {
       saveEmployeeProfile();
+      const wd = getWorkingDaysInMonth(payPeriodEl.value);
+      if (wd != null && wd > 0) { workDaysEl.value = wd; saveDraft(); recalculateOt(); }
       renderAttendance();
-    });
-
-    function formatMoney(amount, currencyCode = currencyEl.value) {
-      const cfg = CURRENCY_MAP[currencyCode] || CURRENCY_MAP.USD;
-      const safe = Number.isFinite(amount) ? amount : 0;
-      const formatted = safe.toLocaleString("en-US", {
-        minimumFractionDigits: cfg.decimals,
-        maximumFractionDigits: cfg.decimals,
-      });
-      return cfg.suffix ? `${formatted} ${cfg.symbol}` : `${cfg.symbol}${formatted}`;
     }
+    payPeriodEl.addEventListener("input", handlePayPeriodChange);
+    payPeriodEl.addEventListener("change", handlePayPeriodChange);
 
-    function numVal(el) {
-      const n = parseFloat(el.value);
-      return Number.isFinite(n) && n >= 0 ? n : 0;
-    }
+    function persistAttendance() { safeStorage.set("paycalc_attendance", attendanceEntries); }
 
-    /* ---------- Attendance ---------- */
-    function persistAttendance() {
-      safeStorage.set("paycalc_attendance", attendanceEntries);
+    function renderAttendanceCalendar() {
+      const container = document.getElementById("attendanceCalendar");
+      if (!container) return;
+      const period = payPeriodEl.value;
+      if (!period) {
+        container.innerHTML = '<p class="empty-note">Select a pay period to view the calendar.</p>';
+        return;
+      }
+      const [year, month] = period.split("-").map(Number);
+      if (!year || !month || month < 1 || month > 12) {
+        container.innerHTML = '<p class="empty-note">Invalid pay period.</p>';
+        return;
+      }
+      const firstDay = new Date(year, month - 1, 1);
+      const daysInMonth = new Date(year, month, 0).getDate();
+      const startDow = firstDay.getDay();
+      const todayISO = new Date().toISOString().slice(0, 10);
+      const dayLabels = ["S", "M", "T", "W", "T", "F", "S"];
+      const dayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+      let html = dayLabels.map((d, i) =>
+        `<div class="cal-head" aria-label="${dayNames[i]}">${d}</div>`).join("");
+      for (let i = 0; i < startDow; i++) {
+        html += `<div class="cal-cell cal-empty" aria-hidden="true"></div>`;
+      }
+      const entriesByDate = {};
+      attendanceEntries.forEach((e) => { if (e.date) entriesByDate[e.date] = e; });
+      for (let d = 1; d <= daysInMonth; d++) {
+        const iso = `${period}-${String(d).padStart(2, "0")}`;
+        const entry = entriesByDate[iso];
+        const status = entry ? entry.status : null;
+        const classes = ["cal-cell"];
+        if (status) classes.push(`cal-${status}`);
+        if (iso === todayISO) classes.push("cal-today");
+        const label = entry ? entry.statusLabel : "No record";
+        html += `<button type="button" class="${classes.join(" ")}" data-cal-date="${iso}" title="${escapeHtml(label)} — click to change" aria-label="${d}, ${escapeHtml(label)}">${d}</button>`;
+      }
+      container.innerHTML = html;
     }
 
     function renderAttendance() {
+      renderAttendanceCalendar();
       const selectedPeriod = payPeriodEl.value;
       const visible = selectedPeriod
         ? attendanceEntries.filter((e) => e.date && e.date.startsWith(selectedPeriod))
         : attendanceEntries.slice();
-
-      if (!visible.length) {
-        attendanceListEl.innerHTML =
-          `<p class="empty-note">No attendance days recorded for this period.</p>`;
-      } else {
-        visible.sort((a, b) => a.date.localeCompare(b.date));
-        attendanceListEl.innerHTML = visible
-          .map((entry) => {
-            const originalIndex = attendanceEntries.indexOf(entry);
-            return `
-              <div class="attendance-row">
-                <span><strong>${escapeHtml(entry.date)}</strong><br><small>${escapeHtml(entry.statusLabel)}</small></span>
-                <button type="button" data-attendance-remove="${originalIndex}" aria-label="Remove attendance entry">×</button>
-              </div>`;
-          })
-          .join("");
-      }
-
       if (visible.length > 0) {
         const derived = visible.filter((e) => e.status === "unpaid-absence").length;
         if (unpaidAbsenceDaysEl.value !== String(derived)) {
-          unpaidAbsenceDaysEl.value = String(derived);
-          saveDraft();
+          unpaidAbsenceDaysEl.value = String(derived); saveDraft();
         }
         unpaidSource = "attendance";
       } else if (unpaidSource === "attendance") {
-        if (unpaidAbsenceDaysEl.value !== "0") {
-          unpaidAbsenceDaysEl.value = "0";
-          saveDraft();
-        }
+        if (unpaidAbsenceDaysEl.value !== "0") { unpaidAbsenceDaysEl.value = "0"; saveDraft(); }
       }
-
       recalculateOt();
     }
 
     function initAttendance() {
-      document.getElementById("addAttendanceBtn").addEventListener("click", () => {
-        const date = document.getElementById("attendanceDate").value;
-        const status = document.getElementById("attendanceStatus").value;
-        if (!date) { showToast("Choose an attendance date first"); return; }
-        if (attendanceEntries.some((e) => e.date === date)) {
-          showToast("That date is already recorded"); return;
-        }
-        attendanceEntries.push({
-          date,
-          status,
-          statusLabel: ATTENDANCE_LABELS[status],
+      const calEl = document.getElementById("attendanceCalendar");
+      if (calEl) {
+        calEl.addEventListener("click", (e) => {
+          const cell = e.target.closest(".cal-cell[data-cal-date]");
+          if (!cell) return;
+          const date = cell.dataset.calDate;
+          const paintStatus = document.getElementById("paintStatus").value;
+          const idx = attendanceEntries.findIndex((en) => en.date === date);
+          if (paintStatus === "clear") { if (idx !== -1) attendanceEntries.splice(idx, 1); }
+          else if (ATTENDANCE_LABELS[paintStatus]) {
+            const next = { date, status: paintStatus, statusLabel: ATTENDANCE_LABELS[paintStatus] };
+            if (idx !== -1) attendanceEntries[idx] = next; else attendanceEntries.push(next);
+          }
+          persistAttendance(); renderAttendance();
         });
-        persistAttendance();
-        renderAttendance();
-        showToast("Attendance day added");
-      });
-
-      attendanceListEl.addEventListener("click", (e) => {
-        const btn = e.target.closest("[data-attendance-remove]");
-        if (!btn) return;
-        const idx = Number(btn.dataset.attendanceRemove);
-        if (!Number.isInteger(idx) || idx < 0 || idx >= attendanceEntries.length) return;
-        attendanceEntries.splice(idx, 1);
-        persistAttendance();
-        renderAttendance();
-      });
+      }
+      const clearBtn = document.getElementById("clearAttendanceBtn");
+      if (clearBtn) {
+        clearBtn.addEventListener("click", () => {
+          const period = payPeriodEl.value;
+          if (!period) return;
+          const inPeriod = attendanceEntries.filter((e) => e.date && e.date.startsWith(period));
+          if (!inPeriod.length) { showToast("No attendance days to clear"); return; }
+          if (!confirmAction(`Clear ${inPeriod.length} attendance day(s) for ${period}?`)) return;
+          attendanceEntries = attendanceEntries.filter((e) => !e.date || !e.date.startsWith(period));
+          persistAttendance(); renderAttendance();
+          showToast("Attendance cleared for this period");
+        });
+      }
     }
 
-    /* ---------- OT rows ---------- */
     function renderOtRows() {
-      if (!otTiers.length) {
-        otTiers = DEFAULT_TIERS.map((t) => ({ ...t }));
-      }
+      if (!otTiers.length) otTiers = DEFAULT_TIERS.map((t) => ({ ...t }));
       safeStorage.set("paycalc_ot_tiers", otTiers);
       otListEl.innerHTML = "";
       otTiers.forEach((tier, idx) => {
+        const ratePercentValue = rateToPercentNum(tier.rate);
         const row = document.createElement("div");
         row.className = "ot-row";
         row.dataset.index = idx;
@@ -1034,8 +1803,8 @@
             <input type="number" min="0" step="0.5" data-field="hours" value="${tier.hours}" aria-label="OT Hours" />
           </div>
           <div class="ot-cell">
-            <span class="ot-label">Rate (×)</span>
-            <input type="number" min="0" step="0.1" data-field="rate" value="${tier.rate}" aria-label="OT Multiplier" />
+            <span class="ot-label">Rate (%)</span>
+            <input type="number" min="0" step="1" data-field="rate" value="${ratePercentValue}" aria-label="OT Rate (%)" />
           </div>
           <div class="ot-cell">
             <span class="ot-label">Pay</span>
@@ -1061,10 +1830,7 @@
       const allowance = numVal(allowanceInputEl);
       const taxRate = Math.min(100, numVal(taxRateEl));
 
-      let baseHourly = 0;
-      let basePay = 0;
-      let baseNote = "";
-
+      let baseHourly = 0, basePay = 0, baseNote = "";
       if (basis === "monthly") {
         basePay = salary * (payableDays / workDays);
         baseHourly = salary / (workDays * hoursPerDay);
@@ -1079,15 +1845,12 @@
         baseNote = `${formatMoney(salary, currency)}/hr × ${payableDays * hoursPerDay} payable hrs`;
       }
 
-      let totalOtHours = 0;
-      let totalOtPay = 0;
-
+      let totalOtHours = 0, totalOtPay = 0;
       const items = otTiers.map((t) => {
         const hrs = Math.max(0, Number(t.hours) || 0);
         const rate = Math.max(0, Number(t.rate) || 0);
         const pay = baseHourly * rate * hrs;
-        totalOtHours += hrs;
-        totalOtPay += pay;
+        totalOtHours += hrs; totalOtPay += pay;
         return { name: t.name || "Custom OT", hours: hrs, rate, pay };
       });
 
@@ -1103,17 +1866,13 @@
     }
 
     function recalculateOt() {
-      const labelMap = {
-        monthly: "Base Monthly Salary",
-        daily: "Base Daily Rate",
-        hourly: "Base Hourly Rate",
-      };
+      const labelMap = { monthly: "Base Monthly Salary", daily: "Base Daily Rate", hourly: "Base Hourly Rate" };
       salaryLabelEl.textContent = labelMap[payBasisEl.value];
 
       const state = computeOtState();
       hourlyRateDisplayEl.textContent = `${formatMoney(state.baseHourly, state.currency)} / hr`;
       grossTotalDisplayEl.textContent = formatMoney(state.gross, state.currency);
-      document.getElementById("kpiNetHero").textContent = formatMoney(state.netPay, state.currency);
+      document.getElementById("kpiNetHero").textContent = formatHeroMoney(state.netPay, state.currency);
       document.getElementById("kpiBasePay").textContent = formatMoney(state.basePay, state.currency);
       document.getElementById("kpiOtPay").textContent = formatMoney(state.totalOtPay, state.currency);
       document.getElementById("kpiTax").textContent = formatMoney(state.taxAmount, state.currency);
@@ -1135,47 +1894,40 @@
         if (subEl) subEl.textContent = formatMoney(item.pay, state.currency);
       });
 
-      const rowsHtml = [
-        `<div class="breakdown-item">
-          <div>Base Pay<span class="meta">${escapeHtml(state.baseNote)}</span></div>
-          <div class="val">${formatMoney(state.basePay, state.currency)}</div>
-        </div>`,
-      ];
+      const rowsHtml = [`<div class="breakdown-item">
+        <div>Base Pay<span class="meta">${escapeHtml(state.baseNote)}</span></div>
+        <div class="val">${formatMoney(state.basePay, state.currency)}</div>
+      </div>`];
 
       state.items.forEach((item) => {
         if (item.hours > 0) {
-          rowsHtml.push(`
-            <div class="breakdown-item">
-              <div>${escapeHtml(item.name)}<span class="meta">${item.hours} hrs × ${item.rate}× (${formatMoney(state.baseHourly * item.rate, state.currency)}/hr)</span></div>
-              <div class="val">${formatMoney(item.pay, state.currency)}</div>
-            </div>
-          `);
+          rowsHtml.push(`<div class="breakdown-item">
+            <div>${escapeHtml(item.name)}<span class="meta">${item.hours} hrs × ${formatPercentFromMultiplier(item.rate)} (${formatMoney(state.baseHourly * item.rate, state.currency)}/hr)</span></div>
+            <div class="val">${formatMoney(item.pay, state.currency)}</div>
+          </div>`);
         }
       });
-
       if (state.unpaidAbsenceDays > 0) {
         rowsHtml.push(`<div class="breakdown-item"><div>Unpaid Absence<span class="meta">${state.unpaidAbsenceDays} day(s) deducted from base pay</span></div><div class="val">${state.payableDays} payable days</div></div>`);
       }
       if (state.allowance > 0) {
         rowsHtml.push(`<div class="breakdown-item"><div>Bonus / Allowance</div><div class="val">${formatMoney(state.allowance, state.currency)}</div></div>`);
       }
-
-      rowsHtml.push(`
-        <div class="breakdown-item">
-          <div><strong>Total OT Pay</strong><span class="meta">${state.totalOtHours} overtime hours</span></div>
-          <div class="val" style="color:var(--primary);">${formatMoney(state.totalOtPay, state.currency)}</div>
-        </div>
-        <div class="breakdown-item">
-          <div>Estimated Tax Deduction<span class="meta">${state.taxRate.toFixed(2)}% of gross pay</span></div>
-          <div class="val" style="color:var(--danger);">−${formatMoney(state.taxAmount, state.currency)}</div>
-        </div>
-        <div class="breakdown-item">
-          <div><strong>Estimated Net Take-Home Pay</strong><span class="meta">Gross pay minus estimated tax</span></div>
-          <div class="val" style="color:var(--accent);font-size:1.05rem;">${formatMoney(state.netPay, state.currency)}</div>
-        </div>
-      `);
+      rowsHtml.push(`<div class="breakdown-item">
+        <div><strong>Total OT Pay</strong><span class="meta">${state.totalOtHours} overtime hours</span></div>
+        <div class="val" style="color:var(--primary);">${formatMoney(state.totalOtPay, state.currency)}</div>
+      </div>
+      <div class="breakdown-item">
+        <div>Estimated Tax Deduction<span class="meta">${state.taxRate.toFixed(2)}% of gross pay</span></div>
+        <div class="val" style="color:var(--danger);">−${formatMoney(state.taxAmount, state.currency)}</div>
+      </div>
+      <div class="breakdown-item">
+        <div><strong>Estimate Net Salary</strong><span class="meta">Gross pay minus estimated tax</span></div>
+        <div class="val" style="color:var(--accent);font-size:1.05rem;">${formatMoney(state.netPay, state.currency)}</div>
+      </div>`);
 
       breakdownListEl.innerHTML = rowsHtml.join("");
+      updateStickyResult();
     }
 
     const debouncedRecalc = debounce(recalculateOt, 100);
@@ -1185,13 +1937,11 @@
       unpaidAbsenceDaysEl, allowanceInputEl, taxRateEl].forEach((el) => {
       el.addEventListener("input", () => {
         if (el === unpaidAbsenceDaysEl) unpaidSource = "manual";
-        debouncedRecalc();
-        debouncedSaveDraft();
+        debouncedRecalc(); debouncedSaveDraft();
       });
       el.addEventListener("change", () => {
         if (el === unpaidAbsenceDaysEl) unpaidSource = "manual";
-        recalculateOt();
-        saveDraft();
+        recalculateOt(); saveDraft();
       });
     });
 
@@ -1201,11 +1951,9 @@
       const idx = Number(row.dataset.index);
       const field = e.target.dataset.field;
       if (!otTiers[idx]) return;
-      if (field === "name") {
-        otTiers[idx].name = e.target.value;
-      } else if (field === "hours" || field === "rate") {
-        otTiers[idx][field] = parseFloat(e.target.value) || 0;
-      }
+      if (field === "name") otTiers[idx].name = e.target.value;
+      else if (field === "hours") otTiers[idx].hours = parseFloat(e.target.value) || 0;
+      else if (field === "rate") otTiers[idx].rate = (parseFloat(e.target.value) || 0) / 100;
       safeStorage.set("paycalc_ot_tiers", otTiers);
       recalculateOt();
     });
@@ -1219,56 +1967,39 @@
       renderOtRows();
     });
 
-    /* ---------- History ---------- */
     function renderOtHistory() {
       if (!otHistory.length) {
         otHistoryListEl.innerHTML = `<p class="empty-note">No saved OT calculations yet.</p>`;
         return;
       }
-      otHistoryListEl.innerHTML = otHistory
-        .map((h) => `
-          <div class="history-item">
-            <div>
-              <strong>${escapeHtml(h.gross)}</strong>
-              <small>${escapeHtml(h.detail)}</small>
-            </div>
-            <small>${escapeHtml(h.time)}</small>
-          </div>`)
-        .join("");
+      otHistoryListEl.innerHTML = otHistory.map((h) => `
+        <div class="history-item">
+          <div><strong>${escapeHtml(h.gross)}</strong><small>${escapeHtml(h.detail)}</small></div>
+          <small>${escapeHtml(h.time)}</small>
+        </div>`).join("");
     }
 
-    /* ---------- OT action buttons ---------- */
     function initOtActions() {
       document.getElementById("addTierBtn").addEventListener("click", () => {
         otTiers.push({
           id: `custom_${Date.now()}`,
           name: `Custom OT ${otTiers.length - 3}`,
-          hours: 0,
-          rate: 2.0,
-          locked: false,
+          hours: 0, rate: 2.0, locked: false,
         });
         renderOtRows();
       });
-
       document.getElementById("resetOtBtn").addEventListener("click", () => {
         const hasOt = otTiers.some((t) => (Number(t.hours) || 0) > 0);
         if (hasOt && !confirmAction("Reset the OT calculator? Current hours and salary fields will be cleared.")) return;
-        currencyEl.value = "USD";
-        payBasisEl.value = "monthly";
-        salaryInputEl.value = "1000";
-        workDaysEl.value = "26";
-        hoursPerDayEl.value = "8";
-        unpaidAbsenceDaysEl.value = "0";
-        allowanceInputEl.value = "0";
-        taxRateEl.value = "0";
+        currencyEl.value = "USD"; payBasisEl.value = "monthly";
+        salaryInputEl.value = "1000"; workDaysEl.value = "26";
+        hoursPerDayEl.value = "8"; unpaidAbsenceDaysEl.value = "0";
+        allowanceInputEl.value = "0"; taxRateEl.value = "0";
         unpaidSource = null;
         otTiers = DEFAULT_TIERS.map((t) => ({ ...t }));
-        saveDraft();
-        renderOtRows();
-        renderAttendance();
+        saveDraft(); renderOtRows(); renderAttendance();
         showToast("OT calculator reset");
       });
-
       document.getElementById("copyOtBtn").addEventListener("click", async () => {
         const s = computeOtState();
         const lines = [
@@ -1280,92 +2011,62 @@
           `Base Pay: ${formatMoney(s.basePay, s.currency)} (${s.baseNote})`,
           `Unpaid Absence Days: ${s.unpaidAbsenceDays}`,
           `Hourly Rate: ${formatMoney(s.baseHourly, s.currency)}/hr`,
-          ...s.items.filter((i) => i.hours > 0)
-            .map((i) => `- ${i.name}: ${i.hours}h × ${i.rate}× = ${formatMoney(i.pay, s.currency)}`),
+          ...s.items.filter((i) => i.hours > 0).map((i) => `- ${i.name}: ${i.hours}h × ${formatPercentFromMultiplier(i.rate)} = ${formatMoney(i.pay, s.currency)}`),
           ...(s.allowance > 0 ? [`Bonus/Allowance: ${formatMoney(s.allowance, s.currency)}`] : []),
           `Total OT: ${s.totalOtHours}h (${formatMoney(s.totalOtPay, s.currency)})`,
           `Total Gross Pay: ${formatMoney(s.gross, s.currency)}`,
           `Estimated Tax (${s.taxRate.toFixed(2)}%): ${formatMoney(s.taxAmount, s.currency)}`,
-          `Estimated Net Pay: ${formatMoney(s.netPay, s.currency)}`,
+          `Estimate Net Salary: ${formatMoney(s.netPay, s.currency)}`,
         ];
-        try {
-          await navigator.clipboard.writeText(lines.join("\n"));
-          showToast("Summary copied to clipboard");
-        } catch {
-          showToast("Copy failed — clipboard blocked");
-        }
+        try { await navigator.clipboard.writeText(lines.join("\n")); showToast("Summary copied to clipboard"); }
+        catch { showToast("Copy failed — clipboard blocked"); }
       });
-
       document.getElementById("saveOtBtn").addEventListener("click", () => {
         const s = computeOtState();
         otHistory.unshift({
           gross: formatMoney(s.gross, s.currency),
-          employee: employeeNameEl.value,
-          employeeId: employeeIdEl.value,
-          company: companyNameEl.value,
-          period: payPeriodEl.value,
+          employee: employeeNameEl.value, employeeId: employeeIdEl.value,
+          company: companyNameEl.value, period: payPeriodEl.value,
           detail: `${employeeNameEl.value ? employeeNameEl.value + " · " : ""}${payPeriodEl.value || "No period"} · Net ${formatMoney(s.netPay, s.currency)} · Tax ${s.taxRate.toFixed(2)}% (${formatMoney(s.taxAmount, s.currency)}) · Base ${formatMoney(s.basePay, s.currency)} + OT ${s.totalOtHours}h (${formatMoney(s.totalOtPay, s.currency)})`,
-          time: new Date().toLocaleDateString(undefined, {
-            month: "short", day: "numeric", hour: "2-digit", minute: "2-digit",
-          }),
+          time: new Date().toLocaleDateString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }),
         });
         otHistory = otHistory.slice(0, 15);
         safeStorage.set("paycalc_ot_history", otHistory);
-        renderOtHistory();
-        showToast("Saved to history");
+        renderOtHistory(); showToast("Saved to history");
       });
-
       document.getElementById("clearOtHistoryBtn").addEventListener("click", () => {
         if (!otHistory.length) return;
         if (!confirmAction("Delete all saved OT calculations? This cannot be undone.")) return;
         otHistory = [];
         safeStorage.remove("paycalc_ot_history");
-        renderOtHistory();
-        showToast("History cleared");
+        renderOtHistory(); showToast("History cleared");
       });
-
       document.getElementById("printPayslipBtn").addEventListener("click", () => {
         const win = window.open("", "_blank");
         if (!win) { showToast("Allow pop-ups to print the payslip"); return; }
-        win.document.open();
-        win.document.write(buildPayslipHtml(computeOtState()));
-        win.document.close();
+        win.document.open(); win.document.write(buildPayslipHtml(computeOtState())); win.document.close();
       });
-
       document.getElementById("exportOtCsvBtn").addEventListener("click", () => {
         const s = computeOtState();
         const rows = [
-          ["PayCalc Salary Report"],
-          ["Date", new Date().toLocaleString()],
-          ["Employee", employeeNameEl.value],
-          ["Employee ID", employeeIdEl.value],
-          ["Company", companyNameEl.value],
-          ["Pay Period", payPeriodEl.value],
-          ["Currency", s.currency],
-          ["Pay Basis", s.basis],
-          ["Base Pay", s.basePay],
-          ["Unpaid Absence Days", s.unpaidAbsenceDays],
-          ["Overtime Hours", s.totalOtHours],
-          ["Overtime Pay", s.totalOtPay],
-          ["Bonus / Allowance", s.allowance],
-          ["Gross Pay", s.gross],
-          ["Tax Rate (%)", s.taxRate],
-          ["Tax Amount", s.taxAmount],
-          ["Net Pay", s.netPay],
-          [],
-          ["OT Category", "Hours", "Multiplier", "Pay"],
-          ...s.items.filter((i) => i.hours > 0).map((i) => [i.name, i.hours, i.rate, i.pay]),
+          ["PayCalc Salary Report"], ["Date", new Date().toLocaleString()],
+          ["Employee", employeeNameEl.value], ["Employee ID", employeeIdEl.value],
+          ["Company", companyNameEl.value], ["Pay Period", payPeriodEl.value],
+          ["Currency", s.currency], ["Pay Basis", s.basis],
+          ["Base Pay", s.basePay], ["Unpaid Absence Days", s.unpaidAbsenceDays],
+          ["Overtime Hours", s.totalOtHours], ["Overtime Pay", s.totalOtPay],
+          ["Bonus / Allowance", s.allowance], ["Gross Pay", s.gross],
+          ["Tax Rate (%)", s.taxRate], ["Tax Amount", s.taxAmount], ["Net Pay", s.netPay],
+          [], ["OT Category", "Hours", "Rate (%)", "Pay"],
+          ...s.items.filter((i) => i.hours > 0).map((i) => [i.name, i.hours, rateToPercentNum(i.rate), i.pay]),
         ];
-        const csv = rows
-          .map((row) => row.map((cell) => `"${String(cell ?? "").replace(/"/g, '""')}"`).join(","))
-          .join("\r\n");
+        const csv = rows.map((row) => row.map((cell) => `"${String(cell ?? "").replace(/"/g, '""')}"`).join(",")).join("\r\n");
         const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
         a.download = `paycalc-report-${new Date().toISOString().slice(0, 10)}.csv`;
-        a.click();
-        URL.revokeObjectURL(url);
+        a.click(); URL.revokeObjectURL(url);
         showToast("CSV report exported");
       });
     }
@@ -1373,16 +2074,14 @@
     function buildPayslipHtml(s) {
       const rows = [
         ["Base Pay", formatMoney(s.basePay, s.currency)],
-        ...s.items.filter((i) => i.hours > 0)
-          .map((i) => [`${i.name} (${i.hours}h × ${i.rate}×)`, formatMoney(i.pay, s.currency)]),
+        ...s.items.filter((i) => i.hours > 0).map((i) => [`${i.name} (${i.hours}h × ${formatPercentFromMultiplier(i.rate)})`, formatMoney(i.pay, s.currency)]),
         ["Bonus / Allowance", formatMoney(s.allowance, s.currency)],
         ["Total Gross Pay", formatMoney(s.gross, s.currency)],
         [`Estimated Tax (${s.taxRate.toFixed(2)}%)`, `−${formatMoney(s.taxAmount, s.currency)}`],
-        ["NET TAKE-HOME PAY", formatMoney(s.netPay, s.currency)],
+        ["ESTIMATE NET SALARY", formatMoney(s.netPay, s.currency)],
       ];
-      const tableRows = rows
-        .map(([label, value]) => `<tr><td>${escapeHtml(label)}</td><td style="text-align:right">${escapeHtml(value)}</td></tr>`)
-        .join("");
+      const tableRows = rows.map(([label, value]) =>
+        `<tr><td>${escapeHtml(label)}</td><td style="text-align:right">${escapeHtml(value)}</td></tr>`).join("");
       return `<!doctype html><html><head><meta charset="utf-8"><title>PayCalc Payslip</title><style>
         body{font:15px Arial;max-width:760px;margin:40px auto;color:#172033;padding:0 20px}
         h1{margin-bottom:4px}p{color:#667085}.meta{margin:22px 0;line-height:1.8}
@@ -1409,25 +2108,24 @@
       </body></html>`;
     }
 
-    /* ---------- Backup / Restore ---------- */
     function initBackupRestore() {
       document.getElementById("backupDataBtn").addEventListener("click", () => {
         const backup = {
-          app: "PayCalc",
-          version: 1,
-          createdAt: new Date().toISOString(),
+          app: "PayCalc", version: 3, createdAt: new Date().toISOString(),
           data: {
             otHistory,
             stdHistory: readStoredArray("paycalc_std_history"),
             attendanceEntries,
             employeeProfile: {
-              name: employeeNameEl.value,
-              id: employeeIdEl.value,
-              company: companyNameEl.value,
-              period: payPeriodEl.value,
+              name: employeeNameEl.value, id: employeeIdEl.value,
+              company: companyNameEl.value, period: payPeriodEl.value,
             },
             otTiers,
             draft: safeStorage.get(DRAFT_KEY),
+            casaDraft: safeStorage.get(CASA_DRAFT_KEY),
+            termDraft: safeStorage.get(TERM_DRAFT_KEY),
+            ccDraft: safeStorage.get(CC_DRAFT_KEY),
+            loanDraft: safeStorage.get(LOAN_DRAFT_KEY),
           },
         };
         const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
@@ -1435,14 +2133,11 @@
         const a = document.createElement("a");
         a.href = url;
         a.download = `paycalc-backup-${new Date().toISOString().slice(0, 10)}.json`;
-        a.click();
-        URL.revokeObjectURL(url);
+        a.click(); URL.revokeObjectURL(url);
         showToast("Backup downloaded");
       });
-
       const restoreInput = document.getElementById("restoreDataFile");
       document.getElementById("restoreDataBtn").addEventListener("click", () => restoreInput.click());
-
       restoreInput.addEventListener("change", async () => {
         const file = restoreInput.files && restoreInput.files[0];
         if (!file) return;
@@ -1450,62 +2145,57 @@
           let parsed;
           try { parsed = JSON.parse(await file.text()); }
           catch { throw new Error("Invalid JSON file"); }
-
           if (parsed.app !== "PayCalc" || !parsed.data ||
               !Array.isArray(parsed.data.otHistory) || !Array.isArray(parsed.data.otTiers)) {
             throw new Error("Not a valid PayCalc backup");
           }
-
           if (!confirmAction("Restoring will replace all current data. Continue?")) {
             restoreInput.value = "";
             return;
           }
-
           const restoredTiers = parsed.data.otTiers
             .filter((t) => t && typeof t === "object")
             .map(normalizeTier);
-          otTiers = restoredTiers.length
-            ? restoredTiers
-            : DEFAULT_TIERS.map((t) => ({ ...t }));
-
+          otTiers = restoredTiers.length ? restoredTiers : DEFAULT_TIERS.map((t) => ({ ...t }));
           otHistory = normalizeOtHistory(parsed.data.otHistory);
           attendanceEntries = Array.isArray(parsed.data.attendanceEntries)
-            ? normalizeAttendance(parsed.data.attendanceEntries)
-            : [];
-
+            ? normalizeAttendance(parsed.data.attendanceEntries) : [];
           safeStorage.set("paycalc_ot_history", otHistory);
           safeStorage.set("paycalc_attendance", attendanceEntries);
           safeStorage.set("paycalc_ot_tiers", otTiers);
-
           if (Array.isArray(parsed.data.stdHistory)) {
             stdHistory = normalizeStdHistory(parsed.data.stdHistory);
             safeStorage.set("paycalc_std_history", stdHistory);
             renderStdHistory();
           }
-
           if (parsed.data.draft && typeof parsed.data.draft === "object") {
-            safeStorage.set(DRAFT_KEY, parsed.data.draft);
-            loadDraft();
+            safeStorage.set(DRAFT_KEY, parsed.data.draft); loadDraft();
           }
-
+          if (parsed.data.casaDraft && typeof parsed.data.casaDraft === "object") {
+            safeStorage.set(CASA_DRAFT_KEY, parsed.data.casaDraft); loadCasaDraft();
+          }
+          if (parsed.data.termDraft && typeof parsed.data.termDraft === "object") {
+            safeStorage.set(TERM_DRAFT_KEY, parsed.data.termDraft); loadTermDraft();
+          }
+          if (parsed.data.ccDraft && typeof parsed.data.ccDraft === "object") {
+            safeStorage.set(CC_DRAFT_KEY, parsed.data.ccDraft); loadCcDraft();
+          }
+          if (parsed.data.loanDraft && typeof parsed.data.loanDraft === "object") {
+            safeStorage.set(LOAN_DRAFT_KEY, parsed.data.loanDraft); loadLoanDraft();
+          }
           const profile = parsed.data.employeeProfile || {};
           employeeNameEl.value = profile.name || "";
           employeeIdEl.value = profile.id || "";
           companyNameEl.value = profile.company || "";
           payPeriodEl.value = profile.period || new Date().toISOString().slice(0, 7);
           saveEmployeeProfile();
-
           unpaidSource = null;
-
-          renderOtRows();
-          renderAttendance();
-          renderOtHistory();
+          renderOtRows(); renderAttendance(); renderOtHistory();
+          recalcCasa(); recalcTerm(); syncCcSlider(); recalcCC(); recalcLoan();
           showToast("Backup restored successfully");
         } catch (err) {
           showToast("Restore failed: " + (err && err.message ? err.message : "unknown error"));
-        } finally {
-          restoreInput.value = "";
-        }
+        } finally { restoreInput.value = ""; }
       });
     }
 
@@ -1517,25 +2207,13 @@
     const stdHistoryListEl = document.getElementById("stdHistoryList");
 
     let stdState = {
-      current: "0",
-      prev: null,
-      op: null,
-      resetNext: false,
-      lastOp: null,
-      lastOperand: null,
-      expr: "",
-      error: false,
+      current: "0", prev: null, op: null, resetNext: false,
+      lastOp: null, lastOperand: null, expr: "", error: false,
     };
-
     let stdHistory = normalizeStdHistory(readStoredArray("paycalc_std_history"));
-
     const OP_SYMBOL = { "+": "+", "-": "−", "*": "×", "/": "÷" };
 
-    function cleanFloat(n) {
-      if (!Number.isFinite(n)) return null;
-      return parseFloat(n.toPrecision(12));
-    }
-
+    function cleanFloat(n) { return Number.isFinite(n) ? parseFloat(n.toPrecision(12)) : null; }
     function formatDisplayNumber(str) {
       if (str == null) return "0";
       str = String(str);
@@ -1549,7 +2227,6 @@
       if (str.endsWith(".")) return `${prefix}${formattedInt}.`;
       return decPart !== undefined ? `${prefix}${formattedInt}.${decPart}` : `${prefix}${formattedInt}`;
     }
-
     function updateCalcUI() {
       calcExprEl.textContent = stdState.expr || "\u00A0";
       calcValueEl.textContent = formatDisplayNumber(stdState.current);
@@ -1557,7 +2234,6 @@
       calcValueEl.style.fontSize = len > 16 ? "1.35rem" : len > 11 ? "1.75rem" : "2.2rem";
       clearKeyEl.textContent = stdState.current !== "0" && !stdState.resetNext ? "C" : "AC";
     }
-
     function computeBinary(a, b, op) {
       if (op === "+") return cleanFloat(a + b);
       if (op === "-") return cleanFloat(a - b);
@@ -1565,159 +2241,93 @@
       if (op === "/") return b === 0 ? "DIV0" : cleanFloat(a / b);
       return b;
     }
-
     function inputDigit(d) {
       if (stdState.error || stdState.resetNext) {
-        stdState.current = d;
-        stdState.resetNext = false;
-        stdState.error = false;
+        stdState.current = d; stdState.resetNext = false; stdState.error = false;
       } else {
         if (stdState.current.replace(/[^0-9]/g, "").length >= 15) return;
         stdState.current = stdState.current === "0" ? d : stdState.current + d;
       }
       updateCalcUI();
     }
-
     function inputDecimal() {
       if (stdState.error || stdState.resetNext) {
-        stdState.current = "0.";
-        stdState.resetNext = false;
-        stdState.error = false;
-      } else if (!stdState.current.includes(".")) {
-        stdState.current += ".";
-      }
+        stdState.current = "0."; stdState.resetNext = false; stdState.error = false;
+      } else if (!stdState.current.includes(".")) stdState.current += ".";
       updateCalcUI();
     }
-
     function inputOperator(op) {
       if (stdState.error) return;
       const val = parseFloat(stdState.current);
       if (stdState.op && !stdState.resetNext) {
         const res = computeBinary(stdState.prev, val, stdState.op);
-        if (res === "DIV0" || res === null) {
-          setCalcError("Cannot divide by 0");
-          return;
-        }
-        stdState.prev = res;
-        stdState.current = String(res);
-      } else {
-        stdState.prev = val;
-      }
-      stdState.op = op;
-      stdState.resetNext = true;
+        if (res === "DIV0" || res === null) { setCalcError("Cannot divide by 0"); return; }
+        stdState.prev = res; stdState.current = String(res);
+      } else stdState.prev = val;
+      stdState.op = op; stdState.resetNext = true;
       stdState.expr = `${formatDisplayNumber(String(stdState.prev))} ${OP_SYMBOL[op]}`;
       updateCalcUI();
     }
-
     function inputEquals() {
       if (stdState.error) return;
       let a, b, op;
       if (stdState.op !== null) {
-        a = stdState.prev;
-        b = parseFloat(stdState.current);
-        op = stdState.op;
-        stdState.lastOp = op;
-        stdState.lastOperand = b;
+        a = stdState.prev; b = parseFloat(stdState.current);
+        op = stdState.op; stdState.lastOp = op; stdState.lastOperand = b;
       } else if (stdState.lastOp !== null) {
-        a = parseFloat(stdState.current);
-        b = stdState.lastOperand;
-        op = stdState.lastOp;
-      } else {
-        return;
-      }
-
+        a = parseFloat(stdState.current); b = stdState.lastOperand; op = stdState.lastOp;
+      } else return;
       const res = computeBinary(a, b, op);
-      if (res === "DIV0" || res === null) {
-        setCalcError("Cannot divide by 0");
-        return;
-      }
-
+      if (res === "DIV0" || res === null) { setCalcError("Cannot divide by 0"); return; }
       const exprStr = `${formatDisplayNumber(String(a))} ${OP_SYMBOL[op]} ${formatDisplayNumber(String(b))} =`;
-      stdState.expr = exprStr;
-      stdState.current = String(res);
-      stdState.prev = null;
-      stdState.op = null;
-      stdState.resetNext = true;
-
+      stdState.expr = exprStr; stdState.current = String(res);
+      stdState.prev = null; stdState.op = null; stdState.resetNext = true;
       stdHistory.unshift({ expr: exprStr, result: String(res) });
       stdHistory = stdHistory.slice(0, 20);
       safeStorage.set("paycalc_std_history", stdHistory);
-      renderStdHistory();
-      updateCalcUI();
+      renderStdHistory(); updateCalcUI();
     }
-
     function setCalcError(msg) {
-      stdState = {
-        current: msg,
-        prev: null,
-        op: null,
-        resetNext: true,
-        lastOp: null,
-        lastOperand: null,
-        expr: "",
-        error: true,
-      };
+      stdState = { current: msg, prev: null, op: null, resetNext: true, lastOp: null, lastOperand: null, expr: "", error: true };
       updateCalcUI();
     }
-
     function handleCalcAction(action) {
       if (action === "clear") {
-        if (clearKeyEl.textContent === "C") {
-          stdState.current = "0";
-          stdState.error = false;
-        } else {
-          stdState = {
-            current: "0", prev: null, op: null, resetNext: false,
-            lastOp: null, lastOperand: null, expr: "", error: false,
-          };
-        }
+        if (clearKeyEl.textContent === "C") { stdState.current = "0"; stdState.error = false; }
+        else stdState = { current: "0", prev: null, op: null, resetNext: false, lastOp: null, lastOperand: null, expr: "", error: false };
         updateCalcUI();
       } else if (action === "backspace") {
-        if (stdState.error || stdState.resetNext) {
-          stdState.current = "0";
-          stdState.error = false;
-          stdState.resetNext = false;
-        } else {
-          stdState.current = stdState.current.length <= 1 || stdState.current === "-0"
-            ? "0" : stdState.current.slice(0, -1);
+        if (stdState.error || stdState.resetNext) { stdState.current = "0"; stdState.error = false; stdState.resetNext = false; }
+        else {
+          stdState.current = stdState.current.length <= 1 || stdState.current === "-0" ? "0" : stdState.current.slice(0, -1);
           if (stdState.current === "-") stdState.current = "0";
         }
         updateCalcUI();
       } else if (action === "sign") {
         if (stdState.error || stdState.current === "0") return;
-        stdState.current = stdState.current.startsWith("-")
-          ? stdState.current.slice(1)
-          : "-" + stdState.current;
+        stdState.current = stdState.current.startsWith("-") ? stdState.current.slice(1) : "-" + stdState.current;
         updateCalcUI();
       } else if (action === "percent") {
         if (stdState.error) return;
         const val = parseFloat(stdState.current);
         const pct = stdState.prev !== null && (stdState.op === "+" || stdState.op === "-")
-          ? cleanFloat((stdState.prev * val) / 100)
-          : cleanFloat(val / 100);
+          ? cleanFloat((stdState.prev * val) / 100) : cleanFloat(val / 100);
         stdState.current = String(pct);
         updateCalcUI();
-      } else if (action === "decimal") {
-        inputDecimal();
-      } else if (action === "equals") {
-        inputEquals();
-      }
+      } else if (action === "decimal") inputDecimal();
+      else if (action === "equals") inputEquals();
     }
-
     function renderStdHistory() {
       if (!stdHistory.length) {
         stdHistoryListEl.innerHTML = `<p class="empty-note">Calculations appear here. Click any entry to reuse its result.</p>`;
         return;
       }
-      stdHistoryListEl.innerHTML = stdHistory
-        .map((item, i) => `
-          <button type="button" class="calc-hist-item" data-hist="${i}">
-            <div style="font-size:0.75rem;color:var(--text-muted);">${escapeHtml(item.expr)}</div>
-            <div style="font-weight:700;">${escapeHtml(formatDisplayNumber(item.result))}</div>
-          </button>`)
-        .join("");
+      stdHistoryListEl.innerHTML = stdHistory.map((item, i) => `
+        <button type="button" class="calc-hist-item" data-hist="${i}">
+          <div style="font-size:0.75rem;color:var(--text-muted);">${escapeHtml(item.expr)}</div>
+          <div style="font-weight:700;">${escapeHtml(formatDisplayNumber(item.result))}</div>
+        </button>`).join("");
     }
-
     function initStdCalculator() {
       document.getElementById("calcKeys").addEventListener("click", (e) => {
         const btn = e.target.closest("button");
@@ -1726,101 +2336,1013 @@
         else if (btn.dataset.op) inputOperator(btn.dataset.op);
         else if (btn.dataset.action) handleCalcAction(btn.dataset.action);
       });
-
       document.getElementById("calcDisplay").addEventListener("click", async () => {
         if (stdState.error) return;
         try {
           await navigator.clipboard.writeText(stdState.current);
           copyBadgeEl.classList.add("show");
           setTimeout(() => copyBadgeEl.classList.remove("show"), 1200);
-        } catch {
-          showToast("Copy failed");
-        }
+        } catch { showToast("Copy failed"); }
       });
-
       stdHistoryListEl.addEventListener("click", (e) => {
         const btn = e.target.closest("[data-hist]");
         if (!btn) return;
         const item = stdHistory[Number(btn.dataset.hist)];
         if (!item) return;
         stdState.current = item.result;
-        stdState.resetNext = false;
-        stdState.error = false;
+        stdState.resetNext = false; stdState.error = false;
         updateCalcUI();
       });
-
       document.getElementById("clearStdHistoryBtn").addEventListener("click", () => {
         if (!stdHistory.length) return;
         if (!confirmAction("Clear the standard calculator history?")) return;
         stdHistory = [];
         safeStorage.remove("paycalc_std_history");
-        renderStdHistory();
-        showToast("Calculator history cleared");
+        renderStdHistory(); showToast("Calculator history cleared");
       });
-
       document.addEventListener("keydown", (e) => {
         if (activeView !== "std-view") return;
         if (["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
-
         let selector = null;
-        if (/^[0-9]$/.test(e.key)) {
-          inputDigit(e.key);
-          selector = `[data-digit="${e.key}"]`;
-        } else if (e.key === ".") {
-          inputDecimal();
-          selector = `[data-action="decimal"]`;
-        } else if (["+", "-", "*", "/"].includes(e.key)) {
-          e.preventDefault();
-          inputOperator(e.key);
-          selector = `[data-op="${e.key}"]`;
-        } else if (e.key === "Enter" || e.key === "=") {
-          e.preventDefault();
-          inputEquals();
-          selector = `[data-action="equals"]`;
-        } else if (e.key === "Backspace") {
-          handleCalcAction("backspace");
-          selector = `[data-action="backspace"]`;
-        } else if (e.key === "Escape") {
-          handleCalcAction("clear");
-          selector = `[data-action="clear"]`;
-        } else if (e.key === "%") {
-          handleCalcAction("percent");
-          selector = `[data-action="percent"]`;
-        }
-
+        if (/^[0-9]$/.test(e.key)) { inputDigit(e.key); selector = `[data-digit="${e.key}"]`; }
+        else if (e.key === ".") { inputDecimal(); selector = `[data-action="decimal"]`; }
+        else if (["+", "-", "*", "/"].includes(e.key)) { e.preventDefault(); inputOperator(e.key); selector = `[data-op="${e.key}"]`; }
+        else if (e.key === "Enter" || e.key === "=") { e.preventDefault(); inputEquals(); selector = `[data-action="equals"]`; }
+        else if (e.key === "Backspace") { handleCalcAction("backspace"); selector = `[data-action="backspace"]`; }
+        else if (e.key === "Escape") { handleCalcAction("clear"); selector = `[data-action="clear"]`; }
+        else if (e.key === "%") { handleCalcAction("percent"); selector = `[data-action="percent"]`; }
         if (selector) {
           const keyEl = document.querySelector(selector);
-          if (keyEl) {
-            keyEl.classList.add("pressed");
-            setTimeout(() => keyEl.classList.remove("pressed"), 110);
+          if (keyEl) { keyEl.classList.add("pressed"); setTimeout(() => keyEl.classList.remove("pressed"), 110); }
+        }
+      });
+      updateCalcUI(); renderStdHistory();
+    }
+
+    /* ================= CASA ================= */
+    const CASA_DRAFT_KEY = "paycalc_casa_draft";
+    const casaCurrencyEl = document.getElementById("casaCurrency");
+    const casaInitialEl = document.getElementById("casaInitial");
+    const casaMonthlyEl = document.getElementById("casaMonthly");
+    const casaRateEl = document.getElementById("casaRate");
+    const casaMonthsEl = document.getElementById("casaMonths");
+
+    function saveCasaDraft() {
+      safeStorage.set(CASA_DRAFT_KEY, {
+        currency: casaCurrencyEl.value,
+        initial: casaInitialEl.value, monthly: casaMonthlyEl.value,
+        rate: casaRateEl.value, months: casaMonthsEl.value,
+      });
+    }
+    function loadCasaDraft() {
+      const d = safeStorage.get(CASA_DRAFT_KEY);
+      if (!d || typeof d !== "object") return;
+      setSelectValue(casaCurrencyEl, d.currency);
+      if (d.initial != null) casaInitialEl.value = d.initial;
+      if (d.monthly != null) casaMonthlyEl.value = d.monthly;
+      if (d.rate != null) casaRateEl.value = d.rate;
+      if (d.months != null) casaMonthsEl.value = d.months;
+    }
+    function computeCasaState() {
+      const currency = casaCurrencyEl.value;
+      const initial = Math.max(0, parseFloat(casaInitialEl.value) || 0);
+      const monthly = Math.max(0, parseFloat(casaMonthlyEl.value) || 0);
+      const annualRate = Math.min(100, Math.max(0, parseFloat(casaRateEl.value) || 0));
+      const months = Math.max(1, Math.min(600, Math.floor(parseFloat(casaMonthsEl.value) || 12)));
+      const monthlyRate = annualRate / 100 / 12;
+      let balance = initial, totalDeposits = initial, totalInterest = 0;
+      const rows = [];
+      for (let m = 1; m <= months; m++) {
+        const interest = balance * monthlyRate;
+        balance += interest; totalInterest += interest;
+        let depositThisMonth = 0;
+        if (monthly > 0) { balance += monthly; totalDeposits += monthly; depositThisMonth = monthly; }
+        rows.push({ month: m, deposit: depositThisMonth, interest, balance });
+      }
+      const effectiveApr = annualRate > 0 ? (Math.pow(1 + monthlyRate, 12) - 1) * 100 : 0;
+      return {
+        currency, initial, monthly, annualRate, months,
+        monthlyRate: monthlyRate * 100,
+        totalDeposits, totalInterest, finalBalance: balance,
+        effectiveApr, rows,
+      };
+    }
+    function renderCasaSparkline(rows) {
+      const container = document.getElementById("casaSparkline");
+      if (!container) return;
+      if (!rows || rows.length < 2) {
+        container.innerHTML = '<div style="font-size:0.72rem;color:var(--text-muted);padding:12px 0;">Not enough data to plot</div>';
+        return;
+      }
+      const MAX = 60;
+      let points = rows;
+      if (points.length > MAX) {
+        const sampled = [];
+        const step = (points.length - 1) / (MAX - 1);
+        for (let i = 0; i < MAX; i++) sampled.push(points[Math.round(i * step)]);
+        points = sampled;
+      }
+      const values = points.map((r) => r.balance);
+      const minV = Math.min(...values);
+      const maxV = Math.max(...values);
+      const range = maxV - minV || 1;
+      const W = 100, H = 40, PAD = 2;
+      const coords = values.map((v, i) => {
+        const x = PAD + (i / (values.length - 1)) * (W - 2 * PAD);
+        const y = H - PAD - ((v - minV) / range) * (H - 2 * PAD);
+        return `${x.toFixed(2)},${y.toFixed(2)}`;
+      }).join(" ");
+      container.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Balance growth trend">
+          <polyline fill="none" stroke="var(--primary)" stroke-width="1.5"
+            stroke-linecap="round" stroke-linejoin="round" points="${coords}" />
+        </svg>`;
+    }
+    function recalcCasa() {
+      const s = computeCasaState();
+      document.getElementById("casaFinalBalance").textContent = formatHeroMoney(s.finalBalance, s.currency);
+      document.getElementById("casaFinalSub").textContent = `After ${s.months} month${s.months === 1 ? "" : "s"}`;
+      document.getElementById("casaTotalDeposits").textContent = formatMoney(s.totalDeposits, s.currency);
+      document.getElementById("casaInitialDisplay").textContent = formatMoney(s.initial, s.currency);
+      document.getElementById("casaMonthlyDisplay").textContent = formatMoney(s.monthly, s.currency);
+      document.getElementById("casaInterestEarned").textContent = formatMoney(s.totalInterest, s.currency);
+      document.getElementById("casaEffectiveApr").textContent = `${s.effectiveApr.toFixed(2)}%`;
+      document.getElementById("casaMonthlyRateSub").textContent = `Monthly rate: ${(s.monthlyRate).toFixed(4)}%`;
+      document.getElementById("casaCompositionTotal").textContent = formatMoney(s.finalBalance, s.currency);
+
+      const totalForBar = Math.max(0, s.finalBalance);
+      const principalPct = totalForBar ? (Math.max(0, s.totalDeposits) / totalForBar) * 100 : 0;
+      const interestPct = totalForBar ? (Math.max(0, s.totalInterest) / totalForBar) * 100 : 0;
+      document.getElementById("casaCompPrincipal").style.width = `${principalPct}%`;
+      document.getElementById("casaCompInterest").style.width = `${interestPct}%`;
+
+      renderCasaSparkline(s.rows);
+
+      const MAX_ROWS = 240;
+      const rowsToRender = s.rows.slice(0, MAX_ROWS);
+      const capped = s.rows.length > MAX_ROWS;
+      const tbody = document.querySelector("#casaMonthlyTable tbody");
+      if (tbody) {
+        const html = rowsToRender.map((r) => `
+          <tr>
+            <td>${r.month}</td>
+            <td>${formatMoney(r.deposit, s.currency)}</td>
+            <td>${formatMoney(r.interest, s.currency)}</td>
+            <td>${formatMoney(r.balance, s.currency)}</td>
+          </tr>`).join("");
+        tbody.innerHTML = html + (capped
+          ? `<tr><td colspan="4" style="text-align:center;color:var(--text-muted);font-style:italic;padding:12px;">Showing first ${MAX_ROWS} of ${s.rows.length} months.</td></tr>`
+          : "");
+      }
+      updateStickyResult();
+    }
+    const debouncedCasaRecalc = debounce(recalcCasa, 80);
+    const debouncedCasaSave = debounce(saveCasaDraft, 300);
+    function initCasa() {
+      [casaCurrencyEl, casaInitialEl, casaMonthlyEl, casaRateEl, casaMonthsEl].forEach((el) => {
+        el.addEventListener("input", () => { debouncedCasaRecalc(); debouncedCasaSave(); });
+        el.addEventListener("change", () => { recalcCasa(); saveCasaDraft(); });
+      });
+      attachPresetPills(casaMonthlyEl); attachPresetPills(casaMonthsEl);
+      document.getElementById("casaResetBtn").addEventListener("click", () => {
+        casaCurrencyEl.value = "USD"; casaInitialEl.value = "1000";
+        casaMonthlyEl.value = "100"; casaRateEl.value = "2.5"; casaMonthsEl.value = "12";
+        saveCasaDraft(); recalcCasa();
+        attachPresetPills(casaMonthlyEl); attachPresetPills(casaMonthsEl);
+        showToast("CASA simulator reset");
+      });
+      document.getElementById("casaCopyBtn").addEventListener("click", async () => {
+        const s = computeCasaState();
+        const lines = [
+          `PayCalc CASA Simulation (${s.currency})`,
+          `Initial Deposit: ${formatMoney(s.initial, s.currency)}`,
+          `Monthly Contribution: ${formatMoney(s.monthly, s.currency)}`,
+          `Annual Interest Rate: ${s.annualRate.toFixed(2)}%`,
+          `Duration: ${s.months} months`,
+          `Total Contributed: ${formatMoney(s.totalDeposits, s.currency)}`,
+          `Interest Earned: ${formatMoney(s.totalInterest, s.currency)}`,
+          `Final Balance: ${formatMoney(s.finalBalance, s.currency)}`,
+          `Effective APR: ${s.effectiveApr.toFixed(2)}%`,
+        ];
+        try { await navigator.clipboard.writeText(lines.join("\n")); showToast("Summary copied to clipboard"); }
+        catch { showToast("Copy failed — clipboard blocked"); }
+      });
+      document.getElementById("casaExportCsvBtn").addEventListener("click", () => {
+        const s = computeCasaState();
+        const header = [
+          ["PayCalc CASA Report"], ["Generated", new Date().toLocaleString()],
+          ["Currency", s.currency], ["Initial Deposit", s.initial],
+          ["Monthly Contribution", s.monthly], ["Annual Rate (%)", s.annualRate],
+          ["Duration (months)", s.months], ["Total Contributed", s.totalDeposits],
+          ["Interest Earned", s.totalInterest], ["Final Balance", s.finalBalance],
+          ["Effective APR (%)", s.effectiveApr.toFixed(2)],
+          [], ["Month", "Deposit", "Interest", "Balance"],
+        ];
+        const body = s.rows.map((r) => [r.month, r.deposit, r.interest, r.balance]);
+        const csv = header.concat(body)
+          .map((row) => row.map((cell) => `"${String(cell ?? "").replace(/"/g, '""')}"`).join(","))
+          .join("\r\n");
+        const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `paycalc-casa-${new Date().toISOString().slice(0, 10)}.csv`;
+        a.click(); URL.revokeObjectURL(url);
+        showToast("CASA CSV exported");
+      });
+      loadCasaDraft(); recalcCasa();
+    }
+
+    /* ================= TERM DEPOSIT ================= */
+    const TERM_DRAFT_KEY = "paycalc_term_draft";
+    const termCurrencyEl = document.getElementById("termCurrency");
+    const termPrincipalEl = document.getElementById("termPrincipal");
+    const termRateEl = document.getElementById("termRate");
+    const termMonthsEl = document.getElementById("termMonths");
+    const TERM_COMPOUNDING = "monthly";
+    const COMPOUNDING_META = {
+      monthly: { periodsPerYear: 12, label: "Monthly" },
+      quarterly: { periodsPerYear: 4, label: "Quarterly" },
+      semiannual: { periodsPerYear: 2, label: "Semi-annual" },
+      annual: { periodsPerYear: 1, label: "Annual" },
+      "at-maturity": { periodsPerYear: 1, label: "At maturity (simple)" },
+    };
+    function saveTermDraft() {
+      safeStorage.set(TERM_DRAFT_KEY, {
+        currency: termCurrencyEl.value, principal: termPrincipalEl.value,
+        rate: termRateEl.value, months: termMonthsEl.value,
+      });
+    }
+    function loadTermDraft() {
+      const d = safeStorage.get(TERM_DRAFT_KEY);
+      if (!d || typeof d !== "object") return;
+      setSelectValue(termCurrencyEl, d.currency);
+      if (d.principal != null) termPrincipalEl.value = d.principal;
+      if (d.rate != null) termRateEl.value = d.rate;
+      if (d.months != null) termMonthsEl.value = d.months;
+    }
+    function computeTermState() {
+      const currency = termCurrencyEl.value;
+      const principal = Math.max(0, parseFloat(termPrincipalEl.value) || 0);
+      const annualRate = Math.min(100, Math.max(0, parseFloat(termRateEl.value) || 0));
+      const termMonths = Math.max(1, Math.min(600, Math.floor(parseFloat(termMonthsEl.value) || 12)));
+      const compounding = TERM_COMPOUNDING;
+      const meta = COMPOUNDING_META[compounding] || COMPOUNDING_META.monthly;
+      const years = termMonths / 12;
+      const r = annualRate / 100;
+      const periodsPerYear = meta.periodsPerYear;
+      const periodsTotal = years * periodsPerYear;
+      const ratePerPeriod = r / periodsPerYear;
+      const maturityValue = principal * Math.pow(1 + ratePerPeriod, periodsTotal);
+      const totalInterest = maturityValue - principal;
+      const effectiveAnnualYield = (Math.pow(1 + ratePerPeriod, periodsPerYear) - 1) * 100;
+      const numPeriods = Math.round(periodsTotal);
+      const breakdownRows = [];
+      let balance = principal;
+      for (let i = 1; i <= numPeriods; i++) {
+        const interest = balance * ratePerPeriod;
+        balance += interest;
+        breakdownRows.push({ period: i, interest, balance });
+      }
+      const maturityDate = addMonths(new Date(), termMonths);
+      return {
+        currency, principal, annualRate, termMonths, compounding,
+        compoundingLabel: meta.label, maturityValue, totalInterest,
+        effectiveAnnualYield, maturityDate, breakdownRows, years,
+      };
+    }
+    function recalcTerm() {
+      const s = computeTermState();
+      document.getElementById("termMaturityValue").textContent = formatHeroMoney(s.maturityValue, s.currency);
+      document.getElementById("termMaturitySub").textContent =
+        `Matures on ${s.maturityDate.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" })}`;
+      document.getElementById("termPrincipalDisplay").textContent = formatMoney(s.principal, s.currency);
+      document.getElementById("termTotalInterest").textContent = formatMoney(s.totalInterest, s.currency);
+      document.getElementById("termEffectiveYield").textContent = `${s.effectiveAnnualYield.toFixed(2)}%`;
+      document.getElementById("termTermDisplay").textContent = `${s.termMonths} month${s.termMonths === 1 ? "" : "s"}`;
+      document.getElementById("termCompoundingDisplay").textContent = s.compoundingLabel;
+      document.getElementById("termCompositionTotal").textContent = formatMoney(s.maturityValue, s.currency);
+
+      const totalForBar = Math.max(0, s.maturityValue);
+      const principalPct = totalForBar ? (Math.max(0, s.principal) / totalForBar) * 100 : 0;
+      const interestPct = totalForBar ? (Math.max(0, s.totalInterest) / totalForBar) * 100 : 0;
+      document.getElementById("termCompPrincipal").style.width = `${principalPct}%`;
+      document.getElementById("termCompInterest").style.width = `${interestPct}%`;
+
+      const MAX_ROWS = 240;
+      const rowsToRender = s.breakdownRows.slice(0, MAX_ROWS);
+      const capped = s.breakdownRows.length > MAX_ROWS;
+      const tbody = document.querySelector("#termBreakdownTable tbody");
+      if (tbody) {
+        const html = rowsToRender.map((r) => `
+          <tr>
+            <td>Period ${r.period}</td>
+            <td>${formatMoney(r.interest, s.currency)}</td>
+            <td>${formatMoney(r.balance, s.currency)}</td>
+          </tr>`).join("");
+        tbody.innerHTML = html + (capped
+          ? `<tr><td colspan="3" style="text-align:center;color:var(--text-muted);font-style:italic;padding:12px;">Showing first ${MAX_ROWS} of ${s.breakdownRows.length} periods.</td></tr>`
+          : "");
+      }
+      updateStickyResult();
+    }
+    const debouncedTermRecalc = debounce(recalcTerm, 80);
+    const debouncedTermSave = debounce(saveTermDraft, 300);
+    function initTerm() {
+      [termCurrencyEl, termPrincipalEl, termRateEl, termMonthsEl].forEach((el) => {
+        el.addEventListener("input", () => { debouncedTermRecalc(); debouncedTermSave(); });
+        el.addEventListener("change", () => { recalcTerm(); saveTermDraft(); });
+      });
+      attachPresetPills(termMonthsEl);
+      document.getElementById("termResetBtn").addEventListener("click", () => {
+        termCurrencyEl.value = "USD"; termPrincipalEl.value = "1000";
+        termRateEl.value = "4.5"; termMonthsEl.value = "12";
+        saveTermDraft(); recalcTerm(); attachPresetPills(termMonthsEl);
+        showToast("Term simulator reset");
+      });
+      document.getElementById("termCopyBtn").addEventListener("click", async () => {
+        const s = computeTermState();
+        const lines = [
+          `PayCalc Term Deposit Simulation (${s.currency})`,
+          `Principal: ${formatMoney(s.principal, s.currency)}`,
+          `Annual Interest Rate: ${s.annualRate.toFixed(2)}%`,
+          `Term: ${s.termMonths} months`,
+          `Compounding: ${s.compoundingLabel}`,
+          `Maturity Value: ${formatMoney(s.maturityValue, s.currency)}`,
+          `Total Interest: ${formatMoney(s.totalInterest, s.currency)}`,
+          `Effective Annual Yield: ${s.effectiveAnnualYield.toFixed(2)}%`,
+          `Maturity Date: ${s.maturityDate.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" })}`,
+        ];
+        try { await navigator.clipboard.writeText(lines.join("\n")); showToast("Summary copied to clipboard"); }
+        catch { showToast("Copy failed — clipboard blocked"); }
+      });
+      document.getElementById("termExportCsvBtn").addEventListener("click", () => {
+        const s = computeTermState();
+        const header = [
+          ["PayCalc Term Deposit Report"], ["Generated", new Date().toLocaleString()],
+          ["Currency", s.currency], ["Principal", s.principal],
+          ["Annual Rate (%)", s.annualRate], ["Term (months)", s.termMonths],
+          ["Compounding", s.compoundingLabel], ["Maturity Value", s.maturityValue],
+          ["Total Interest", s.totalInterest], ["Effective Annual Yield (%)", s.effectiveAnnualYield.toFixed(2)],
+          ["Maturity Date", s.maturityDate.toISOString().slice(0, 10)],
+          [], ["Period", "Interest", "Balance"],
+        ];
+        const body = s.breakdownRows.map((r) => [r.period, r.interest, r.balance]);
+        const csv = header.concat(body)
+          .map((row) => row.map((cell) => `"${String(cell ?? "").replace(/"/g, '""')}"`).join(","))
+          .join("\r\n");
+        const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `paycalc-term-${new Date().toISOString().slice(0, 10)}.csv`;
+        a.click(); URL.revokeObjectURL(url);
+        showToast("Term CSV exported");
+      });
+      loadTermDraft(); recalcTerm();
+    }
+
+    /* ================= CREDIT CARD ================= */
+    const CC_DRAFT_KEY = "paycalc_cc_draft";
+    const ccCurrencyEl = document.getElementById("ccCurrency");
+    const ccBalanceEl = document.getElementById("ccBalance");
+    const ccAprEl = document.getElementById("ccApr");
+    const ccMinPctEl = document.getElementById("ccMinPct");
+    const ccStartDateEl = document.getElementById("ccStartDate");
+    const ccInvoiceDateEl = document.getElementById("ccInvoiceDate");
+    const ccPaymentNumEl = document.getElementById("ccPaymentNum");
+    const ccPaymentSliderEl = document.getElementById("ccPaymentSlider");
+    const ccTargetMonthsEl = document.getElementById("ccTargetMonths");
+
+    function saveCcDraft() {
+      safeStorage.set(CC_DRAFT_KEY, {
+        currency: ccCurrencyEl.value,
+        balance: ccBalanceEl.value,
+        apr: ccAprEl.value,
+        minPct: ccMinPctEl.value,
+        startDate: ccStartDateEl.value,
+        invoiceDate: ccInvoiceDateEl.value,
+        payment: ccPaymentNumEl.value,
+      });
+    }
+    function loadCcDraft() {
+      const d = safeStorage.get(CC_DRAFT_KEY);
+      if (!d || typeof d !== "object") return;
+      setSelectValue(ccCurrencyEl, d.currency);
+      if (d.balance != null) ccBalanceEl.value = d.balance;
+      if (d.apr != null) ccAprEl.value = d.apr;
+      if (d.minPct != null) ccMinPctEl.value = d.minPct;
+      if (d.startDate) ccStartDateEl.value = d.startDate;
+      if (d.invoiceDate) ccInvoiceDateEl.value = d.invoiceDate;
+      if (d.payment != null) ccPaymentNumEl.value = d.payment;
+    }
+
+    function computeCcMinPayment() {
+      const balance = Math.max(0, numVal(ccBalanceEl));
+      if (balance <= 0) return 0;
+      const apr = Math.min(100, Math.max(0, numVal(ccAprEl)));
+      const minPct = Math.min(100, Math.max(0.5, numVal(ccMinPctEl)));
+      const monthlyRate = apr / 100 / 12;
+      let minPayment = Math.max(balance * (minPct / 100), 25);
+      const interestOnly = balance * monthlyRate;
+      if (minPayment <= interestOnly) {
+        minPayment = interestOnly + Math.max(1, balance * 0.005);
+      }
+      minPayment = Math.min(minPayment, balance + interestOnly);
+      return Math.ceil(minPayment);
+    }
+
+    function updateSliderFill(slider) {
+      const min = parseFloat(slider.min) || 0;
+      const max = parseFloat(slider.max) || 100;
+      const value = parseFloat(slider.value) || 0;
+      const pct = max > min ? ((value - min) / (max - min)) * 100 : 0;
+      slider.style.background = `linear-gradient(to right, var(--primary) 0%, var(--primary) ${pct}%, var(--border) ${pct}%, var(--border) 100%)`;
+    }
+
+    function syncCcSlider() {
+      const balance = Math.max(0, numVal(ccBalanceEl));
+      ccPaymentSliderEl.min = 0;
+      ccPaymentSliderEl.max = 100;
+      if (balance <= 0) {
+        ccPaymentSliderEl.value = 0;
+        ccPaymentNumEl.value = "0";
+        updateSliderFill(ccPaymentSliderEl);
+        document.getElementById("ccPaymentMinLabel").textContent = formatMoney(0, ccCurrencyEl.value);
+        document.getElementById("ccPaymentMaxLabel").textContent = formatMoney(0, ccCurrencyEl.value);
+        return;
+      }
+      const payment = numVal(ccPaymentNumEl);
+      const pct = Math.max(0, Math.min(100, (payment / balance) * 100));
+      ccPaymentSliderEl.value = pct;
+      updateSliderFill(ccPaymentSliderEl);
+      document.getElementById("ccPaymentMinLabel").textContent = formatMoney(0, ccCurrencyEl.value);
+      document.getElementById("ccPaymentMaxLabel").textContent = formatMoney(balance, ccCurrencyEl.value);
+    }
+
+    function paymentForTargetMonths(targetMonths, balance, monthlyRate) {
+      if (targetMonths <= 0) return balance;
+      if (monthlyRate <= 0) return balance / targetMonths;
+      const pow = Math.pow(1 + monthlyRate, targetMonths);
+      return balance * monthlyRate * pow / (pow - 1);
+    }
+
+    function simulateCcPayoff(balance, monthlyRate, payment) {
+      const rows = [];
+      let currentBalance = balance;
+      let totalInterest = 0;
+      let totalPaid = 0;
+      let months = 0;
+      const MAX_MONTHS = 1200;
+
+      if (payment <= 0) {
+        return { months: Infinity, totalInterest: Infinity, totalPaid: Infinity, rows: [] };
+      }
+
+      while (currentBalance > 0.01 && months < MAX_MONTHS) {
+        months++;
+        const interest = currentBalance * monthlyRate;
+        const actualPayment = Math.min(payment, currentBalance + interest);
+        const principalPortion = actualPayment - interest;
+
+        if (principalPortion <= 0) {
+          return { months: Infinity, totalInterest: Infinity, totalPaid: Infinity, rows: [] };
+        }
+
+        currentBalance -= principalPortion;
+        if (currentBalance < 0.01) currentBalance = 0;
+        totalInterest += interest;
+        totalPaid += actualPayment;
+        rows.push({
+          month: months,
+          payment: actualPayment,
+          interest,
+          principal: principalPortion,
+          balance: currentBalance,
+        });
+      }
+      return { months, totalInterest, totalPaid, rows };
+    }
+
+    function computeCcState() {
+      const currency = ccCurrencyEl.value;
+      const balance = Math.max(0, numVal(ccBalanceEl));
+      const apr = Math.min(100, Math.max(0, numVal(ccAprEl)));
+      const monthlyRate = apr / 100 / 12;
+      const minPayment = computeCcMinPayment();
+      const payment = Math.max(0, numVal(ccPaymentNumEl));
+
+      const startDate = parseDateInput(ccStartDateEl.value) || new Date();
+      const invoiceAnchor = parseDateInput(ccInvoiceDateEl.value);
+
+      const userSim = simulateCcPayoff(balance, monthlyRate, payment);
+      const minSim = simulateCcPayoff(balance, monthlyRate, minPayment);
+
+      const debtFreeDate = Number.isFinite(userSim.months) && userSim.months > 0 && userSim.months < 1200
+        ? addMonths(startDate, userSim.months)
+        : null;
+
+      const today = new Date();
+      const nextInvoiceDate = invoiceAnchor ? nextInvoiceFromAnchor(invoiceAnchor, today) : null;
+
+      return {
+        currency, balance, apr, monthlyRate,
+        minPayment, payment, startDate, invoiceAnchor,
+        months: userSim.months,
+        totalInterest: userSim.totalInterest,
+        totalPaid: userSim.totalPaid,
+        rows: userSim.rows,
+        minMonths: minSim.months,
+        minTotalInterest: minSim.totalInterest,
+        debtFreeDate, nextInvoiceDate,
+      };
+    }
+
+    function recalcCC() {
+      const s = computeCcState();
+
+      document.getElementById("ccPaymentBigValue").textContent = formatMoney(s.payment, s.currency);
+
+      if (s.balance <= 0) {
+        document.getElementById("ccMonthsToPayoff").textContent = "—";
+        document.getElementById("ccMonthsSub").textContent = "Enter a balance to simulate";
+      } else if (s.payment <= 0) {
+        document.getElementById("ccMonthsToPayoff").textContent = "Never";
+        document.getElementById("ccMonthsSub").textContent = "Set a payment above $0 to pay off";
+      } else if (!Number.isFinite(s.months) || s.months >= 1200) {
+        document.getElementById("ccMonthsToPayoff").textContent = "Never";
+        document.getElementById("ccMonthsSub").textContent = "Payment too small to reduce balance";
+      } else {
+        document.getElementById("ccMonthsToPayoff").textContent = String(s.months);
+        const fromStr = formatDateShort(s.startDate);
+        const toStr = s.debtFreeDate ? formatDateShort(s.debtFreeDate) : "—";
+        document.getElementById("ccMonthsSub").textContent = `${fromStr} → ${toStr}`;
+      }
+
+      document.getElementById("ccBalanceDisplay").textContent = formatMoney(s.balance, s.currency);
+      document.getElementById("ccPaymentDisplay").textContent = formatMoney(s.payment, s.currency);
+      document.getElementById("ccTotalInterest").textContent =
+        Number.isFinite(s.totalInterest) ? formatMoney(s.totalInterest, s.currency) : "—";
+      document.getElementById("ccTotalPaid").textContent =
+        Number.isFinite(s.totalPaid) ? formatMoney(s.totalPaid, s.currency) : "—";
+      document.getElementById("ccMinPayment").textContent = formatMoney(s.minPayment, s.currency);
+      document.getElementById("ccMinPaymentSub").textContent =
+        Number.isFinite(s.minMonths) && s.minMonths < 1200
+          ? `Pays off in ${s.minMonths} months`
+          : "Pays off in 100+ years";
+
+      document.getElementById("ccDebtFreeDate").textContent =
+        s.debtFreeDate ? formatDateShort(s.debtFreeDate) : (s.payment > 0 ? "—" : "Never");
+      document.getElementById("ccDebtFreeSub").textContent =
+        s.months > 0 && s.months < 1200
+          ? `${s.months} months from ${formatDateShort(s.startDate)}`
+          : (s.payment > 0 ? "Payment too low" : "No payment set");
+
+      document.getElementById("ccNextInvoice").textContent =
+        s.nextInvoiceDate ? formatDateShort(s.nextInvoiceDate) : "—";
+
+      const noteEl = document.getElementById("ccComparisonNote");
+      if (s.balance <= 0) {
+        noteEl.textContent = "Enter a balance to see how extra payments reduce your interest.";
+      } else if (s.payment <= 0) {
+        noteEl.textContent = "Set a payment above $0 to simulate the payoff.";
+      } else if (s.payment <= s.minPayment + 0.01) {
+        noteEl.innerHTML = `<strong>You're paying the minimum.</strong> Try dragging the slider higher to see how much faster you could pay off.`;
+      } else if (Number.isFinite(s.months) && Number.isFinite(s.minMonths)) {
+        const savedMonths = s.minMonths - s.months;
+        const savedInterest = s.minTotalInterest - s.totalInterest;
+        noteEl.innerHTML = `At minimum (<strong>${formatMoney(s.minPayment, s.currency)}/mo</strong>) you'd take <strong>${s.minMonths} months</strong> and pay <strong>${formatMoney(s.minTotalInterest, s.currency)}</strong> in interest. You save <strong>${savedMonths} months</strong> and <strong>${formatMoney(savedInterest, s.currency)}</strong>.`;
+      } else {
+        noteEl.textContent = "Payment is too small to reduce the balance.";
+      }
+
+      const totalForBar = Math.max(0, Number.isFinite(s.totalPaid) ? s.totalPaid : 0);
+      const principalPct = totalForBar ? (Math.max(0, s.balance) / totalForBar) * 100 : 0;
+      const interestPct = totalForBar ? (Math.max(0, s.totalInterest) / totalForBar) * 100 : 0;
+      document.getElementById("ccCompPrincipal").style.width = `${Number.isFinite(principalPct) ? principalPct : 0}%`;
+      document.getElementById("ccCompInterest").style.width = `${Number.isFinite(interestPct) ? interestPct : 0}%`;
+      document.getElementById("ccCompositionTotal").textContent =
+        Number.isFinite(s.totalPaid) ? formatMoney(s.totalPaid, s.currency) : "—";
+
+      const MAX_ROWS = 240;
+      const rowsToRender = s.rows.slice(0, MAX_ROWS);
+      const capped = s.rows.length > MAX_ROWS;
+      const tbody = document.querySelector("#ccAmortTable tbody");
+      if (tbody) {
+        if (!s.rows.length) {
+          tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--text-muted);font-style:italic;padding:16px;">No amortization data — payment too low to pay off the balance.</td></tr>`;
+        } else {
+          const html = rowsToRender.map((r) => `
+            <tr>
+              <td>${r.month}</td>
+              <td>${formatMoney(r.payment, s.currency)}</td>
+              <td>${formatMoney(r.interest, s.currency)}</td>
+              <td>${formatMoney(r.principal, s.currency)}</td>
+              <td>${formatMoney(r.balance, s.currency)}</td>
+            </tr>`).join("");
+          tbody.innerHTML = html + (capped
+            ? `<tr><td colspan="5" style="text-align:center;color:var(--text-muted);font-style:italic;padding:12px;">Showing first ${MAX_ROWS} of ${s.rows.length} months.</td></tr>`
+            : "");
+        }
+      }
+
+      if (document.activeElement !== ccTargetMonthsEl) {
+        if (Number.isFinite(s.months) && s.months > 0 && s.months < 1200) {
+          ccTargetMonthsEl.value = s.months;
+        } else {
+          ccTargetMonthsEl.value = "";
+        }
+      }
+
+      updateStickyResult();
+    }
+
+    const debouncedCcRecalc = debounce(recalcCC, 60);
+    const debouncedCcSave = debounce(saveCcDraft, 300);
+
+    function initCC() {
+      if (!ccStartDateEl.value) ccStartDateEl.value = toDateInputValue(new Date());
+      /* Default invoice date to today if empty */
+      if (!ccInvoiceDateEl.value) ccInvoiceDateEl.value = toDateInputValue(new Date());
+
+      [ccCurrencyEl, ccBalanceEl, ccAprEl, ccMinPctEl,
+        ccStartDateEl, ccInvoiceDateEl].forEach((el) => {
+        el.addEventListener("input", () => {
+          syncCcSlider();
+          debouncedCcRecalc();
+          debouncedCcSave();
+        });
+        el.addEventListener("change", () => {
+          syncCcSlider();
+          recalcCC();
+          saveCcDraft();
+        });
+      });
+
+      ccPaymentNumEl.addEventListener("input", () => {
+        syncCcSlider();
+        debouncedCcRecalc();
+        debouncedCcSave();
+      });
+      ccPaymentNumEl.addEventListener("change", () => {
+        syncCcSlider();
+        recalcCC();
+        saveCcDraft();
+      });
+
+      ccPaymentSliderEl.addEventListener("input", () => {
+        const balance = Math.max(0, numVal(ccBalanceEl));
+        const pos = parseFloat(ccPaymentSliderEl.value) || 0;
+        const payment = (pos / 100) * balance;
+        ccPaymentNumEl.value = payment.toFixed(2);
+        updateSliderFill(ccPaymentSliderEl);
+        debouncedCcRecalc();
+        debouncedCcSave();
+      });
+      ccPaymentSliderEl.addEventListener("change", () => {
+        recalcCC();
+        saveCcDraft();
+      });
+
+      ccTargetMonthsEl.addEventListener("input", () => {
+        const target = Math.floor(parseFloat(ccTargetMonthsEl.value) || 0);
+        if (target > 0 && target <= 1200) {
+          const balance = Math.max(0, numVal(ccBalanceEl));
+          const monthlyRate = Math.min(100, Math.max(0, numVal(ccAprEl))) / 100 / 12;
+          if (balance > 0) {
+            const required = paymentForTargetMonths(target, balance, monthlyRate);
+            ccPaymentNumEl.value = required.toFixed(2);
+            syncCcSlider();
+            recalcCC();
+            saveCcDraft();
           }
         }
       });
 
-      updateCalcUI();
-      renderStdHistory();
+      document.getElementById("ccResetBtn").addEventListener("click", () => {
+        ccCurrencyEl.value = "USD";
+        ccBalanceEl.value = "5000";
+        ccAprEl.value = "19.99";
+        ccMinPctEl.value = "2";
+        ccStartDateEl.value = toDateInputValue(new Date());
+        ccInvoiceDateEl.value = toDateInputValue(new Date());
+        ccPaymentNumEl.value = "150";
+        ccTargetMonthsEl.value = "";
+        syncCcSlider();
+        saveCcDraft();
+        recalcCC();
+        showToast("Credit card simulator reset");
+      });
+
+      document.getElementById("ccCopyBtn").addEventListener("click", async () => {
+        const s = computeCcState();
+        const lines = [
+          `PayCalc Credit Card Payoff (${s.currency})`,
+          `Amount Owed: ${formatMoney(s.balance, s.currency)}`,
+          `Interest Rate (APR): ${s.apr.toFixed(2)}%`,
+          `Minimum Payment: ${formatMoney(s.minPayment, s.currency)}`,
+          `Monthly Repayment: ${formatMoney(s.payment, s.currency)}`,
+          `From Date: ${formatDateShort(s.startDate)}`,
+          `Debt-Free Date: ${s.debtFreeDate ? formatDateShort(s.debtFreeDate) : "Never"}`,
+          `Months to Pay Off: ${Number.isFinite(s.months) ? s.months : "Never"}`,
+          `Total Interest: ${Number.isFinite(s.totalInterest) ? formatMoney(s.totalInterest, s.currency) : "—"}`,
+          `Total Paid: ${Number.isFinite(s.totalPaid) ? formatMoney(s.totalPaid, s.currency) : "—"}`,
+          `Next Invoice: ${s.nextInvoiceDate ? formatDateShort(s.nextInvoiceDate) : "—"}`,
+          Number.isFinite(s.minMonths) && s.minMonths < 1200
+            ? `Minimum path: ${s.minMonths} months, ${formatMoney(s.minTotalInterest, s.currency)} interest`
+            : "Minimum path: pays off in 100+ years",
+        ];
+        try { await navigator.clipboard.writeText(lines.join("\n")); showToast("Summary copied to clipboard"); }
+        catch { showToast("Copy failed — clipboard blocked"); }
+      });
+
+      document.getElementById("ccExportCsvBtn").addEventListener("click", () => {
+        const s = computeCcState();
+        const header = [
+          ["PayCalc Credit Card Report"],
+          ["Generated", new Date().toLocaleString()],
+          ["Currency", s.currency],
+          ["Amount Owed", s.balance],
+          ["APR (%)", s.apr],
+          ["Minimum Payment", s.minPayment],
+          ["Monthly Repayment", s.payment],
+          ["From Date", formatDateShort(s.startDate)],
+          ["Debt-Free Date", s.debtFreeDate ? formatDateShort(s.debtFreeDate) : "Never"],
+          ["Invoice Anchor Date", s.invoiceAnchor ? formatDateShort(s.invoiceAnchor) : "None"],
+          ["Next Invoice", s.nextInvoiceDate ? formatDateShort(s.nextInvoiceDate) : "—"],
+          ["Months to Pay Off", Number.isFinite(s.months) ? s.months : "Never"],
+          ["Total Interest", Number.isFinite(s.totalInterest) ? s.totalInterest : "N/A"],
+          ["Total Paid", Number.isFinite(s.totalPaid) ? s.totalPaid : "N/A"],
+          [], ["Month", "Payment", "Interest", "Principal", "Balance"],
+        ];
+        const body = s.rows.map((r) => [r.month, r.payment, r.interest, r.principal, r.balance]);
+        const csv = header.concat(body)
+          .map((row) => row.map((cell) => `"${String(cell ?? "").replace(/"/g, '""')}"`).join(","))
+          .join("\r\n");
+        const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `paycalc-cc-${new Date().toISOString().slice(0, 10)}.csv`;
+        a.click(); URL.revokeObjectURL(url);
+        showToast("Credit card CSV exported");
+      });
+
+      loadCcDraft();
+      if (!ccStartDateEl.value) ccStartDateEl.value = toDateInputValue(new Date());
+      if (!ccInvoiceDateEl.value) ccInvoiceDateEl.value = toDateInputValue(new Date());
+      syncCcSlider();
+      recalcCC();
+    }
+
+    /* ================= LOAN ================= */
+    const LOAN_DRAFT_KEY = "paycalc_loan_draft";
+    const loanCurrencyEl = document.getElementById("loanCurrency");
+    const loanAmountEl = document.getElementById("loanAmount");
+    const loanAprEl = document.getElementById("loanApr");
+    const loanTermEl = document.getElementById("loanTerm");
+    let loanMethod = "annuity";
+
+    const METHOD_DESC = {
+      annuity: `<strong>Annuity (equal payment):</strong> You pay the same amount every month. Early payments are mostly interest; later payments are mostly principal. Total interest is typically higher than Linear.`,
+      linear: `<strong>Linear (equal principal):</strong> You pay the same principal every month plus interest on the remaining balance. Payments start high and decrease over time. Total interest is typically lower than Annuity.`,
+    };
+
+    function saveLoanDraft() {
+      safeStorage.set(LOAN_DRAFT_KEY, {
+        currency: loanCurrencyEl.value, amount: loanAmountEl.value,
+        apr: loanAprEl.value, term: loanTermEl.value, method: loanMethod,
+      });
+    }
+    function loadLoanDraft() {
+      const d = safeStorage.get(LOAN_DRAFT_KEY);
+      if (!d || typeof d !== "object") return;
+      setSelectValue(loanCurrencyEl, d.currency);
+      if (d.amount != null) loanAmountEl.value = d.amount;
+      if (d.apr != null) loanAprEl.value = d.apr;
+      if (d.term != null) loanTermEl.value = d.term;
+      if (d.method === "linear" || d.method === "annuity") {
+        loanMethod = d.method; updateLoanMethodButtons();
+      }
+    }
+    function updateLoanMethodButtons() {
+      document.querySelectorAll(".seg-btn[data-method]").forEach((btn) => {
+        const isActive = btn.dataset.method === loanMethod;
+        btn.classList.toggle("active", isActive);
+        btn.setAttribute("aria-checked", String(isActive));
+      });
+    }
+    function computeLoanState(methodOverride) {
+      const method = methodOverride || loanMethod;
+      const currency = loanCurrencyEl.value;
+      const principal = Math.max(0, numVal(loanAmountEl));
+      const apr = Math.min(100, Math.max(0, numVal(loanAprEl)));
+      const termMonths = Math.max(1, Math.min(600, Math.floor(numVal(loanTermEl) || 12)));
+      const monthlyRate = apr / 100 / 12;
+
+      const rows = [];
+      let totalInterest = 0, totalPaid = 0;
+      let firstPayment = 0, lastPayment = 0, fixedPayment = 0;
+
+      if (method === "annuity") {
+        if (monthlyRate === 0) fixedPayment = principal / termMonths;
+        else {
+          const pow = Math.pow(1 + monthlyRate, termMonths);
+          fixedPayment = principal * monthlyRate * pow / (pow - 1);
+        }
+        let balance = principal;
+        for (let m = 1; m <= termMonths; m++) {
+          const interest = balance * monthlyRate;
+          let payment = fixedPayment;
+          if (m === termMonths) payment = balance + interest;
+          const principalPortion = payment - interest;
+          balance -= principalPortion;
+          if (balance < 0.01) balance = 0;
+          totalInterest += interest; totalPaid += payment;
+          rows.push({ month: m, payment, interest, principal: principalPortion, balance });
+        }
+        firstPayment = rows[0]?.payment || 0;
+        lastPayment = rows[rows.length - 1]?.payment || 0;
+      } else {
+        const monthlyPrincipal = principal / termMonths;
+        let balance = principal;
+        for (let m = 1; m <= termMonths; m++) {
+          const interest = balance * monthlyRate;
+          const payment = monthlyPrincipal + interest;
+          balance -= monthlyPrincipal;
+          if (balance < 0.01) balance = 0;
+          totalInterest += interest; totalPaid += payment;
+          rows.push({ month: m, payment, interest, principal: monthlyPrincipal, balance });
+        }
+        firstPayment = rows[0]?.payment || 0;
+        lastPayment = rows[rows.length - 1]?.payment || 0;
+        fixedPayment = totalPaid / termMonths;
+      }
+      const effectiveApr = monthlyRate > 0 ? (Math.pow(1 + monthlyRate, 12) - 1) * 100 : 0;
+      return {
+        currency, principal, apr, termMonths, method,
+        monthlyRate: monthlyRate * 100, totalInterest, totalPaid,
+        fixedPayment, firstPayment, lastPayment, effectiveApr, rows,
+      };
+    }
+    function renderLoanMethodExplain() {
+      const current = computeLoanState();
+      const otherMethod = loanMethod === "annuity" ? "linear" : "annuity";
+      const other = computeLoanState(otherMethod);
+      const otherLabel = otherMethod === "annuity" ? "Annuity" : "Linear";
+      document.getElementById("loanMethodDesc").innerHTML = METHOD_DESC[loanMethod];
+      const compareEl = document.getElementById("loanMethodCompare");
+      if (current.principal <= 0) { compareEl.innerHTML = ""; return; }
+      const diff = current.totalInterest - other.totalInterest;
+      const absDiff = Math.abs(diff);
+      if (absDiff < 0.01) { compareEl.innerHTML = ""; return; }
+      if (diff > 0) {
+        compareEl.innerHTML = `Compared to <strong>${otherLabel}</strong>: you'd pay <strong>${formatMoney(absDiff, current.currency)}</strong> less interest with ${otherLabel}.`;
+      } else {
+        compareEl.innerHTML = `Compared to <strong>${otherLabel}</strong>: ${otherLabel} would cost <strong>${formatMoney(absDiff, current.currency)}</strong> more in interest.`;
+      }
+    }
+    function recalcLoan() {
+      const s = computeLoanState();
+      const heroLabelEl = document.getElementById("loanHeroLabel");
+      const heroValueEl = document.getElementById("loanHeroValue");
+      const heroSubEl = document.getElementById("loanHeroSub");
+      if (s.method === "annuity") {
+        heroLabelEl.textContent = "Monthly Payment";
+        heroValueEl.textContent = formatHeroMoney(s.fixedPayment, s.currency);
+        heroSubEl.textContent = `Fixed every month for ${s.termMonths} months`;
+      } else {
+        heroLabelEl.textContent = "First Payment";
+        heroValueEl.textContent = formatHeroMoney(s.firstPayment, s.currency);
+        heroSubEl.textContent = s.lastPayment > 0
+          ? `Decreases to ${formatMoney(s.lastPayment, s.currency)} by month ${s.termMonths}` : "—";
+      }
+      document.getElementById("loanPrincipalDisplay").textContent = formatMoney(s.principal, s.currency);
+      document.getElementById("loanTotalInterest").textContent = formatMoney(s.totalInterest, s.currency);
+      document.getElementById("loanTotalPaid").textContent = formatMoney(s.totalPaid, s.currency);
+      if (s.method === "annuity") {
+        document.getElementById("loanPaymentRange").textContent = formatMoney(s.fixedPayment, s.currency);
+        document.getElementById("loanPaymentRangeSub").textContent = "Fixed monthly";
+      } else {
+        document.getElementById("loanPaymentRange").textContent =
+          `${formatMoney(s.firstPayment, s.currency)} → ${formatMoney(s.lastPayment, s.currency)}`;
+        document.getElementById("loanPaymentRangeSub").textContent = "Decreasing monthly";
+      }
+      document.getElementById("loanEffectiveApr").textContent = `${s.effectiveApr.toFixed(2)}%`;
+
+      const totalForBar = Math.max(0, s.totalPaid);
+      const principalPct = totalForBar ? (Math.max(0, s.principal) / totalForBar) * 100 : 0;
+      const interestPct = totalForBar ? (Math.max(0, s.totalInterest) / totalForBar) * 100 : 0;
+      document.getElementById("loanCompPrincipal").style.width = `${principalPct}%`;
+      document.getElementById("loanCompInterest").style.width = `${interestPct}%`;
+      document.getElementById("loanCompositionTotal").textContent = formatMoney(s.totalPaid, s.currency);
+
+      const MAX_ROWS = 240;
+      const rowsToRender = s.rows.slice(0, MAX_ROWS);
+      const capped = s.rows.length > MAX_ROWS;
+      const tbody = document.querySelector("#loanAmortTable tbody");
+      if (tbody) {
+        const html = rowsToRender.map((r) => `
+          <tr>
+            <td>${r.month}</td>
+            <td>${formatMoney(r.payment, s.currency)}</td>
+            <td>${formatMoney(r.interest, s.currency)}</td>
+            <td>${formatMoney(r.principal, s.currency)}</td>
+            <td>${formatMoney(r.balance, s.currency)}</td>
+          </tr>`).join("");
+        tbody.innerHTML = html + (capped
+          ? `<tr><td colspan="5" style="text-align:center;color:var(--text-muted);font-style:italic;padding:12px;">Showing first ${MAX_ROWS} of ${s.rows.length} months.</td></tr>`
+          : "");
+      }
+      renderLoanMethodExplain();
+      updateStickyResult();
+    }
+    const debouncedLoanRecalc = debounce(recalcLoan, 80);
+    const debouncedLoanSave = debounce(saveLoanDraft, 300);
+    function initLoan() {
+      [loanCurrencyEl, loanAmountEl, loanAprEl, loanTermEl].forEach((el) => {
+        el.addEventListener("input", () => { debouncedLoanRecalc(); debouncedLoanSave(); });
+        el.addEventListener("change", () => { recalcLoan(); saveLoanDraft(); });
+      });
+      attachPresetPills(loanTermEl);
+      document.querySelectorAll(".seg-btn[data-method]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          loanMethod = btn.dataset.method;
+          updateLoanMethodButtons();
+          recalcLoan(); saveLoanDraft();
+        });
+      });
+      document.getElementById("loanResetBtn").addEventListener("click", () => {
+        loanCurrencyEl.value = "USD"; loanAmountEl.value = "10000";
+        loanAprEl.value = "8.5"; loanTermEl.value = "36";
+        loanMethod = "annuity"; updateLoanMethodButtons();
+        saveLoanDraft(); recalcLoan(); attachPresetPills(loanTermEl);
+        showToast("Loan simulator reset");
+      });
+      document.getElementById("loanCopyBtn").addEventListener("click", async () => {
+        const s = computeLoanState();
+        const methodLabel = s.method === "annuity" ? "Annuity (Equal Payment)" : "Linear (Equal Principal)";
+        const lines = [
+          `PayCalc Loan Simulation (${s.currency})`,
+          `Loan Amount: ${formatMoney(s.principal, s.currency)}`,
+          `Interest Rate (APR): ${s.apr.toFixed(2)}%`,
+          `Term: ${s.termMonths} months`,
+          `Payment Method: ${methodLabel}`,
+          s.method === "annuity"
+            ? `Monthly Payment: ${formatMoney(s.fixedPayment, s.currency)}`
+            : `First Payment: ${formatMoney(s.firstPayment, s.currency)} → Last: ${formatMoney(s.lastPayment, s.currency)}`,
+          `Total Interest: ${formatMoney(s.totalInterest, s.currency)}`,
+          `Total Paid: ${formatMoney(s.totalPaid, s.currency)}`,
+          `Effective APR: ${s.effectiveApr.toFixed(2)}%`,
+        ];
+        try { await navigator.clipboard.writeText(lines.join("\n")); showToast("Summary copied to clipboard"); }
+        catch { showToast("Copy failed — clipboard blocked"); }
+      });
+      document.getElementById("loanExportCsvBtn").addEventListener("click", () => {
+        const s = computeLoanState();
+        const methodLabel = s.method === "annuity" ? "Annuity" : "Linear";
+        const header = [
+          ["PayCalc Loan Report"], ["Generated", new Date().toLocaleString()],
+          ["Currency", s.currency], ["Loan Amount", s.principal],
+          ["APR (%)", s.apr], ["Term (months)", s.termMonths],
+          ["Payment Method", methodLabel],
+          s.method === "annuity" ? ["Monthly Payment", s.fixedPayment] : ["First Payment", s.firstPayment],
+          s.method === "linear" ? ["Last Payment", s.lastPayment] : ["", ""],
+          ["Total Interest", s.totalInterest], ["Total Paid", s.totalPaid],
+          ["Effective APR (%)", s.effectiveApr.toFixed(2)],
+          [], ["Month", "Payment", "Interest", "Principal", "Balance"],
+        ];
+        const body = s.rows.map((r) => [r.month, r.payment, r.interest, r.principal, r.balance]);
+        const csv = header.concat(body)
+          .map((row) => row.map((cell) => `"${String(cell ?? "").replace(/"/g, '""')}"`).join(","))
+          .join("\r\n");
+        const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `paycalc-loan-${new Date().toISOString().slice(0, 10)}.csv`;
+        a.click(); URL.revokeObjectURL(url);
+        showToast("Loan CSV exported");
+      });
+      loadLoanDraft(); recalcLoan();
     }
 
     /* ================= BOOTSTRAP ================= */
     function initApp() {
       const steps = [
-        ["theme",       initTheme],
-        ["tabs",        initTabs],
-        ["loadDraft",   loadDraft],
-        ["otActions",   initOtActions],
-        ["attendance",  initAttendance],
-        ["backup",      initBackupRestore],
-        ["otRender",    () => { renderOtRows(); renderAttendance(); renderOtHistory(); }],
-        ["stdCalc",     initStdCalculator],
+        ["theme", initTheme], ["tabs", initTabs], ["sticky", initStickyBanner],
+        ["loadDraft", loadDraft], ["syncWorkDays", syncWorkingDaysOnLoad],
+        ["otActions", initOtActions], ["attendance", initAttendance],
+        ["backup", initBackupRestore],
+        ["otRender", () => { renderOtRows(); renderAttendance(); renderOtHistory(); }],
+        ["stdCalc", initStdCalculator], ["casa", initCasa], ["term", initTerm],
+        ["cc", initCC], ["loan", initLoan],
       ];
       for (const [name, fn] of steps) {
         try { fn(); }
-        catch (err) {
-          console.error(`[PayCalc] init failed in step "${name}"`, err);
-        }
+        catch (err) { console.error(`[PayCalc] init failed in step "${name}"`, err); }
       }
     }
-
     initApp();
   </script>
 </body>
