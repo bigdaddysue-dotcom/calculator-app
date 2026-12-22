@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230ea5e9'/%3E%3Cstop offset='100%25' stop-color='%230284c7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-size='26' font-weight='800' fill='%23fff'%3EPC%3C/text%3E%3C/svg%3E" />
   <title>PayCalc — Salary, Calculator, CASA, Term Deposit, Credit Card &amp; Loan</title>
   <script>
     (function () {
@@ -1180,6 +1181,69 @@
         inset 0 1px 0 rgba(255, 255, 255, 0.42) !important;
     }
 
+
+    /* ================= V5 UX POLISH & SOLID CONTRAST MODE ================= */
+    .period-stepper { display: inline-flex; align-items: center; gap: 8px; }
+    .step-btn {
+      width: 28px; height: 28px; border-radius: 8px;
+      border: 1px solid var(--glass-border-subtle);
+      background: var(--glass-bg-soft); color: var(--text);
+      font-size: 1.05rem; font-weight: 700; line-height: 1;
+      display: grid; place-items: center; cursor: pointer;
+      transition: border-color 0.14s ease, transform 0.1s ease;
+    }
+    .step-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .step-btn:active { transform: scale(0.92); }
+
+    .hero-top-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; position: relative; z-index: 1; }
+    .hero-copy-btn {
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      background: rgba(255, 255, 255, 0.16); color: #fff;
+      padding: 3px 10px; border-radius: 999px; font-size: 0.7rem; font-weight: 650;
+      cursor: pointer; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      transition: background 0.14s ease, transform 0.1s ease;
+    }
+    .hero-copy-btn:hover { background: rgba(255, 255, 255, 0.28); }
+    .hero-copy-btn:active { transform: scale(0.94); }
+
+    .hist-right { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .hist-del-btn {
+      width: 24px; height: 24px; border-radius: 7px;
+      border: 1px solid transparent; background: transparent;
+      color: var(--text-muted); font-size: 0.95rem; line-height: 1;
+      display: grid; place-items: center; cursor: pointer;
+    }
+    .hist-del-btn:hover { background: var(--danger-soft); color: var(--danger); border-color: var(--danger); }
+
+    .sticky-result.pulse { animation: stickyPulse 0.28s ease; }
+    @keyframes stickyPulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.015); }
+      100% { transform: scale(1); }
+    }
+
+    /* High-contrast solid mode */
+    [data-surface="solid"] .card,
+    [data-surface="solid"] .mode-tabs,
+    [data-surface="solid"] .icon-btn,
+    [data-surface="solid"] .sticky-result,
+    [data-surface="solid"] .period-panel,
+    [data-surface="solid"] .schedule-panel,
+    [data-surface="solid"] .collapse-section,
+    [data-surface="solid"] .tax-mode-box,
+    [data-surface="solid"] .pay-kpi,
+    [data-surface="solid"] .gross-strip,
+    [data-surface="solid"] .sub-hero,
+    [data-surface="solid"] .history-item,
+    [data-surface="solid"] .calc-display,
+    [data-surface="solid"] .key {
+      background: var(--surface) !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      border-color: var(--border) !important;
+    }
+    [data-surface="solid"] body { background-image: none !important; }
+
   </style>
 </head>
 <body>
@@ -1211,6 +1275,7 @@
             </div>
           </div>
         </div>
+        <button type="button" class="icon-btn" id="contrastToggle" aria-label="Toggle glass or solid high-contrast mode" title="Glass / Solid mode">◐</button>
         <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
       </div>
     </header>
@@ -1255,7 +1320,14 @@
                   <select id="payPeriodYear" aria-label="Payroll year"></select>
                 </div>
               </div>
-              <div class="period-current"><span>Selected period</span><strong id="periodDisplay">—</strong></div>
+              <div class="period-current">
+                <span>Selected period</span>
+                <div class="period-stepper">
+                  <button type="button" class="step-btn" id="prevPeriodBtn" aria-label="Previous month">‹</button>
+                  <strong id="periodDisplay">—</strong>
+                  <button type="button" class="step-btn" id="nextPeriodBtn" aria-label="Next month">›</button>
+                </div>
+              </div>
               <input type="hidden" id="payPeriod" />
             </div>
 
@@ -1308,7 +1380,7 @@
               <summary><span class="summary-icon">＋</span> Allowances &amp; deductions <span class="optional-tag">Optional</span></summary>
               <div class="collapse-section-body form-grid">
                 <div class="field full">
-                  <label for="unpaidAbsenceDays">Unpaid absence days <span class="info-tip" tabindex="0" data-tip="Prorates base pay only. Paid leave, sick leave, and holidays should be recorded in the attendance calendar.">i</span></label>
+                  <label for="unpaidAbsenceDays">Unpaid absence days <span class="info-tip" tabindex="0" data-tip="Prorates base pay only. Do not enter paid leave, sick leave, or holidays here.">i</span></label>
                   <input type="number" id="unpaidAbsenceDays" min="0" max="31" step="0.5" value="0" inputmode="decimal" />
                   <small>Only enter unpaid days. Paid leave, sick leave, and holidays do not reduce base pay.</small>
                 </div>
@@ -1356,34 +1428,6 @@
             </details>
 
             <div class="hourly-pill"><span>Calculated Base Hourly Rate</span><strong id="hourlyRateDisplay">$4.81 / hr</strong></div>
-
-            <details class="collapse-section" style="margin-top: 14px; margin-bottom: 0;">
-              <summary>Attendance Calendar (Optional)</summary>
-              <div class="collapse-section-body">
-                <div class="attendance-heading"><strong style="font-size:0.88rem;">Attendance</strong><span class="muted-note">Click days to mark status</span></div>
-                <div class="attendance-paint-row">
-                  <label for="paintStatus">Brush:</label>
-                  <select id="paintStatus">
-                    <option value="present" selected>Present</option>
-                    <option value="paid-leave">Paid leave</option>
-                    <option value="sick-leave">Sick leave</option>
-                    <option value="unpaid-absence">Unpaid absence</option>
-                    <option value="holiday">Holiday</option>
-                    <option value="clear">— Clear —</option>
-                  </select>
-                </div>
-                <div id="attendanceCalendar" class="attendance-calendar"><p class="empty-note">Select a pay period to view the calendar.</p></div>
-                <div class="calendar-legend">
-                  <span><i class="cal-dot present"></i>Present</span>
-                  <span><i class="cal-dot paid-leave"></i>Paid leave</span>
-                  <span><i class="cal-dot sick-leave"></i>Sick leave</span>
-                  <span><i class="cal-dot unpaid-absence"></i>Unpaid absence</span>
-                  <span><i class="cal-dot holiday"></i>Holiday</span>
-                </div>
-                <div class="btn-row"><button type="button" class="btn btn-danger" id="clearAttendanceBtn">Clear this period</button></div>
-                <small class="muted-note">Unpaid absence entries automatically update the unpaid absence days field.</small>
-              </div>
-            </details>
           </section>
 
           <section class="card">
@@ -1391,7 +1435,7 @@
             <div class="ot-row-head"><span>OT Category</span><span>Hours</span><span>Rate (%)</span><span style="text-align:right;">Pay</span><span></span></div>
             <div class="ot-list" id="otList"></div>
             <div class="btn-row">
-              <button type="button" class="btn btn-primary" id="saveOtBtn">Save to History</button>
+              <button type="button" class="btn" id="copySalarySummaryBtn">Copy Summary</button>
               <button type="button" class="btn" id="printPayslipBtn">Print Payslip</button>
               <button type="button" class="btn btn-danger" id="resetOtBtn">Reset</button>
             </div>
@@ -1402,10 +1446,10 @@
           <section class="card">
             <div class="dashboard-head">
               <h2 class="card-title"><span>Salary Dashboard</span></h2>
-              <span class="live-label"><i class="live-dot"></i> LIVE ESTIMATE</span>
+              <span class="live-label"><i class="live-dot"></i> LIVE · SAVED</span>
             </div>
             <div class="net-hero">
-              <div class="net-hero-label">Estimate Net Salary</div>
+              <div class="hero-top-row"><div class="net-hero-label">Estimate Net Salary</div><button type="button" class="hero-copy-btn" id="copyNetHeroBtn" aria-label="Copy net salary" title="Copy">Copy</button></div>
               <div class="net-hero-amount" id="kpiNetHero">$1,000.00</div>
               <div class="net-hero-alt" id="kpiNetHeroAlt">≈ 4,000,000 ៛</div>
               <div class="hero-pills">
@@ -1468,13 +1512,12 @@
           </section>
 
           <section class="card">
-            <h2 class="card-title">
-              <span>Saved Calculations</span>
+            <h2 class="card-title" style="justify-content:flex-end;">
               <div class="history-actions">
+                <button type="button" class="btn btn-primary" id="saveOtBtn">Save to History</button>
                 <button type="button" class="btn" id="clearOtHistoryBtn">Clear</button>
-              </h2>
-            </div>
-            <input type="search" id="otHistorySearch" class="hist-search" placeholder="Search by employee or period..." aria-label="Search saved calculations" style="margin-bottom:10px;" />
+              </div>
+            </h2>
             <div class="history-list" id="otHistoryList"><p class="empty-note">No saved OT calculations yet.</p></div>
           </section>
         </div>
@@ -1892,6 +1935,11 @@
         <div>
           <section class="card">
             <h2 class="card-title"><span>Loan Inputs</span></h2>
+            <div class="preset-pills" style="margin:0 0 12px;">
+              <button type="button" class="preset-pill" data-loan-preset="personal">Personal 2Y</button>
+              <button type="button" class="preset-pill" data-loan-preset="auto">Auto 5Y</button>
+              <button type="button" class="preset-pill" data-loan-preset="home">Home 15Y</button>
+            </div>
             <div class="form-grid">
               <div class="field full"><label for="loanCurrency">Currency</label>
                 <select id="loanCurrency">
@@ -1948,6 +1996,7 @@
               </div>
             </div>
             <div class="btn-row">
+              <button type="button" class="btn" id="copyLoanSummaryBtn">Copy Summary</button>
               <button type="button" class="btn btn-danger" id="loanResetBtn">Reset</button>
             </div>
           </section>
@@ -2342,14 +2391,21 @@
             b.setAttribute("aria-selected", String(isCurrent));
           });
           views.forEach((v) => v.classList.toggle("active", v.id === activeView));
+          safeStorage.setString("paycalc_active_view", activeView);
           applyTabTheme(activeView);
           if (activeView === "cc-view" && typeof recalcCC === "function") recalcCC();
           if (activeView === "loan-view" && typeof recalcLoan === "function") recalcLoan();
           updateStickyResult();
         });
       });
-      applyTabTheme(activeView);
-      updateStickyResult();
+      const savedView = safeStorage.getString("paycalc_active_view");
+      if (savedView && document.getElementById(savedView)) {
+        const targetBtn = document.querySelector(`.tab-btn[data-view="${savedView}"]`);
+        if (targetBtn) targetBtn.click();
+      } else {
+        applyTabTheme(activeView);
+        updateStickyResult();
+      }
     }
 
     function updateStickyResult() {
@@ -2376,7 +2432,13 @@
       }
       document.getElementById("stickyResultLabel").textContent = label;
       const v = valueEl && valueEl.textContent ? valueEl.textContent : "—";
-      document.getElementById("stickyResultValue").textContent = v;
+      const svEl = document.getElementById("stickyResultValue");
+      if (svEl.textContent !== v) {
+        svEl.textContent = v;
+        el.classList.remove("pulse");
+        void el.offsetWidth;
+        el.classList.add("pulse");
+      }
     }
 
     function initStickyBanner() {
@@ -2744,40 +2806,55 @@
     }
 
     function renderAttendance() {
-      renderAttendanceCalendar();
-      const selectedPeriod = payPeriodEl.value;
-      const visible = selectedPeriod
-        ? attendanceEntries.filter((e) => e.date && e.date.startsWith(selectedPeriod))
-        : attendanceEntries.slice();
-      if (visible.length > 0) {
-        const derived = visible.filter((e) => e.status === "unpaid-absence").length;
-        if (unpaidAbsenceDaysEl.value !== String(derived)) {
-          unpaidAbsenceDaysEl.value = String(derived); saveDraft();
-        }
-        unpaidSource = "attendance";
-      } else if (unpaidSource === "attendance") {
-        if (unpaidAbsenceDaysEl.value !== "0") { unpaidAbsenceDaysEl.value = "0"; saveDraft(); }
-      }
       recalculateOt();
     }
 
     function initAttendance() {
       const calEl = document.getElementById("attendanceCalendar");
+      let isPainting = false;
+      const paintDate = (date) => {
+        if (!date) return;
+        const paintStatus = document.getElementById("paintStatus").value;
+        const idx = attendanceEntries.findIndex((en) => en.date === date);
+        if (paintStatus === "clear") { if (idx !== -1) attendanceEntries.splice(idx, 1); }
+        else if (ATTENDANCE_LABELS[paintStatus]) {
+          const next = { date, status: paintStatus, statusLabel: ATTENDANCE_LABELS[paintStatus] };
+          if (idx !== -1) attendanceEntries[idx] = next; else attendanceEntries.push(next);
+        }
+        persistAttendance(); renderAttendance();
+      };
       if (calEl) {
-        calEl.addEventListener("click", (e) => {
+        calEl.addEventListener("pointerdown", (e) => {
           const cell = e.target.closest(".cal-cell[data-cal-date]");
           if (!cell) return;
-          const date = cell.dataset.calDate;
-          const paintStatus = document.getElementById("paintStatus").value;
-          const idx = attendanceEntries.findIndex((en) => en.date === date);
-          if (paintStatus === "clear") { if (idx !== -1) attendanceEntries.splice(idx, 1); }
-          else if (ATTENDANCE_LABELS[paintStatus]) {
-            const next = { date, status: paintStatus, statusLabel: ATTENDANCE_LABELS[paintStatus] };
-            if (idx !== -1) attendanceEntries[idx] = next; else attendanceEntries.push(next);
-          }
-          persistAttendance(); renderAttendance();
+          isPainting = true;
+          paintDate(cell.dataset.calDate);
         });
+        calEl.addEventListener("pointerover", (e) => {
+          if (!isPainting) return;
+          const cell = e.target.closest(".cal-cell[data-cal-date]");
+          if (cell) paintDate(cell.dataset.calDate);
+        });
+        window.addEventListener("pointerup", () => { isPainting = false; });
       }
+      document.getElementById("fillWeekdaysBtn")?.addEventListener("click", () => {
+        const period = payPeriodEl.value;
+        if (!/^\d{4}-\d{2}$/.test(period)) return;
+        const [y, m] = period.split("-").map(Number);
+        const days = new Date(y, m, 0).getDate();
+        let added = 0;
+        for (let d = 1; d <= days; d++) {
+          const dow = new Date(y, m - 1, d).getDay();
+          if (dow === 0 || dow === 6) continue;
+          const iso = `${period}-${String(d).padStart(2, "0")}`;
+          const idx = attendanceEntries.findIndex((en) => en.date === iso);
+          const next = { date: iso, status: "present", statusLabel: ATTENDANCE_LABELS.present };
+          if (idx !== -1) attendanceEntries[idx] = next; else attendanceEntries.push(next);
+          added++;
+        }
+        persistAttendance(); renderAttendance();
+        showToast(`Marked ${added} weekdays Present`);
+      });
       const clearBtn = document.getElementById("clearAttendanceBtn");
       if (clearBtn) {
         clearBtn.addEventListener("click", () => {
@@ -3146,19 +3223,18 @@
     });
 
     function renderOtHistory() {
-      const q = (document.getElementById("otHistorySearch")?.value || "").trim().toLowerCase();
-      const filtered = otHistory.map((h, idx) => ({ h, idx })).filter(({ h }) => {
-        if (!q) return true;
-        return `${h.gross} ${h.detail} ${h.employee} ${h.period}`.toLowerCase().includes(q);
-      });
-      if (!filtered.length) {
-        otHistoryListEl.innerHTML = `<p class="empty-note">${otHistory.length ? "No matching saved calculations." : "No saved OT calculations yet."}</p>`;
+      if (!otHistory.length) {
+        otHistoryListEl.innerHTML = `<p class="empty-note">No saved OT calculations yet.</p>`;
         return;
       }
+      const filtered = otHistory.map((h, idx) => ({ h, idx }));
       otHistoryListEl.innerHTML = filtered.map(({ h, idx }) => `
         <div class="history-item${h.snap ? " clickable" : ""}" data-load-hist="${idx}" title="${h.snap ? "Click to reload into Salary form" : ""}">
           <div><strong>${escapeHtml(h.gross)}</strong><small>${escapeHtml(h.detail)}</small></div>
-          <small>${escapeHtml(h.time)}</small>
+          <div class="hist-right">
+            <small>${escapeHtml(h.time)}</small>
+            <button type="button" class="hist-del-btn" data-del-hist="${idx}" aria-label="Delete saved calculation">×</button>
+          </div>
         </div>`).join("");
     }
 
@@ -3231,8 +3307,23 @@
         saveDraft(); renderOtRows(); renderAttendance();
         showToast("OT calculator reset");
       });
-      document.getElementById("otHistorySearch")?.addEventListener("input", renderOtHistory);
       otHistoryListEl.addEventListener("click", (e) => {
+        const delBtn = e.target.closest("[data-del-hist]");
+        if (delBtn) {
+          e.stopPropagation();
+          const idx = Number(delBtn.dataset.delHist);
+          if (!Number.isInteger(idx) || !otHistory[idx]) return;
+          const removed = otHistory.splice(idx, 1)[0];
+          safeStorage.set("paycalc_ot_history", otHistory);
+          renderOtHistory();
+          showToast("Deleted entry", () => {
+            otHistory.splice(idx, 0, removed);
+            safeStorage.set("paycalc_ot_history", otHistory);
+            renderOtHistory();
+            showToast("Entry restored");
+          });
+          return;
+        }
         const card = e.target.closest("[data-load-hist]");
         if (!card) return;
         const item = otHistory[Number(card.dataset.loadHist)];
@@ -4562,6 +4653,112 @@ function solveLoanTermFromPayment(payment) {
       if (fxUsdKhrEl) fxUsdKhrEl.addEventListener("input", syncLabel);
     }
 
+    function initV5Enhancements() {
+      // High-contrast solid/glass toggle
+      const contrastBtn = document.getElementById("contrastToggle");
+      const savedSurface = safeStorage.getString("paycalc_surface") || "glass";
+      root.setAttribute("data-surface", savedSurface);
+      if (contrastBtn) {
+        contrastBtn.addEventListener("click", () => {
+          const next = root.getAttribute("data-surface") === "solid" ? "glass" : "solid";
+          root.setAttribute("data-surface", next);
+          safeStorage.setString("paycalc_surface", next);
+          showToast(next === "solid" ? "Solid high-contrast mode" : "Glass mode enabled");
+        });
+      }
+
+      // Persist <details> open/closed state
+      document.querySelectorAll("details").forEach((det, i) => {
+        const key = `paycalc_det_${i}`;
+        const saved = safeStorage.getString(key);
+        if (saved === "1") det.open = true;
+        else if (saved === "0") det.open = false;
+        det.addEventListener("toggle", () => safeStorage.setString(key, det.open ? "1" : "0"));
+      });
+
+      // Month stepper arrows
+      const stepPeriod = (delta) => {
+        const cur = payPeriodEl.value;
+        if (!/^\d{4}-\d{2}$/.test(cur)) return;
+        const [y, m] = cur.split("-").map(Number);
+        const dt = new Date(y, m - 1 + delta, 1);
+        const nextY = dt.getFullYear();
+        if (nextY < 2015 || nextY > 2060) return;
+        const nextStr = `${nextY}-${String(dt.getMonth() + 1).padStart(2, "0")}`;
+        setPayPeriodValue(nextStr);
+        handlePayPeriodChange();
+      };
+      document.getElementById("prevPeriodBtn")?.addEventListener("click", () => stepPeriod(-1));
+      document.getElementById("nextPeriodBtn")?.addEventListener("click", () => stepPeriod(1));
+
+      // Copy net salary hero figure
+      document.getElementById("copyNetHeroBtn")?.addEventListener("click", async () => {
+        const s = computeOtState();
+        try {
+          await navigator.clipboard.writeText(formatMoney(s.netPay, s.currency));
+          showToast(`Copied ${formatMoney(s.netPay, s.currency)}`);
+        } catch { showToast("Copy failed"); }
+      });
+
+      // Copy clean chat-ready Salary summary
+      document.getElementById("copySalarySummaryBtn")?.addEventListener("click", async () => {
+        const s = computeOtState();
+        const lines = [
+          `PayCalc Salary Summary (${periodDisplayEl?.textContent || payPeriodEl.value})`,
+          employeeNameEl.value.trim() ? `Employee: ${employeeNameEl.value.trim()}` : null,
+          `Base Pay: ${formatMoney(s.basePay, s.currency)}`,
+          s.totalOtPay > 0 ? `Overtime (${s.totalOtHours}h): ${formatMoney(s.totalOtPay, s.currency)}` : null,
+          s.allowance > 0 ? `Allowance: ${formatMoney(s.allowance, s.currency)}` : null,
+          `Gross Pay: ${formatMoney(s.gross, s.currency)}`,
+          `Tax Deduction: ${formatMoney(s.taxAmount, s.currency)}`,
+          s.nssfAmount > 0 ? `NSSF Pension: ${formatMoney(s.nssfAmount, s.currency)}` : null,
+          `Estimated Net Salary: ${formatMoney(s.netPay, s.currency)}`,
+          s.splitMode === "split2" ? `1st Half: ${formatMoney(s.firstHalfPay, s.currency)} | 2nd Half: ${formatMoney(s.secondHalfPay, s.currency)}` : null,
+        ].filter(Boolean).join("\n");
+        try {
+          await navigator.clipboard.writeText(lines);
+          showToast("Salary summary copied");
+        } catch { showToast("Copy failed"); }
+      });
+
+      // Copy clean chat-ready Loan summary
+      document.getElementById("copyLoanSummaryBtn")?.addEventListener("click", async () => {
+        const s = computeLoanState();
+        const pay = s.method === "annuity" ? s.fixedPayment : s.firstPayment;
+        const lines = [
+          `PayCalc Loan Summary`,
+          `Amount: ${formatMoney(s.principal, s.currency)} | APR: ${s.apr}% | Term: ${s.termMonths} mo (${s.method})`,
+          `Monthly Payment: ${formatMoney(pay, s.currency)}`,
+          `Total Interest: ${formatMoney(s.totalInterest, s.currency)}`,
+          `Total Paid: ${formatMoney(s.totalPaid, s.currency)}`,
+        ].join("\n");
+        try {
+          await navigator.clipboard.writeText(lines);
+          showToast("Loan summary copied");
+        } catch { showToast("Copy failed"); }
+      });
+
+      // Loan starter presets
+      const LOAN_PRESETS = {
+        personal: { amount: "3000", apr: "12", term: "24" },
+        auto: { amount: "18000", apr: "8.5", term: "60" },
+        home: { amount: "80000", apr: "7.5", term: "180" },
+      };
+      document.querySelectorAll("[data-loan-preset]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const p = LOAN_PRESETS[btn.dataset.loanPreset];
+          if (!p) return;
+          loanAmountEl.value = p.amount;
+          loanAprEl.value = p.apr;
+          loanTermEl.value = p.term;
+          attachPresetPills(loanTermEl);
+          saveLoanDraft(); recalcLoan();
+          showToast(`Applied ${btn.textContent} preset`);
+        });
+      });
+
+    }
+
     /* ================= BOOTSTRAP ================= */
     function initApp() {
       const steps = [
@@ -4570,7 +4767,7 @@ function solveLoanTermFromPayment(payment) {
         ["otActions", initOtActions], ["attendance", initAttendance],
         ["otRender", () => { renderOtRows(); renderAttendance(); renderOtHistory(); }],
         ["stdCalc", initStdCalculator], ["casa", initCasa], ["term", initTerm],
-        ["cc", initCC], ["loan", initLoan], ["dateHours", initDateHours], ["fxPill", initFxQuickPill],
+        ["cc", initCC], ["loan", initLoan], ["dateHours", initDateHours], ["fxPill", initFxQuickPill], ["v5", initV5Enhancements],
       ];
       for (const [name, fn] of steps) {
         try { fn(); }
