@@ -4,6 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230ea5e9'/%3E%3Cstop offset='100%25' stop-color='%230284c7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-size='26' font-weight='800' fill='%23fff'%3EQC%3C/text%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#0284c7" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Qikcalculator" />
+  <link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%20%22Qikcalculator%22%2C%20%22short_name%22%3A%20%22Qikcalc%22%2C%20%22start_url%22%3A%20%22.%22%2C%20%22display%22%3A%20%22standalone%22%2C%20%22background_color%22%3A%20%22%23f0f9ff%22%2C%20%22theme_color%22%3A%20%22%230284c7%22%2C%20%22description%22%3A%20%22Salary%2C%20Calculator%2C%20CASA%2C%20Term%20Deposit%2C%20Credit%20Card%2C%20Loan%20%26%20Date/Hours%20calculator.%22%2C%20%22icons%22%3A%20%5B%7B%22src%22%3A%20%22data%3Aimage/svg%2Bxml%2C%253Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20192%20192%27%253E%253Cdefs%253E%253ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%253E%253Cstop%20offset%3D%270%2525%27%20stop-color%3D%27%25230ea5e9%27/%253E%253Cstop%20offset%3D%27100%2525%27%20stop-color%3D%27%25230284c7%27/%253E%253C/linearGradient%253E%253C/defs%253E%253Crect%20width%3D%27192%27%20height%3D%27192%27%20rx%3D%2744%27%20fill%3D%27url%28%2523g%29%27/%253E%253Ctext%20x%3D%2750%2525%27%20y%3D%2754%2525%27%20dominant-baseline%3D%27middle%27%20text-anchor%3D%27middle%27%20font-family%3D%27Arial%2Csans-serif%27%20font-size%3D%2778%27%20font-weight%3D%27800%27%20fill%3D%27%2523fff%27%253EQC%253C/text%253E%253C/svg%253E%22%2C%20%22sizes%22%3A%20%22192x192%22%2C%20%22type%22%3A%20%22image/svg%2Bxml%22%7D%5D%7D" />
   <title>Qikcalculator — Salary, Calculator, CASA, Term Deposit, Credit Card &amp; Loan</title>
   <script>
     (function () {
@@ -1265,45 +1270,90 @@
     }
 
 
-    /* ================= FIXED TOP TITLE BAR ================= */
-    body { padding-top: 76px; }
+    /* ================= FIXED TOP TITLE BAR (PREMIUM) ================= */
+    body { padding-top: 94px; }
     .topbar {
       position: fixed; top: 0; left: 0; right: 0; z-index: 70;
-      height: 58px; margin: 0; padding: 0 18px;
+      height: 74px; margin: 0; padding: 0 24px;
       display: flex; flex-wrap: nowrap; align-items: center;
-      justify-content: space-between; gap: 14px;
-      background: var(--glass-bg);
-      backdrop-filter: blur(24px) saturate(180%);
-      -webkit-backdrop-filter: blur(24px) saturate(180%);
-      border-bottom: 1px solid var(--glass-border-subtle);
-      box-shadow: 0 8px 24px -16px rgba(15, 23, 42, 0.25), inset 0 -1px 0 rgba(255, 255, 255, 0.25);
+      justify-content: space-between; gap: 18px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.86) 0%, rgba(248, 252, 255, 0.78) 100%);
+      backdrop-filter: blur(28px) saturate(190%);
+      -webkit-backdrop-filter: blur(28px) saturate(190%);
+      border-bottom: 1px solid rgba(2, 132, 199, 0.14);
+      box-shadow:
+        0 10px 30px -18px rgba(15, 23, 42, 0.28),
+        0 1px 0 rgba(255, 255, 255, 0.65) inset;
+    }
+    :root[data-theme="dark"] .topbar {
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.86) 0%, rgba(15, 23, 42, 0.76) 100%);
+      border-bottom-color: rgba(56, 189, 248, 0.18);
+      box-shadow:
+        0 12px 32px -16px rgba(0, 0, 0, 0.55),
+        0 1px 0 rgba(255, 255, 255, 0.08) inset;
+    }
+    .topbar::after {
+      content: "";
+      position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
+      background: linear-gradient(90deg, transparent 0%, rgba(14, 165, 233, 0.35) 22%, rgba(2, 132, 199, 0.65) 50%, rgba(14, 165, 233, 0.35) 78%, transparent 100%);
+      pointer-events: none;
     }
     .brand h1 {
-      font-size: 1.24rem; font-weight: 800; letter-spacing: -0.03em;
-      color: var(--primary);
+      font-size: 1.48rem; font-weight: 800; letter-spacing: -0.035em;
+      background: linear-gradient(135deg, #0369a1 0%, #0284c7 48%, #0ea5e9 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      line-height: 1.1;
+    }
+    :root[data-theme="dark"] .brand h1 {
+      background: linear-gradient(135deg, #e0f2fe 0%, #7dd3fc 45%, #38bdf8 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
     }
     .topbar .mode-tabs {
-      background: transparent; border: none; box-shadow: none;
-      backdrop-filter: none; -webkit-backdrop-filter: none; padding: 0;
+      background: rgba(14, 165, 233, 0.06);
+      border: 1px solid rgba(2, 132, 199, 0.14);
+      border-radius: 14px;
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04);
+      backdrop-filter: none; -webkit-backdrop-filter: none;
+      padding: 4px;
+    }
+    :root[data-theme="dark"] .topbar .mode-tabs {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(148, 163, 184, 0.16);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25);
     }
     .theme-edge-btn {
-      position: fixed; top: 9px; right: 14px; z-index: 80;
-      width: 40px; height: 40px; padding: 0;
-      display: grid; place-items: center; border-radius: 12px;
+      position: fixed; top: 15px; right: 20px; z-index: 80;
+      width: 44px; height: 44px; padding: 0;
+      display: grid; place-items: center; border-radius: 13px;
+      border: 1px solid rgba(2, 132, 199, 0.20);
+      background: rgba(255, 255, 255, 0.72);
+      box-shadow: 0 4px 14px -6px rgba(15, 23, 42, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
       margin: 0;
+    }
+    .theme-edge-btn:hover {
+      transform: translateY(-1px);
+      border-color: rgba(2, 132, 199, 0.45);
+      box-shadow: 0 8px 20px -8px rgba(2, 132, 199, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+    :root[data-theme="dark"] .theme-edge-btn {
+      background: rgba(30, 41, 59, 0.78);
+      border-color: rgba(56, 189, 248, 0.26);
+      box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
     @media (min-width: 781px) {
       .ot-grid > div:last-child,
       .bank-grid > div:last-child {
-        top: 74px;
-        max-height: calc(100vh - 94px);
+        top: 92px;
+        max-height: calc(100vh - 110px);
       }
     }
     @media (max-width: 640px) {
-      body { padding-top: 68px; }
-      .topbar { height: 52px; padding: 0 14px; }
-      .brand h1 { font-size: 1.12rem; }
-      .theme-edge-btn { top: 7px; right: 10px; width: 38px; height: 38px; }
+      body { padding-top: 80px; }
+      .topbar { height: 64px; padding: 0 16px; }
+      .brand h1 { font-size: 1.28rem; }
+      .theme-edge-btn { top: 12px; right: 14px; width: 40px; height: 40px; border-radius: 12px; }
       .controls .mode-tabs {
         background: var(--glass-bg);
         border: 1px solid var(--glass-border-subtle);
@@ -1313,7 +1363,7 @@
         padding: 5px;
       }
     }
-    .controls { padding-right: 48px; }
+    .controls { padding-right: 58px; }
     @media (max-width: 640px) { .controls { padding-right: 0; } }
 
 
@@ -1369,9 +1419,515 @@
     .chart-tooltip-row { display: flex; justify-content: space-between; gap: 10px; font-variant-numeric: tabular-nums; }
     .chart-crosshair { stroke: var(--primary); stroke-width: 1.2; stroke-dasharray: 3 3; opacity: 0.75; }
 
+
+    /* === V2 Enhancements CSS === */
+    .delta-note {
+      margin: 8px 0 10px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      font-size: 0.78rem;
+      line-height: 1.4;
+      color: var(--text);
+      background: rgba(14, 165, 233, 0.08);
+      border: 1px solid rgba(14, 165, 233, 0.24);
+    }
+    .delta-note strong { color: var(--accent, #0284c7); }
+    .boost-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .boost-pill {
+      border: 1px solid rgba(14, 165, 233, 0.35);
+      background: rgba(14, 165, 233, 0.09);
+      color: var(--accent, #0284c7);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all .15s ease;
+    }
+    .boost-pill:hover { background: var(--accent, #0284c7); color: #fff; }
+    .add-date-result {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(14, 165, 233, 0.08);
+      border: 1px solid rgba(14, 165, 233, 0.25);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+    }
+    .add-date-result strong { color: var(--accent, #0284c7); font-size: 0.96rem; }
+
+    /* === Experience & Polish CSS (#9–#15) === */
+    /* #15: Skip link & high-contrast focus rings */
+    .skip-link {
+      position: fixed; left: 12px; top: -60px; z-index: 200;
+      padding: 8px 14px; border-radius: 10px;
+      background: #0284c7; color: #fff; font-weight: 700; font-size: 0.84rem;
+      text-decoration: none; box-shadow: 0 8px 20px rgba(2, 132, 199, 0.35);
+      transition: top 0.15s ease;
+    }
+    .skip-link:focus { top: 12px; outline: 3px solid #7dd3fc; outline-offset: 2px; }
+    button:focus-visible, input:focus-visible, select:focus-visible,
+    .tab-btn:focus-visible, .preset-pill:focus-visible, .boost-pill:focus-visible,
+    .icon-btn:focus-visible, summary:focus-visible, a:focus-visible {
+      outline: 2.5px solid #0ea5e9;
+      outline-offset: 2px;
+    }
+    input[type="range"]:focus-visible {
+      outline: 2.5px solid #0ea5e9;
+      outline-offset: 4px;
+      border-radius: 999px;
+    }
+
+    /* #11: Sliding active tab indicator on desktop AND mobile */
+    .topbar .mode-tabs .tab-sliding-pill {
+      position: absolute; top: 4px; left: 0; height: calc(100% - 8px);
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+      box-shadow: 0 4px 12px -4px rgba(2, 132, 199, 0.5);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), width 0.26s cubic-bezier(0.22, 1, 0.36, 1), height 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 0; pointer-events: none;
+    }
+    .topbar .mode-tabs .tab-btn {
+      position: relative; z-index: 1;
+      background: transparent !important; box-shadow: none !important;
+      transition: background-color 0.08s ease, box-shadow 0.08s ease, color 0.08s ease;
+      will-change: box-shadow, background-color;
+    }
+    .topbar .mode-tabs .tab-btn:not(.active):hover {
+      background: rgba(14, 165, 233, 0.10) !important;
+      box-shadow: 0 3px 10px -3px rgba(2, 132, 199, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.55) !important;
+      color: #0284c7;
+    }
+    :root[data-theme="dark"] .topbar .mode-tabs .tab-btn:not(.active):hover {
+      background: rgba(56, 189, 248, 0.12) !important;
+      box-shadow: 0 3px 12px -3px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.10) !important;
+      color: #e0f2fe;
+    }
+    .topbar .mode-tabs .tab-btn.active { color: #fff !important; }
+    @media (min-width: 641px) {
+      .topbar .mode-tabs { position: relative; }
+    }
+    @media (max-width: 640px) {
+      .topbar .mode-tabs .tab-sliding-pill { top: 5px; height: calc(100% - 10px); border-radius: 12px; }
+    }
+
+    /* Custom animated glass dropdowns (all <select> elements) */
+    .qik-dd { position: relative; width: 100%; }
+    .qik-dd-native {
+      position: absolute !important; inset: 0; width: 100%; height: 100%;
+      opacity: 0; pointer-events: none; margin: 0;
+    }
+    .qik-dd-trigger {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px; border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text); font: inherit; font-size: 0.92rem; font-weight: 500;
+      text-align: left; cursor: pointer;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+    }
+    .qik-dd-trigger:hover { border-color: rgba(2, 132, 199, 0.45); }
+    .qik-dd.open .qik-dd-trigger {
+      border-color: #0284c7;
+      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.18);
+    }
+    .qik-dd-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1 1 auto; }
+    .qik-dd-caret {
+      flex-shrink: 0; width: 16px; height: 16px; opacity: 0.65;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .qik-dd.open .qik-dd-caret { transform: rotate(180deg); opacity: 1; }
+    .qik-dd-menu {
+      position: fixed; z-index: 300;
+      min-width: 120px; max-height: 244px;
+      overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+      padding: 5px; border-radius: 14px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(22px) saturate(185%);
+      -webkit-backdrop-filter: blur(22px) saturate(185%);
+      border: 1px solid rgba(2, 132, 199, 0.18);
+      box-shadow: 0 18px 42px -12px rgba(15, 23, 42, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      opacity: 0; transform: translateY(-6px) scale(0.98);
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .qik-dd-menu.open-up { transform: translateY(6px) scale(0.98); }
+    .qik-dd-menu.open { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+    :root[data-theme="dark"] .qik-dd-menu {
+      background: rgba(15, 23, 42, 0.92);
+      border-color: rgba(56, 189, 248, 0.24);
+      box-shadow: 0 20px 44px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .qik-dd-list { position: relative; display: flex; flex-direction: column; gap: 2px; }
+    .qik-dd-pill {
+      position: absolute; left: 0; right: 0; top: 0; height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.18) 0%, rgba(2, 132, 199, 0.24) 100%);
+      border: 1px solid rgba(2, 132, 199, 0.24);
+      box-shadow: 0 2px 8px -2px rgba(2, 132, 199, 0.22);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), height 0.2s ease, opacity 0.15s ease;
+      pointer-events: none; z-index: 0; opacity: 0;
+    }
+    :root[data-theme="dark"] .qik-dd-pill {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22) 0%, rgba(2, 132, 199, 0.32) 100%);
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+    .qik-dd-opt {
+      position: relative; z-index: 1;
+      width: 100%; border: none; background: transparent;
+      color: var(--text); font: inherit; font-size: 0.9rem; font-weight: 500;
+      padding: 8px 11px; border-radius: 9px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      text-align: left; cursor: pointer;
+      transition: color 0.15s ease;
+    }
+    .qik-dd-opt.is-selected { color: #0284c7; font-weight: 700; }
+    :root[data-theme="dark"] .qik-dd-opt.is-selected { color: #7dd3fc; }
+    .qik-dd-opt.is-highlighted { color: #0369a1; }
+    :root[data-theme="dark"] .qik-dd-opt.is-highlighted { color: #e0f2fe; }
+    .qik-dd-check { font-size: 0.8rem; opacity: 0; }
+    .qik-dd-opt.is-selected .qik-dd-check { opacity: 1; }
+
+    /* #12: Calm inline validation warning notes */
+    .warn-note {
+      margin-top: 7px; padding: 8px 11px; border-radius: 10px;
+      font-size: 0.76rem; line-height: 1.38;
+      background: rgba(245, 158, 11, 0.11);
+      border: 1px solid rgba(245, 158, 11, 0.38);
+      color: #b45309;
+    }
+    :root[data-theme="dark"] .warn-note {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: rgba(251, 191, 36, 0.35);
+      color: #fde68a;
+    }
+    .warn-note[hidden] { display: none; }
+
+    /* ==============================================================
+       UI POLISH SUITE (#1–#30)
+       ============================================================== */
+
+    /* #1: Custom slim glass scrollbars */
+    * { scrollbar-width: thin; scrollbar-color: rgba(2, 132, 199, 0.32) transparent; }
+    *::-webkit-scrollbar { width: 7px; height: 7px; }
+    *::-webkit-scrollbar-track { background: transparent; }
+    *::-webkit-scrollbar-thumb {
+      background: rgba(2, 132, 199, 0.28);
+      border-radius: 999px;
+      border: 2px solid transparent;
+      background-clip: content-box;
+    }
+    *::-webkit-scrollbar-thumb:hover { background: rgba(2, 132, 199, 0.5); background-clip: content-box; }
+    :root[data-theme="dark"] * { scrollbar-color: rgba(56, 189, 248, 0.32) transparent; }
+    :root[data-theme="dark"] *::-webkit-scrollbar-thumb { background: rgba(56, 189, 248, 0.28); background-clip: content-box; }
+    :root[data-theme="dark"] *::-webkit-scrollbar-thumb:hover { background: rgba(56, 189, 248, 0.5); background-clip: content-box; }
+
+    /* #29: Ambient desktop background vignette */
+    @media (min-width: 781px) {
+      body::before {
+        content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+        background: radial-gradient(ellipse at 50% 42%, transparent 48%, rgba(15, 23, 42, 0.06) 100%);
+      }
+      :root[data-theme="dark"] body::before {
+        background: radial-gradient(ellipse at 50% 40%, transparent 40%, rgba(0, 0, 0, 0.38) 100%);
+      }
+      .app-shell { position: relative; z-index: 1; }
+    }
+
+    /* #2: Dedicated dark-mode hero gradient tune */
+    :root[data-theme="dark"] .net-hero {
+      background: linear-gradient(135deg, #075985 0%, #0369a1 45%, #0e7490 100%);
+      border: 1px solid rgba(125, 211, 252, 0.22);
+      box-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+
+    /* #5: Smooth hero number pulse on value change */
+    @keyframes heroPulse {
+      0% { transform: scale(1); opacity: 0.72; }
+      55% { transform: scale(1.018); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .hero-pulse { animation: heroPulse 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    /* #16: Consistent numeric weight hierarchy */
+    .net-hero-amount { font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; }
+    .pay-kpi strong { font-weight: 700; font-variant-numeric: tabular-nums; }
+    .breakdown-table td { font-weight: 500; font-variant-numeric: tabular-nums; }
+
+    /* #17: Refined muted label contrast in dark mode */
+    :root[data-theme="dark"] .pay-kpi small,
+    :root[data-theme="dark"] .field small,
+    :root[data-theme="dark"] .feature-note,
+    :root[data-theme="dark"] .chart-axis-text {
+      color: #cbd5e1;
+      opacity: 0.88;
+    }
+
+    /* #3 & #20: Zebra striping + hover highlight + crisp hairline dividers */
+    .breakdown-table tbody tr:nth-child(even) {
+      background: rgba(14, 165, 233, 0.038);
+    }
+    .breakdown-table tbody tr:hover {
+      background: rgba(14, 165, 233, 0.09);
+      transition: background 0.12s ease;
+    }
+    :root[data-theme="dark"] .breakdown-table tbody tr:nth-child(even) {
+      background: rgba(56, 189, 248, 0.045);
+    }
+    :root[data-theme="dark"] .breakdown-table tbody tr:hover {
+      background: rgba(56, 189, 248, 0.11);
+    }
+    .breakdown-table td, .breakdown-row, .gross-strip {
+      border-bottom-color: rgba(100, 116, 139, 0.16);
+    }
+    :root[data-theme="dark"] .breakdown-table td,
+    :root[data-theme="dark"] .breakdown-row,
+    :root[data-theme="dark"] .gross-strip {
+      border-bottom-color: rgba(148, 163, 184, 0.16);
+    }
+
+    /* #4: Auto currency/percent prefix/suffix marks */
+    .qik-affix-wrap { position: relative; display: flex; align-items: center; width: 100%; }
+    .qik-affix-wrap input { width: 100%; }
+    .qik-affix-wrap.has-prefix input { padding-left: 30px !important; }
+    .qik-affix-wrap.has-suffix input { padding-right: 30px !important; }
+    .qik-affix-pre, .qik-affix-suf {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      font-size: 0.84rem; font-weight: 700; color: var(--text-muted);
+      pointer-events: none; user-select: none; line-height: 1;
+    }
+    .qik-affix-pre { left: 11px; }
+    .qik-affix-suf { right: 11px; }
+
+    /* #6: Dashboard card title SVG icon harmony */
+    .card-title-with-ico { display: inline-flex; align-items: center; gap: 7px; }
+    .card-ico { width: 16px; height: 16px; color: #0284c7; flex-shrink: 0; opacity: 0.9; }
+    :root[data-theme="dark"] .card-ico { color: #38bdf8; }
+
+    /* #8: Equal-height KPI card grid alignment */
+    .pay-kpis { align-items: stretch; }
+    .pay-kpi { display: flex; flex-direction: column; justify-content: space-between; height: 100%; }
+
+    /* #9: Standard Calculator framing & equals glow */
+    .calc-keys { gap: 10px; }
+    .key.eq {
+      box-shadow: 0 6px 18px -6px rgba(2, 132, 199, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+    :root[data-theme="dark"] .calc-keys .key:not(.eq):not(.op) {
+      border-color: rgba(148, 163, 184, 0.14);
+    }
+
+    /* #27: Tactile radial press highlight on Standard Calculator keys */
+    .calc-keys .key { position: relative; overflow: hidden; }
+    .calc-keys .key:active, .calc-keys .key.pressed {
+      transform: scale(0.955);
+      box-shadow: inset 0 0 0 2px rgba(14, 165, 233, 0.38);
+    }
+
+    /* #10: Mobile bottom safe-area inset */
+    @media (max-width: 640px) {
+      body { padding-bottom: calc(146px + env(safe-area-inset-bottom, 0px)); }
+      .controls .mode-tabs {
+        bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+      }
+      /* #30: Compact mobile hero card */
+      .net-hero { padding: 14px 16px; margin-bottom: 10px; }
+      .net-hero-amount { font-size: 1.95rem; }
+      .net-hero-sub { font-size: 0.78rem; }
+    }
+
+    /* #11: Smooth accordion expand/collapse animation */
+    @keyframes detailsFadeSlide {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    details[open] > *:not(summary) {
+      animation: detailsFadeSlide 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    details > summary { transition: color 0.15s ease; }
+
+    /* #12: Enhanced preset-pill active glow */
+    .preset-pill.active {
+      background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%) !important;
+      color: #fff !important;
+      border-color: transparent !important;
+      box-shadow: 0 4px 12px -4px rgba(2, 132, 199, 0.55);
+    }
+
+    /* #13: Glowing chart hover dots */
+    #loanDotBal, #ccDotBal { filter: drop-shadow(0 0 4px rgba(2, 132, 199, 0.65)); }
+    #loanDotInt { filter: drop-shadow(0 0 4px rgba(245, 158, 11, 0.65)); }
+    #ccDotInt { filter: drop-shadow(0 0 4px rgba(239, 68, 68, 0.65)); }
+
+    /* #14: Floating Back to Top button */
+    .back-to-top {
+      position: fixed; right: 16px; bottom: 84px; z-index: 65;
+      width: 40px; height: 40px; border-radius: 50%;
+      border: 1px solid rgba(2, 132, 199, 0.28);
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      color: #0284c7; font-size: 1.08rem; font-weight: 800;
+      box-shadow: 0 8px 20px -8px rgba(15, 23, 42, 0.28);
+      display: grid; place-items: center; cursor: pointer;
+      opacity: 0; transform: translateY(10px) scale(0.9); pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .back-to-top.show { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+    .back-to-top:hover { background: #0284c7; color: #fff; }
+    :root[data-theme="dark"] .back-to-top {
+      background: rgba(15, 23, 42, 0.86);
+      border-color: rgba(56, 189, 248, 0.32);
+      color: #7dd3fc;
+    }
+    @media (min-width: 641px) {
+      .back-to-top { bottom: 24px; right: 24px; }
+    }
+
+    /* #15: Refined empty-state cards */
+    .empty-note {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+      text-align: center; padding: 20px 14px;
+      border-radius: 12px;
+      background: rgba(14, 165, 233, 0.04);
+      border: 1px dashed rgba(100, 116, 139, 0.25);
+      color: var(--text-muted); font-size: 0.84rem;
+    }
+    .empty-note::before {
+      content: "○"; font-size: 1.25rem; line-height: 1; opacity: 0.45;
+    }
+
+    /* #18: Soft emerald savings / positive delta badges */
+    #termCompDelta, #ccBoostNote, #loanExtraNote, #casaGoalNote {
+      background: rgba(16, 185, 129, 0.09);
+      border-color: rgba(16, 185, 129, 0.28);
+    }
+    #termCompDelta strong, #ccBoostNote strong, #loanExtraNote strong, #casaGoalNote strong {
+      color: #059669;
+    }
+    :root[data-theme="dark"] #termCompDelta,
+    :root[data-theme="dark"] #ccBoostNote,
+    :root[data-theme="dark"] #loanExtraNote,
+    :root[data-theme="dark"] #casaGoalNote {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(52, 211, 153, 0.32);
+    }
+    :root[data-theme="dark"] #termCompDelta strong,
+    :root[data-theme="dark"] #ccBoostNote strong,
+    :root[data-theme="dark"] #loanExtraNote strong,
+    :root[data-theme="dark"] #casaGoalNote strong {
+      color: #6ee7b7;
+    }
+
+    /* #19: Harmonized rose-red danger button tone */
+    .btn-danger {
+      color: #e11d48;
+      border-color: rgba(225, 29, 72, 0.28);
+      background: rgba(225, 29, 72, 0.06);
+    }
+    .btn-danger:hover {
+      background: rgba(225, 29, 72, 0.13);
+      border-color: rgba(225, 29, 72, 0.48);
+    }
+    :root[data-theme="dark"] .btn-danger {
+      color: #fda4af;
+      border-color: rgba(251, 113, 133, 0.32);
+      background: rgba(225, 29, 72, 0.12);
+    }
+
+    /* #21: Custom range slider thumb with hover & drag halo */
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none;
+      width: 18px; height: 18px; border-radius: 50%;
+      background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
+      border: 2.5px solid #fff;
+      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.45);
+      cursor: grab;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+      box-shadow: 0 0 0 6px rgba(14, 165, 233, 0.18), 0 3px 10px rgba(2, 132, 199, 0.45);
+    }
+    input[type="range"]:active::-webkit-slider-thumb {
+      cursor: grabbing; transform: scale(1.18);
+      box-shadow: 0 0 0 9px rgba(14, 165, 233, 0.24), 0 4px 12px rgba(2, 132, 199, 0.5);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 18px; height: 18px; border-radius: 50%;
+      background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
+      border: 2.5px solid #fff;
+      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.45);
+      cursor: grab;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    /* #22: Floating live value bubble above range sliders */
+    .slider-bubble-wrap { position: relative; width: 100%; }
+    .slider-live-bubble {
+      position: absolute; top: -30px; left: 0;
+      transform: translateX(-50%) scale(0.92);
+      padding: 3px 8px; border-radius: 999px;
+      background: #0284c7; color: #fff;
+      font-size: 0.72rem; font-weight: 700; white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.38);
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.14s ease, transform 0.14s ease;
+    }
+    .slider-live-bubble.show { opacity: 1; transform: translateX(-50%) scale(1); }
+
+    /* #23: Hide default browser number-input spinners */
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button {
+      -webkit-appearance: none; margin: 0;
+    }
+    input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+
+    /* #24: Numbered step pill badges on Date & Hours */
+    .step-badge {
+      display: inline-grid; place-items: center;
+      width: 22px; height: 22px; margin-right: 8px; border-radius: 999px;
+      background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+      color: #fff; font-size: 0.74rem; font-weight: 800; line-height: 1;
+      vertical-align: middle;
+      box-shadow: 0 3px 8px -2px rgba(2, 132, 199, 0.45);
+    }
+
+    /* #25: Uniform button height, radius & alignment */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 36px; border-radius: 10px;
+    }
+
+    /* #26: Frosted toast notification with crisp leading dot */
+    .toast {
+      display: inline-flex; align-items: center; gap: 8px;
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      border: 1px solid rgba(125, 211, 252, 0.25);
+      box-shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.38);
+    }
+    .toast::before {
+      content: "✓"; display: inline-grid; place-items: center;
+      width: 18px; height: 18px; border-radius: 50%;
+      background: rgba(16, 185, 129, 0.22); color: #34d399;
+      font-size: 0.7rem; font-weight: 800; flex-shrink: 0;
+    }
+
+    /* #28: Cleaner Donut chart center label spacing */
+    .donut-center strong { line-height: 1.08; letter-spacing: -0.025em; }
+    .donut-center span { line-height: 1.15; margin-bottom: 1px; }
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#ot-view">Skip to calculator</a>
   <div class="app-shell">
     <header class="topbar">
       <div class="brand">
@@ -1457,7 +2013,7 @@
                 </select>
               </div>
               <div class="field">
-                <label for="payBasis">Pay basis</label>
+                <label for="payBasis">Pay Basis</label>
                 <select id="payBasis">
                   <option value="monthly" selected>Monthly salary</option>
                   <option value="daily">Daily rate</option>
@@ -1478,8 +2034,8 @@
             <div class="schedule-panel">
               <div class="subsection-heading"><strong>Work schedule</strong><span>Used to calculate your hourly rate</span></div>
               <div class="schedule-fields">
-                <div class="field"><label for="workDays">Working days / month</label><div class="input-with-unit"><input type="number" id="workDays" min="1" max="31" step="0.5" value="22" inputmode="decimal" /><span>days</span></div></div>
-                <div class="field"><label for="hoursPerDay">Standard hours / day</label><div class="input-with-unit"><input type="number" id="hoursPerDay" min="1" max="24" step="0.5" value="8" inputmode="decimal" /><span>hours</span></div></div>
+                <div class="field"><label for="workDays">Working Days / Month</label><div class="input-with-unit"><input type="number" id="workDays" min="1" max="31" step="0.5" value="22" inputmode="decimal" /><span>days</span></div></div>
+                <div class="field"><label for="hoursPerDay">Standard Hours / Day</label><div class="input-with-unit"><input type="number" id="hoursPerDay" min="1" max="24" step="0.5" value="8" inputmode="decimal" /><span>hours</span></div></div>
               </div>
               <div class="field" style="margin-top:10px;">
                 <label for="paySplitMode">Salary Payment Schedule</label>
@@ -1494,7 +2050,7 @@
               <summary><span class="summary-icon">−</span> Unpaid absence days <span class="optional-tag">Optional</span></summary>
               <div class="collapse-section-body form-grid">
                 <div class="field full">
-                  <label for="unpaidAbsenceDays">Unpaid absence days <span class="info-tip" tabindex="0" data-tip="Prorates base pay only. Do not enter paid leave, sick leave, or holidays here.">i</span></label>
+                  <label for="unpaidAbsenceDays">Unpaid Absence Days <span class="info-tip" tabindex="0" data-tip="Prorates base pay only. Do not enter paid leave, sick leave, or holidays here.">i</span></label>
                   <input type="number" id="unpaidAbsenceDays" min="0" max="31" step="0.5" value="0" inputmode="decimal" />
                   <small>Only enter unpaid days. Paid leave, sick leave, and holidays do not reduce base pay.</small>
                 </div>
@@ -1505,24 +2061,24 @@
               <summary><span class="summary-icon">＋</span> Bonus / allowance <span class="optional-tag">Optional</span></summary>
               <div class="collapse-section-body form-grid">
                 <div class="field full">
-                  <label for="allowanceInput">Bonus / allowance</label>
+                  <label for="allowanceInput">Bonus / Allowance</label>
                   <input type="number" id="allowanceInput" min="0" step="any" placeholder="0" value="0" inputmode="decimal" />
                 </div>
               </div>
             </details>
 
             <details class="collapse-section salary-adjustments">
-              <summary><span class="summary-icon">%</span> Tax &amp; NSSF deductions <span class="optional-tag">Optional</span></summary>
+              <summary><span class="summary-icon">%</span> Tax &amp; NSSF</summary>
               <div class="collapse-section-body form-grid">
                 <div class="field full">
-                  <label for="taxMode">Tax calculation mode</label>
+                  <label for="taxMode">Tax Calculation Mode</label>
                   <select id="taxMode">
                     <option value="manual" selected>Manual tax rate (%)</option>
                     <option value="cambodia">Cambodia Tax on Salary (ToS 2026)</option>
                   </select>
                 </div>
                 <div class="field full" id="manualTaxWrap">
-                  <label for="taxRateInput">Manual tax rate (%)</label>
+                  <label for="taxRateInput">Manual Tax Rate (%)</label>
                   <input type="number" id="taxRateInput" min="0" max="100" step="0.01" placeholder="0" value="0" inputmode="decimal" />
                   <small>Enter an estimated percentage. Tax is deducted from gross pay.</small>
                 </div>
@@ -1548,17 +2104,21 @@
                     <input type="checkbox" id="khNssfEnabled" />
                     <span>Deduct NSSF employee pension (2%, max 30,000 ៛/mo)</span>
                   </label>
+                  <label class="check-row">
+                    <input type="checkbox" id="khEmployerNssfEnabled" />
+                    <span>Show Employer NSSF estimate (~2.6%, not deducted from net)</span>
+                  </label>
                   <div class="tax-note-line" id="cambodiaTaxPreview">Auto-calculated using progressive KHR brackets (0% up to 1.5M ៛).</div>
                 </div>
               </div>
             </details>
 
-            <div class="hourly-pill"><span>Calculated Base Hourly Rate</span><strong id="hourlyRateDisplay">$4.81 / hr</strong></div>
+            <div class="hourly-pill"><span>Base Hourly Rate</span><strong id="hourlyRateDisplay">$4.81 / hr</strong></div>
           </section>
 
           <section class="card">
             <details class="collapse-section" style="margin:0;">
-              <summary><span class="summary-icon">⏱</span> 2. Overtime Hours &amp; Rate Multipliers <span class="optional-tag">Click to show</span></summary>
+              <summary><span class="summary-icon">⏱</span> 2. Overtime Hours &amp; Rates</summary>
               <div class="collapse-section-body">
                 <div style="display:flex;justify-content:flex-end;margin-bottom:10px;">
                   <button type="button" class="btn" id="addTierBtn">+ Add Tier</button>
@@ -1578,11 +2138,10 @@
         <div>
           <section class="card">
             <div class="dashboard-head">
-              <h2 class="card-title"><span>Salary Dashboard</span></h2>
-              <span class="live-label"><i class="live-dot"></i> LIVE · SAVED</span>
+              <h2 class="card-title"><span class="card-title-with-ico"><svg class="card-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>Salary Dashboard</span></h2>
             </div>
             <div class="net-hero">
-              <div class="hero-top-row"><div class="net-hero-label">Estimate Net Salary</div><button type="button" class="hero-copy-btn" id="copyNetHeroBtn" aria-label="Copy net salary" title="Copy">Copy</button></div>
+              <div class="hero-top-row"><div class="net-hero-label">Estimated Net Salary</div><button type="button" class="hero-copy-btn" id="copyNetHeroBtn" aria-label="Copy net salary" title="Copy">Copy</button></div>
               <div class="net-hero-amount" id="kpiNetHero">$1,000.00</div>
               <div class="hero-pills">
                 <span class="hero-pill" id="heroPeriodPill">December 2026</span>
@@ -1600,7 +2159,7 @@
                 <small id="kpiSplitFirstDate">Pay date: 15th · 50% base</small>
               </div>
               <div class="split-card final">
-                <span>2nd Final Half Pay</span>
+                <span>2nd Half Pay (Final)</span>
                 <strong id="kpiSplitSecond">$0.00</strong>
                 <small id="kpiSplitSecondDate">End of month · 50% base + OT − tax</small>
               </div>
@@ -1611,6 +2170,8 @@
               <div class="pay-kpi"><span>Overtime Earnings</span><strong id="kpiOtPay">$0.00</strong><small id="kpiOtHours">0 OT hours</small></div>
               <div class="pay-kpi"><span>Tax Deduction</span><strong id="kpiTax">$0.00</strong><small id="kpiTaxRate">0.00% estimated rate</small></div>
               <div class="pay-kpi"><span>Bonus / Allowance</span><strong id="kpiAllowance">$0.00</strong><small>Additional earnings</small></div>
+              <div class="pay-kpi"><span>Effective Hourly Rate</span><strong id="kpiEffectiveHourly">$5.68 / hr</strong><small>Gross ÷ total hours</small></div>
+              <div class="pay-kpi" id="employerNssfKpi" hidden><span>Employer NSSF (Est.)</span><strong id="kpiEmployerNssf">$0.00</strong><small>Paid by employer · capped at 1.5M ៛ wage</small></div>
             </div>
             <div class="pay-composition">
               <div class="composition-head"><strong>Gross Pay Composition</strong><span id="compositionTotal">$1,000.00</span></div>
@@ -1650,7 +2211,7 @@
                 <button type="button" class="btn" id="clearOtHistoryBtn">Clear</button>
               </div>
             </h2>
-            <div class="history-list" id="otHistoryList"><p class="empty-note">No saved OT calculations yet.</p></div>
+            <div class="history-list" id="otHistoryList"><p class="empty-note">No saved salary calculations yet.</p></div>
           </section>
         </div>
       </div>
@@ -1704,7 +2265,7 @@
       <div class="bank-grid">
         <div>
           <section class="card">
-            <h2 class="card-title"><span>Current and Savings Account Amount Input</span></h2>
+            <h2 class="card-title"><span>CASA Deposit Inputs</span></h2>
             <div class="form-grid">
               <div class="field full"><label for="casaCurrency">Currency</label>
                 <select id="casaCurrency">
@@ -1752,6 +2313,11 @@
                   <button type="button" class="preset-pill" data-value="60">5Y</button>
                 </div>
               </div>
+              <div class="field full">
+                <label for="casaGoal">Savings Goal Target (optional)</label>
+                <input type="number" id="casaGoal" min="0" step="any" placeholder="e.g. 5000" inputmode="decimal" />
+                <div class="delta-note" id="casaGoalNote" hidden></div>
+              </div>
             </div>
             <div class="btn-row">
               <button type="button" class="btn btn-danger" id="casaResetBtn">Reset</button>
@@ -1761,8 +2327,7 @@
         <div>
           <section class="card">
             <div class="dashboard-head">
-              <h2 class="card-title"><span>Projection</span></h2>
-              <span class="live-label"><i class="live-dot"></i> LIVE</span>
+              <h2 class="card-title"><span class="card-title-with-ico"><svg class="card-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>Projection</span></h2>
             </div>
             <div class="net-hero">
               <div class="net-hero-label">Final Balance</div>
@@ -1776,8 +2341,8 @@
             <div class="pay-kpis">
               <div class="pay-kpi"><span>Initial Deposit</span><strong id="casaInitialDisplay">$0.00</strong></div>
               <div class="pay-kpi"><span>Monthly Contribution</span><strong id="casaMonthlyDisplay">$0.00</strong></div>
-              <div class="pay-kpi"><span>Net Interest Earned</span><strong id="casaInterestEarned">$0.00</strong><small id="casaWhtSub">After tax deduction</small></div>
-              <div class="pay-kpi"><span>Tax Estimate</span><strong id="casaTaxEstimate">$0.00</strong><small id="casaTaxEstimateSub">Estimated tax deduction</small></div>
+              <div class="pay-kpi"><span>Net Interest Earned</span><strong id="casaInterestEarned">$0.00</strong><small id="casaWhtSub">After withholding tax</small></div>
+              <div class="pay-kpi"><span>Tax Estimate</span><strong id="casaTaxEstimate">$0.00</strong><small id="casaTaxEstimateSub">Withheld from interest</small></div>
               <div class="pay-kpi"><span>Gross Interest</span><strong id="casaGrossInterest">$0.00</strong><small>Before withholding tax</small></div>
               <div class="pay-kpi">
                 <span>Effective APR<span class="info-tip" tabindex="0" data-tip="The annualized rate after monthly compounding. A nominal 2.5% rate compounded monthly is ≈ 2.53% effective.">i</span></span>
@@ -1824,7 +2389,7 @@
                 </table>
               </div>
             </details>
-            <p class="feature-note">Simulation only. Actual bank rates, fees, and withdrawal rules may differ. Interest compounds monthly on the balance.</p>
+            <p class="feature-note">Estimate only — actual bank rates, fees, and taxes may differ. Interest compounds monthly before withholding tax.</p>
           </section>
         </div>
       </div>
@@ -1856,6 +2421,7 @@
               <div class="field">
                 <label for="termRate" id="termRateLabel">Annual Interest Rate (%)</label>
                 <input type="number" id="termRate" min="0" max="100" step="0.01" value="4.5" />
+                <div class="warn-note" id="termWarnNote" hidden></div>
               </div>
               <div class="field">
                 <label for="termMonths">Term (months)</label>
@@ -1879,7 +2445,7 @@
                 </select>
               </div>
               <div class="field">
-                <label for="termManualAdd">Manual Add / Period <span class="info-tip" tabindex="0" data-tip="Optional amount added manually to your term deposit each compounding period to grow your compounded balance.">i</span></label>
+                <label for="termManualAdd">Top-Up per Period <span class="info-tip" tabindex="0" data-tip="Optional extra deposit added each compounding period.">i</span></label>
                 <input type="number" id="termManualAdd" min="0" step="any" value="0" placeholder="0" inputmode="decimal" />
               </div>
               <div class="field">
@@ -1896,6 +2462,7 @@
               </div>
             </div>
             <div class="btn-row">
+              <button type="button" class="btn" id="termPrintBtn">Print</button>
               <button type="button" class="btn btn-danger" id="termResetBtn">Reset</button>
             </div>
           </section>
@@ -1903,8 +2470,7 @@
         <div>
           <section class="card">
             <div class="dashboard-head">
-              <h2 class="card-title"><span>Expected Returns</span></h2>
-              <span class="live-label"><i class="live-dot"></i> LIVE</span>
+              <h2 class="card-title"><span class="card-title-with-ico"><svg class="card-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Maturity Projection</span></h2>
             </div>
             <div class="net-hero">
               <div class="net-hero-label">Maturity Value</div>
@@ -1913,16 +2479,27 @@
             </div>
             <div class="gross-strip"><span>Principal Amount</span><strong id="termPrincipalDisplay">$0.00</strong></div>
             <div class="pay-kpis">
-              <div class="pay-kpi"><span>Net Interest</span><strong id="termTotalInterest">$0.00</strong><small id="termWhtSub">After tax deduction</small></div>
-              <div class="pay-kpi"><span>Tax Estimate</span><strong id="termTaxEstimate">$0.00</strong><small id="termTaxEstimateSub">Estimated tax deduction</small></div>
+              <div class="pay-kpi"><span>Net Interest</span><strong id="termTotalInterest">$0.00</strong><small id="termWhtSub">After withholding tax</small></div>
+              <div class="pay-kpi"><span>Tax Estimate</span><strong id="termTaxEstimate">$0.00</strong><small id="termTaxEstimateSub">Withheld from interest</small></div>
               <div class="pay-kpi"><span>Gross Interest</span><strong id="termGrossInterest">$0.00</strong><small>Before withholding tax</small></div>
-              <div class="pay-kpi"><span>Total Added</span><strong id="termTotalAdded">$0.00</strong><small>Principal + manual adds</small></div>
+              <div class="pay-kpi"><span>Total Added</span><strong id="termTotalAdded">$0.00</strong><small>Principal + top-ups</small></div>
               <div class="pay-kpi">
                 <span>Effective Annual Yield<span class="info-tip" tabindex="0" data-tip="Annualized return accounting for monthly compounding. A 4.5% nominal rate compounded monthly is ≈ 4.59% effective.">i</span></span>
                 <strong id="termEffectiveYield">0.00%</strong>
               </div>
               <div class="pay-kpi"><span>Term</span><strong id="termTermDisplay">0 months</strong></div>
               <div class="pay-kpi"><span>Compounding</span><strong id="termCompoundingDisplay">Monthly</strong></div>
+            </div>
+            <div class="delta-note" id="termCompDelta" hidden></div>
+            <div class="sparkline-container chart-card-box">
+              <div class="sparkline-label chart-card-head">
+                <span>Deposit Growth Over Time</span>
+                <span class="chart-legend-inline">
+                  <i class="legend-dot" style="background:#0284c7"></i>Total Added
+                  <i class="legend-dot" style="background:#14b8a6;margin-left:8px;"></i>Net Interest
+                </span>
+              </div>
+              <div id="termGrowthChart" class="rich-chart-wrap"></div>
             </div>
             <div class="pay-composition">
               <div class="composition-head"><strong>Maturity Composition</strong><span id="termCompositionTotal">$0.00</span></div>
@@ -1953,7 +2530,7 @@
                 </table>
               </div>
             </details>
-            <p class="feature-note">Simulation only. Actual bank terms, penalties for early withdrawal, and tax treatment may differ.</p>
+            <p class="feature-note">Estimate only — actual bank rates, fees, early-withdrawal penalties, and taxes may differ.</p>
           </section>
         </div>
       </div>
@@ -1974,7 +2551,7 @@
                   <option value="GBP">GBP (£)</option>
                 </select>
               </div>
-              <div class="field full"><label for="ccBalance">Amount Owed</label><input type="number" id="ccBalance" min="0" step="any" value="5000" /></div>
+              <div class="field full"><label for="ccBalance">Current Balance</label><input type="number" id="ccBalance" min="0" step="any" value="5000" /></div>
               <div class="field"><label for="ccApr">Interest Rate (APR %)</label><input type="number" id="ccApr" min="0" max="100" step="0.01" value="19.99" /></div>
               <div class="field">
                 <label for="ccMinPct">Minimum Payment (% of balance)<span class="info-tip" tabindex="0" data-tip="What your card requires as the absolute minimum. Typically 1–3% of balance with a $25 floor.">i</span></label>
@@ -1986,7 +2563,7 @@
                 <input type="date" id="ccInvoiceDate" />
               </div>
               <div class="field">
-                <label for="ccNetIncome">Estimated Net Income <span class="info-tip" tabindex="0" data-tip="Used to calculate your Credit Card Debt-to-Income ratio. Enter manually or send from Salary tab.">i</span></label>
+                <label for="ccNetIncome">Estimated Net Income <span class="info-tip" tabindex="0" data-tip="Used for your Debt-to-Income ratio. Type it in or send from Salary.">i</span></label>
                 <input type="number" id="ccNetIncome" min="0" step="any" placeholder="e.g. 1000" inputmode="decimal" />
               </div>
               <div class="field full">
@@ -2001,6 +2578,13 @@
                   <span>100% = <strong id="ccPaymentMaxLabel">$0</strong></span>
                 </div>
                 <input type="number" id="ccPaymentNum" min="0" step="any" value="150" aria-label="Monthly repayment amount" />
+                <div class="boost-pills" id="ccBoostPills" aria-label="Quick extra payment boosts">
+                  <button type="button" class="boost-pill" data-boost="25">+$25/mo</button>
+                  <button type="button" class="boost-pill" data-boost="50">+$50/mo</button>
+                  <button type="button" class="boost-pill" data-boost="100">+$100/mo</button>
+                </div>
+                <div class="delta-note" id="ccBoostNote" hidden></div>
+                <div class="warn-note" id="ccWarnNote" hidden></div>
               </div>
               <div class="field full">
                 <label for="ccTargetMonths">Target Payoff (months)</label>
@@ -2016,15 +2600,14 @@
         <div>
           <section class="card">
             <div class="dashboard-head">
-              <h2 class="card-title"><span>Payoff Projection</span></h2>
-              <span class="live-label"><i class="live-dot"></i> LIVE</span>
+              <h2 class="card-title"><span class="card-title-with-ico"><svg class="card-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>Payoff Projection</span></h2>
             </div>
             <div class="net-hero">
               <div class="net-hero-label">Months to Pay Off</div>
               <div class="net-hero-amount" id="ccMonthsToPayoff">0</div>
               <div class="net-hero-sub" id="ccMonthsSub">—</div>
             </div>
-            <div class="gross-strip"><span>Amount Owed</span><strong id="ccBalanceDisplay">$0.00</strong></div>
+            <div class="gross-strip"><span>Current Balance</span><strong id="ccBalanceDisplay">$0.00</strong></div>
             <div class="pay-kpis">
               <div class="pay-kpi"><span>Monthly Repayment</span><strong id="ccPaymentDisplay">$0.00</strong></div>
               <div class="pay-kpi"><span>Total Interest</span><strong id="ccTotalInterest">$0.00</strong></div>
@@ -2053,16 +2636,26 @@
               </div>
               <div class="composition-bar" style="display:none;"><div class="composition-base" id="ccCompPrincipal"></div><div class="composition-ot" id="ccCompInterest"></div></div>
             </div>
-            <div class="breakdown-section">
-              <div class="breakdown-section-title"><span>Amortization Schedule</span></div>
+            <div class="sparkline-container chart-card-box">
+              <div class="sparkline-label chart-card-head">
+                <span>Balance vs. Cumulative Interest</span>
+                <span class="chart-legend-inline">
+                  <i class="legend-dot" style="background:#0284c7"></i>Balance
+                  <i class="legend-dot" style="background:#ef4444;margin-left:8px;"></i>Interest
+                </span>
+              </div>
+              <div id="ccCurveChart" class="rich-chart-wrap"></div>
+            </div>
+            <details class="breakdown-details">
+              <summary>Amortization Schedule</summary>
               <div class="breakdown-table-wrap">
                 <table class="breakdown-table" id="ccAmortTable">
                   <thead><tr><th>Month</th><th>Payment</th><th>Interest</th><th>Principal</th><th>Balance</th></tr></thead>
                   <tbody></tbody>
                 </table>
               </div>
-            </div>
-            <p class="feature-note">Simulation only. Actual cards recalculate minimum payment monthly based on current balance. Fees and promos not included.</p>
+            </details>
+            <p class="feature-note">Estimate only — actual card minimums, fees, promos, and terms may differ.</p>
           </section>
         </div>
       </div>
@@ -2073,11 +2666,6 @@
         <div>
           <section class="card">
             <h2 class="card-title"><span>Loan Inputs</span></h2>
-            <div class="preset-pills" style="margin:0 0 12px;">
-              <button type="button" class="preset-pill" data-loan-preset="personal">Personal 2Y</button>
-              <button type="button" class="preset-pill" data-loan-preset="auto">Auto 5Y</button>
-              <button type="button" class="preset-pill" data-loan-preset="home">Home 15Y</button>
-            </div>
             <div class="form-grid">
               <div class="field full"><label for="loanCurrency">Currency</label>
                 <select id="loanCurrency">
@@ -2090,11 +2678,11 @@
               </div>
               <div class="field full"><label for="loanAmount">Loan Amount</label><input type="number" id="loanAmount" min="0" step="any" value="10000" /></div>
               <div class="field full">
-                <label for="loanNetIncome">Estimate Net Income <span class="info-tip" tabindex="0" data-tip="Used to calculate your Loan Debt-to-Income ratio. Enter manually or send from Salary tab.">i</span></label>
+                <label for="loanNetIncome">Estimated Net Income <span class="info-tip" tabindex="0" data-tip="Used for your Debt-to-Income ratio. Type it in or send from Salary.">i</span></label>
                 <input type="number" id="loanNetIncome" min="0" step="any" placeholder="e.g. 1000" inputmode="decimal" />
               </div>
               <div class="field full">
-                <label for="loanPaymentNum">Monthly Repayment <span class="info-tip" tabindex="0" data-tip="Drag from 0 to total Loan Amount to explore repayment amounts. Term updates automatically.">i</span></label>
+                <label for="loanPaymentNum">Monthly Repayment <span class="info-tip" tabindex="0" data-tip="Drag to test monthly payments — the loan term updates automatically.">i</span></label>
                 <div class="slider-value-row">
                   <strong id="loanPaymentBigValue">$0.00</strong>
                   <span id="loanPaymentRangeInfo">—</span>
@@ -2111,18 +2699,21 @@
                 <label for="loanTerm">Term (months)</label>
                 <input type="number" id="loanTerm" min="1" max="600" step="1" value="36" />
                 <div class="preset-pills" data-target="loanTerm">
-                  <button type="button" class="preset-pill" data-value="6">6M</button>
                   <button type="button" class="preset-pill" data-value="12">1Y</button>
                   <button type="button" class="preset-pill" data-value="24">2Y</button>
                   <button type="button" class="preset-pill" data-value="36">3Y</button>
                   <button type="button" class="preset-pill" data-value="60">5Y</button>
                   <button type="button" class="preset-pill" data-value="120">10Y</button>
                   <button type="button" class="preset-pill" data-value="180">15Y</button>
-                  <button type="button" class="preset-pill" data-value="240">20Y</button>
                 </div>
               </div>
               <div class="field full">
-                <label>Payment Method<span class="info-tip" tabindex="0" data-tip="Annuity: equal payment every month. Linear: equal principal every month (payment decreases).">i</span></label>
+                <label for="loanExtraPay">Extra Monthly Payment (optional)<span class="info-tip" tabindex="0" data-tip="See how many months and how much interest you save by paying extra toward principal each month.">i</span></label>
+                <input type="number" id="loanExtraPay" min="0" step="any" placeholder="0" value="0" inputmode="decimal" />
+                <div class="delta-note" id="loanExtraNote" hidden></div>
+              </div>
+              <div class="field full">
+                <label>Payment Method<span class="info-tip" tabindex="0" data-tip="Annuity: same payment every month. Linear: same principal every month, so payments drop over time.">i</span></label>
                 <div class="segmented-control" role="radiogroup" aria-label="Payment method">
                   <button type="button" class="seg-btn active" data-method="annuity" role="radio" aria-checked="true">Annuity</button>
                   <button type="button" class="seg-btn" data-method="linear" role="radio" aria-checked="false">Linear</button>
@@ -2135,6 +2726,7 @@
             </div>
             <div class="btn-row">
               <button type="button" class="btn" id="copyLoanSummaryBtn">Copy Summary</button>
+              <button type="button" class="btn" id="loanPrintBtn">Print</button>
               <button type="button" class="btn btn-danger" id="loanResetBtn">Reset</button>
             </div>
           </section>
@@ -2142,8 +2734,7 @@
         <div>
           <section class="card">
             <div class="dashboard-head">
-              <h2 class="card-title"><span>Repayment Schedule</span></h2>
-              <span class="live-label"><i class="live-dot"></i> LIVE</span>
+              <h2 class="card-title"><span class="card-title-with-ico"><svg class="card-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Repayment Schedule</span></h2>
             </div>
             <div class="net-hero">
               <div class="net-hero-label" id="loanHeroLabel">Monthly Payment</div>
@@ -2196,16 +2787,16 @@
               </div>
               <div id="loanCurveWrap" class="rich-chart-wrap"></div>
             </div>
-            <div class="breakdown-section">
-              <div class="breakdown-section-title"><span>Amortization Schedule</span></div>
+            <details class="breakdown-details">
+              <summary>Amortization Schedule</summary>
               <div class="breakdown-table-wrap">
                 <table class="breakdown-table" id="loanAmortTable">
                   <thead><tr><th>Month</th><th>Payment</th><th>Interest</th><th>Principal</th><th>Balance</th></tr></thead>
                   <tbody></tbody>
                 </table>
               </div>
-            </div>
-            <p class="feature-note">Simulation only. Actual loan terms, origination fees, insurance, and taxes may differ.</p>
+            </details>
+            <p class="feature-note">Estimate only — actual loan terms, origination fees, insurance, and taxes may differ.</p>
           </section>
         </div>
       </div>
@@ -2215,7 +2806,7 @@
       <div class="bank-grid">
         <div>
           <section class="card">
-            <h2 class="card-title"><span>1. Date Count &amp; Work Hours</span></h2>
+            <h2 class="card-title"><span><span class="step-badge">1</span>Date Count &amp; Work Hours</span></h2>
             <div class="form-grid">
               <div class="field">
                 <label for="dateStart">Start Date</label>
@@ -2238,6 +2829,10 @@
                 <input type="number" id="dateHoursPerDay" min="0.5" max="24" step="0.5" value="8" inputmode="decimal" />
               </div>
               <div class="field full">
+                <label for="dateHolidays">Public Holidays to Subtract</label>
+                <input type="number" id="dateHolidays" min="0" max="365" step="1" value="0" inputmode="numeric" />
+              </div>
+              <div class="field full">
                 <label class="check-row">
                   <input type="checkbox" id="dateIncludeEnd" checked />
                   <span>Include end date in count (+1 day)</span>
@@ -2253,7 +2848,34 @@
           </section>
 
           <section class="card">
-            <h2 class="card-title"><span>2. Single Shift Hour Counter</span></h2>
+            <h2 class="card-title"><span><span class="step-badge">2</span>Date Adder</span></h2>
+            <div class="form-grid">
+              <div class="field">
+                <label for="addBaseDate">Base Date</label>
+                <input type="date" id="addBaseDate" />
+              </div>
+              <div class="field">
+                <label for="addDaysCount">Add / Subtract Days</label>
+                <input type="number" id="addDaysCount" step="1" value="30" inputmode="numeric" />
+              </div>
+              <div class="field full" style="margin-top:-2px;">
+                <div class="preset-pills" data-target="addDaysCount" aria-label="Quick day presets">
+                  <button type="button" class="preset-pill" data-value="7">+7 days</button>
+                  <button type="button" class="preset-pill" data-value="14">+14 days</button>
+                  <button type="button" class="preset-pill" data-value="30">+30 days</button>
+                  <button type="button" class="preset-pill" data-value="90">+90 days</button>
+                  <button type="button" class="preset-pill" data-value="365">+1 year</button>
+                </div>
+              </div>
+            </div>
+            <div class="add-date-result">
+              <span>Result Date</span>
+              <strong id="addResultDate">—</strong>
+            </div>
+          </section>
+
+          <section class="card">
+            <h2 class="card-title"><span><span class="step-badge">3</span>Shift Hour Counter</span></h2>
             <div class="form-grid">
               <div class="field">
                 <label for="shiftStart">Start Time</label>
@@ -2278,8 +2900,7 @@
         <div>
           <section class="card">
             <div class="dashboard-head">
-              <h2 class="card-title"><span>Date &amp; Hour Summary</span></h2>
-              <span class="live-label"><i class="live-dot"></i> LIVE</span>
+              <h2 class="card-title"><span class="card-title-with-ico"><svg class="card-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Date &amp; Hour Summary</span></h2>
             </div>
             <div class="net-hero">
               <div class="net-hero-label">Total Calendar Days</div>
@@ -2304,7 +2925,7 @@
                 <div class="pay-kpi kpi-accent"><span>Decimal Hours</span><strong id="shiftDecimal">8.50 hrs</strong><small>For payroll entry</small></div>
               </div>
             </div>
-            <p class="feature-note">Total hours in range = Working Days × Hours / Working Day.</p>
+            <p class="feature-note">Total hours = (Working Days − Holidays) × Hours / Day.</p>
           </section>
         </div>
       </div>
@@ -2313,12 +2934,13 @@
 
   <div class="sticky-result" id="stickyResult" hidden>
     <div class="sticky-result-text">
-      <span class="sticky-result-label" id="stickyResultLabel">Estimate Net Salary</span>
+      <span class="sticky-result-label" id="stickyResultLabel">Estimated Net Salary</span>
       <span class="sticky-result-value" id="stickyResultValue">$0.00</span>
     </div>
     <button type="button" class="sticky-result-btn" id="stickyResultScroll" aria-label="Scroll to dashboard">↑</button>
   </div>
 
+  <button type="button" class="back-to-top" id="backToTopBtn" aria-label="Back to top" title="Back to top">↑</button>
   <div class="toast" id="toast" role="status" aria-live="polite"><span id="toastText"></span><button type="button" class="toast-undo" id="toastUndoBtn" hidden>Undo</button></div>
 
   <script>
@@ -2551,7 +3173,7 @@
       if (!el) return;
       if (activeView === "std-view" || window.innerWidth > 780) { el.hidden = true; return; }
       el.hidden = false;
-      let label = "Estimate Net Salary";
+      let label = "Estimated Net Salary";
       let valueEl = document.getElementById("kpiNetHero");
       if (activeView === "casa-view") { label = "Final Balance"; valueEl = document.getElementById("casaFinalBalance"); }
       else if (activeView === "term-view") { label = "Maturity Value"; valueEl = document.getElementById("termMaturityValue"); }
@@ -2786,6 +3408,7 @@
     const khDependentsEl = document.getElementById("khDependents");
     const fxUsdKhrEl = document.getElementById("fxUsdKhr");
     const khNssfEnabledEl = document.getElementById("khNssfEnabled");
+    const khEmployerNssfEnabledEl = document.getElementById("khEmployerNssfEnabled");
     const salaryAmountMarkEl = document.getElementById("salaryAmountMark");
     let workDaysCustomized = false;
     const hourlyRateDisplayEl = document.getElementById("hourlyRateDisplay");
@@ -2845,7 +3468,7 @@
         allowance: allowanceInputEl.value,
         taxMode: taxModeEl.value, taxRate: taxRateEl.value,
         khResidency: khResidencyEl.value, khDependents: khDependentsEl.value,
-        fxUsdKhr: fxUsdKhrEl.value, khNssfEnabled: khNssfEnabledEl.checked,
+        fxUsdKhr: fxUsdKhrEl.value, khNssfEnabled: khNssfEnabledEl.checked, khEmployerNssfEnabled: Boolean(khEmployerNssfEnabledEl?.checked),
       });
     }
     function loadDraft() {
@@ -2866,6 +3489,7 @@
       if (d.khDependents != null) khDependentsEl.value = d.khDependents;
       if (d.fxUsdKhr != null) fxUsdKhrEl.value = d.fxUsdKhr;
       if (d.khNssfEnabled != null) khNssfEnabledEl.checked = Boolean(d.khNssfEnabled);
+      if (d.khEmployerNssfEnabled != null && khEmployerNssfEnabledEl) khEmployerNssfEnabledEl.checked = Boolean(d.khEmployerNssfEnabled);
     }
     function saveEmployeeProfile() {
       safeStorage.set("paycalc_employee_profile", {
@@ -3119,6 +3743,16 @@
         taxAmount = gross * (taxRate / 100);
       }
 
+      let employerNssfAmount = 0;
+      if (taxMode === "cambodia" && khEmployerNssfEnabledEl?.checked && grossKhr > 0) {
+        const empContribKhr = Math.max(600000, Math.min(1500000, grossKhr));
+        const empNssfKhr = empContribKhr * 0.026;
+        employerNssfAmount = currency === "KHR" ? empNssfKhr : convertCurrency(empNssfKhr, "KHR", currency);
+      }
+      const scheduledHours = Math.max(0, payableDays * hoursPerDay);
+      const totalWorkedHours = scheduledHours + totalOtHours;
+      const effectiveHourly = totalWorkedHours > 0 ? gross / totalWorkedHours : 0;
+
       const netPay = Math.max(0, gross - taxAmount - nssfAmount);
       const splitMode = paySplitModeEl ? paySplitModeEl.value : "single";
       const firstHalfPay = splitMode === "split2" ? basePay / 2 : 0;
@@ -3129,6 +3763,7 @@
         allowance, unpaidAbsenceDays, payableDays,
         items, totalOtHours, totalOtPay, gross,
         taxMode, taxRate: effectiveTaxRate, taxAmount, nssfAmount,
+        employerNssfAmount, effectiveHourly, totalWorkedHours,
         taxDetailNote, taxableBaseKhr, fx, grossKhr, netPay, splitMode, firstHalfPay, secondHalfPay,
       };
     }
@@ -3163,7 +3798,7 @@
       const discEl = document.getElementById("salaryDisclaimer");
       if (discEl) {
         discEl.textContent = state.taxMode === "cambodia"
-          ? "Estimates only using Cambodia ToS 2026 monthly brackets (1 USD = " + state.fx.toLocaleString("en-US") + " ៛). Not an official GDT assessment."
+          ? "Estimate using Cambodia ToS 2026 brackets (1 USD = " + state.fx.toLocaleString("en-US") + " ៛) — not an official GDT assessment."
           : "Estimates only. Tax is calculated using the manual rate entered above, not an automatic tax assessment.";
       }
 
@@ -3182,6 +3817,15 @@
       document.getElementById("kpiOtPay").textContent = formatMoney(state.totalOtPay, state.currency);
       document.getElementById("kpiTax").textContent = formatMoney(state.taxAmount + state.nssfAmount, state.currency);
       document.getElementById("kpiAllowance").textContent = formatMoney(state.allowance, state.currency);
+      const effHrEl = document.getElementById("kpiEffectiveHourly");
+      if (effHrEl) effHrEl.textContent = `${formatMoney(state.effectiveHourly, state.currency)} / hr`;
+      const empNssfBox = document.getElementById("employerNssfKpi");
+      const empNssfVal = document.getElementById("kpiEmployerNssf");
+      if (empNssfBox && empNssfVal) {
+        const showEmp = state.taxMode === "cambodia" && Boolean(khEmployerNssfEnabledEl?.checked);
+        empNssfBox.hidden = !showEmp;
+        if (showEmp) empNssfVal.textContent = formatMoney(state.employerNssfAmount, state.currency);
+      }
       document.getElementById("kpiOtHours").textContent = `${state.totalOtHours} OT hours`;
       document.getElementById("kpiTaxRate").textContent = state.nssfAmount > 0
         ? `${state.taxRate.toFixed(2)}% ToS + NSSF`
@@ -3286,7 +3930,7 @@
         <div class="val" style="color:var(--danger);">−${formatMoney(state.nssfAmount, state.currency)}</div>
       </div>` : ""}
       <div class="breakdown-item">
-        <div><strong>Estimate Net Salary</strong><span class="meta">Gross pay minus deductions</span></div>
+        <div><strong>Estimated Net Salary</strong><span class="meta">Gross pay minus deductions</span></div>
         <div class="val" style="color:var(--accent);font-size:1.05rem;">${formatMoney(state.netPay, state.currency)}</div>
       </div>`);
 
@@ -3299,7 +3943,7 @@
 
     [currencyEl, payBasisEl, salaryInputEl, workDaysEl, hoursPerDayEl, paySplitModeEl,
       unpaidAbsenceDaysEl, allowanceInputEl, taxModeEl, taxRateEl,
-      khResidencyEl, khDependentsEl, fxUsdKhrEl, khNssfEnabledEl].forEach((el) => {
+      khResidencyEl, khDependentsEl, fxUsdKhrEl, khNssfEnabledEl, khEmployerNssfEnabledEl].filter(Boolean).forEach((el) => {
       if (!el) return;
       const syncCrossTabs = () => {
         if (typeof recalcCC === "function") recalcCC();
@@ -3346,7 +3990,7 @@
 
     function renderOtHistory() {
       if (!otHistory.length) {
-        otHistoryListEl.innerHTML = `<p class="empty-note">No saved OT calculations yet.</p>`;
+        otHistoryListEl.innerHTML = `<p class="empty-note">No saved salary calculations yet.</p>`;
         return;
       }
       const filtered = otHistory.map((h, idx) => ({ h, idx }));
@@ -3380,7 +4024,7 @@
             unpaidAbsenceDays: unpaidAbsenceDaysEl.value, allowance: allowanceInputEl.value,
             taxMode: taxModeEl.value, taxRate: taxRateEl.value,
             khResidency: khResidencyEl.value, khDependents: khDependentsEl.value,
-            fxUsdKhr: fxUsdKhrEl.value, khNssfEnabled: khNssfEnabledEl.checked,
+            fxUsdKhr: fxUsdKhrEl.value, khNssfEnabled: khNssfEnabledEl.checked, khEmployerNssfEnabled: Boolean(khEmployerNssfEnabledEl?.checked),
             tiers: otTiers.map((t) => ({ ...t })),
           },
         });
@@ -3423,7 +4067,7 @@
         hoursPerDayEl.value = "8"; paySplitModeEl.value = "single"; unpaidAbsenceDaysEl.value = "0";
         allowanceInputEl.value = "0"; taxModeEl.value = "manual"; taxRateEl.value = "0";
         khResidencyEl.value = "resident"; khDependentsEl.value = "0";
-        fxUsdKhrEl.value = "4000"; khNssfEnabledEl.checked = false;
+        fxUsdKhrEl.value = "4000"; khNssfEnabledEl.checked = false; if (khEmployerNssfEnabledEl) khEmployerNssfEnabledEl.checked = false;
         workDaysCustomized = false; unpaidSource = null;
         otTiers = DEFAULT_TIERS.map((t) => ({ ...t }));
         saveDraft(); renderOtRows(); renderAttendance();
@@ -3500,10 +4144,10 @@
         ["Total Gross Pay", formatMoney(s.gross, s.currency)],
         [s.taxMode === "cambodia" ? "Cambodia ToS" : `Estimated Tax (${s.taxRate.toFixed(2)}%)`, `${s.taxAmount > 0 ? "−" : ""}${formatMoney(s.taxAmount, s.currency)}`],
         ...(s.nssfAmount > 0 ? [["NSSF Pension (2%)", `−${formatMoney(s.nssfAmount, s.currency)}`]] : []),
-        ["ESTIMATE NET SALARY", formatMoney(s.netPay, s.currency)],
+        ["ESTIMATED NET SALARY", formatMoney(s.netPay, s.currency)],
         ...(s.splitMode === "split2" ? [
           ["1st Half Pay (50% Base)", formatMoney(s.firstHalfPay, s.currency)],
-          ["2nd Final Half Pay (50% Base + OT + Allowance − Tax)", formatMoney(s.secondHalfPay, s.currency)],
+          ["2nd Half Pay (Final) (50% Base + OT + Allowance − Tax)", formatMoney(s.secondHalfPay, s.currency)],
         ] : []),
       ];
       const tableRows = rows.map(([label, value]) =>
@@ -3744,12 +4388,13 @@
     const casaWhtModeEl = document.getElementById("casaWhtMode");
     const casaWhtEl = document.getElementById("casaWht");
     const casaMonthsEl = document.getElementById("casaMonths");
+    const casaGoalEl = document.getElementById("casaGoal");
 
     function saveCasaDraft() {
       safeStorage.set(CASA_DRAFT_KEY, {
         currency: casaCurrencyEl.value,
         initial: casaInitialEl.value, monthly: casaMonthlyEl.value,
-        rate: casaRateEl.value, whtMode: casaWhtModeEl.value, wht: casaWhtEl.value, months: casaMonthsEl.value,
+        rate: casaRateEl.value, whtMode: casaWhtModeEl.value, wht: casaWhtEl.value, months: casaMonthsEl.value, goal: casaGoalEl?.value || "",
       });
     }
     function loadCasaDraft() {
@@ -3762,6 +4407,7 @@
       setSelectValue(casaWhtModeEl, d.whtMode);
       if (d.wht != null) casaWhtEl.value = d.wht;
       if (d.months != null) casaMonthsEl.value = d.months;
+      if (d.goal != null && casaGoalEl) casaGoalEl.value = d.goal;
     }
     function computeCasaState() {
       const currency = casaCurrencyEl.value;
@@ -3934,6 +4580,21 @@
       });
       container.addEventListener("pointerleave", () => tip.classList.remove("show"));
     }
+
+    function computeCasaGoalMonths(goal, initial, monthly, annualRate, whtRate) {
+      if (!(goal > 0)) return null;
+      if (initial >= goal) return { months: 0, reached: true };
+      const monthlyRate = (annualRate / 100) / 12;
+      const whtFactor = 1 - Math.min(50, Math.max(0, whtRate)) / 100;
+      let bal = initial;
+      for (let m = 1; m <= 600; m++) {
+        const netInt = bal * monthlyRate * whtFactor;
+        bal += netInt + monthly;
+        if (bal >= goal) return { months: m, reached: true, balance: bal };
+      }
+      return { months: null, reached: false };
+    }
+
     function recalcCasa() {
       const s = computeCasaState();
       document.getElementById("casaFinalBalance").textContent = formatHeroMoney(s.finalBalance, s.currency);
@@ -3978,6 +4639,29 @@
           ? `<tr><td colspan="4" style="text-align:center;color:var(--text-muted);font-style:italic;padding:12px;">Showing first ${MAX_ROWS} of ${s.rows.length} months.</td></tr>`
           : "");
       }
+      const goalNoteEl = document.getElementById("casaGoalNote");
+      if (goalNoteEl && casaGoalEl) {
+        const goalVal = Math.max(0, parseFloat(casaGoalEl.value) || 0);
+        if (goalVal <= 0) {
+          goalNoteEl.hidden = true;
+        } else {
+          const g = computeCasaGoalMonths(goalVal, s.initial, s.monthly, s.annualRate, s.whtRate);
+          goalNoteEl.hidden = false;
+          if (g && g.reached && g.months === 0) {
+            goalNoteEl.innerHTML = `Goal of <strong>${escapeHtml(formatMoney(goalVal, s.currency))}</strong> is already reached with your initial deposit.`;
+          } else if (g && g.reached) {
+            const yrs = Math.floor(g.months / 12);
+            const rem = g.months % 12;
+            const durText = yrs > 0
+              ? `${yrs} yr${yrs === 1 ? "" : "s"}${rem > 0 ? ` ${rem} mo` : ""}`
+              : `${g.months} month${g.months === 1 ? "" : "s"}`;
+            const targetDate = addMonths(new Date(), g.months);
+            goalNoteEl.innerHTML = `Reach <strong>${escapeHtml(formatMoney(goalVal, s.currency))}</strong> in <strong>${durText}</strong> (${escapeHtml(formatDateShort(targetDate))}).`;
+          } else {
+            goalNoteEl.innerHTML = `Not reached within 50 years — try increasing your monthly contribution or rate.`;
+          }
+        }
+      }
       updateStickyResult();
     }
     const debouncedCasaRecalc = debounce(recalcCasa, 80);
@@ -3991,7 +4675,7 @@
       }
       casaWhtModeEl.addEventListener("change", () => { syncCasaWhtFromMode(); recalcCasa(); saveCasaDraft(); });
       casaWhtEl.addEventListener("input", () => { if (casaWhtModeEl.value !== "manual") casaWhtModeEl.value = "manual"; });
-      [casaCurrencyEl, casaInitialEl, casaMonthlyEl, casaRateEl, casaWhtEl, casaMonthsEl].forEach((el) => {
+      [casaCurrencyEl, casaInitialEl, casaMonthlyEl, casaRateEl, casaWhtEl, casaMonthsEl, casaGoalEl].filter(Boolean).forEach((el) => {
         el.addEventListener("input", () => { debouncedCasaRecalc(); debouncedCasaSave(); });
         el.addEventListener("change", () => { recalcCasa(); saveCasaDraft(); });
       });
@@ -4001,7 +4685,7 @@
       updateCasaMonthlyPresetLabels();
       document.getElementById("casaResetBtn").addEventListener("click", () => {
         casaCurrencyEl.value = "USD"; casaInitialEl.value = "1000";
-        casaMonthlyEl.value = "100"; casaRateEl.value = "2.5"; casaWhtModeEl.value = "kh-resident"; syncCasaWhtFromMode(); casaMonthsEl.value = "12";
+        casaMonthlyEl.value = "100"; casaRateEl.value = "2.5"; casaWhtModeEl.value = "kh-resident"; syncCasaWhtFromMode(); casaMonthsEl.value = "12"; if (casaGoalEl) casaGoalEl.value = "";
         saveCasaDraft(); recalcCasa();
         attachPresetPills(casaMonthlyEl); attachPresetPills(casaMonthsEl);
         updateCasaMonthlyPresetLabels();
@@ -4098,6 +4782,160 @@
         effectiveAnnualYield, maturityDate, breakdownRows, years,
       };
     }
+
+    function computeTermNetInterestForMode(mode) {
+      const principal = Math.max(0, parseFloat(termPrincipalEl.value) || 0);
+      const rateMode = termRateModeEl ? termRateModeEl.value : "annual";
+      const rawRate = Math.min(100, Math.max(0, parseFloat(termRateEl.value) || 0));
+      const annualRate = rateMode === "monthly" ? rawRate * 12 : rawRate;
+      const termMonths = Math.max(1, Math.min(600, Math.floor(parseFloat(termMonthsEl.value) || 12)));
+      const manualAdd = Math.max(0, parseFloat(termManualAddEl?.value) || 0);
+      const meta = COMPOUNDING_META[mode] || COMPOUNDING_META.annual;
+      const years = termMonths / 12;
+      const r = annualRate / 100;
+      const whtRate = Math.min(50, Math.max(0, parseFloat(termWhtEl?.value) || 0));
+      let totalInterest = 0;
+      if (mode === "at-maturity") {
+        totalInterest = principal * r * years;
+      } else {
+        const periodsPerYear = meta.periodsPerYear;
+        const numPeriods = Math.max(1, Math.round(years * periodsPerYear));
+        const ratePerPeriod = r / periodsPerYear;
+        let balance = principal;
+        for (let i = 1; i <= numPeriods; i++) {
+          const interest = balance * ratePerPeriod;
+          balance += interest;
+          totalInterest += interest;
+          if (manualAdd > 0) balance += manualAdd;
+        }
+      }
+      return totalInterest * (1 - whtRate / 100);
+    }
+
+    function renderTermGrowthChart(s) {
+      const container = document.getElementById("termGrowthChart");
+      if (!container) return;
+      const rows = s.breakdownRows || [];
+      if (!rows.length) {
+        container.innerHTML = '<div style="font-size:0.74rem;color:var(--text-muted);padding:64px 0;text-align:center;">Enter term deposit details to view chart</div>';
+        return;
+      }
+      const cur = s.currency || "USD";
+      const whtFactor = 1 - ((s.whtRate || 0) / 100);
+      let cumAdded = s.principal;
+      let cumNetInt = 0;
+      const full = rows.map((r) => {
+        if (s.compounding !== "at-maturity") cumAdded += s.manualAdd;
+        else if (r.period === 1) cumAdded += s.manualAdd;
+        cumNetInt += r.interest * whtFactor;
+        return { period: r.period, added: cumAdded, intr: cumNetInt, total: cumAdded + cumNetInt };
+      });
+      const MAX_BARS = 24;
+      let pts = full;
+      if (pts.length > MAX_BARS) {
+        const samp = [];
+        for (let i = 0; i < MAX_BARS; i++) {
+          const idx = Math.round((i / (MAX_BARS - 1)) * (full.length - 1));
+          samp.push(full[idx]);
+        }
+        pts = samp;
+      }
+      const W = 380, H = 164;
+      const PAD_L = 48, PAD_R = 10, PAD_T = 14, PAD_B = 24;
+      const plotW = W - PAD_L - PAD_R;
+      const plotH = H - PAD_T - PAD_B;
+      const maxY = Math.max(...pts.map((p) => p.total), 1) * 1.08;
+
+      const gridLines = [0, 0.5, 1].map((t) => {
+        const y = PAD_T + plotH * (1 - t);
+        return `<line class="chart-grid-line" x1="${PAD_L}" y1="${y.toFixed(1)}" x2="${W - PAD_R}" y2="${y.toFixed(1)}" />
+                <text class="chart-axis-text" x="${PAD_L - 6}" y="${(y + 3).toFixed(1)}" text-anchor="end">${escapeHtml(formatCompactAxis(maxY * t, cur))}</text>`;
+      }).join("");
+
+      const slotW = plotW / pts.length;
+      const barW = Math.max(4, Math.min(24, slotW * 0.68));
+      const bars = pts.map((p, i) => {
+        const cx = PAD_L + i * slotW + slotW / 2;
+        const x = cx - barW / 2;
+        const hAdd = Math.max(0, (p.added / maxY) * plotH);
+        const hInt = Math.max(0, (p.intr / maxY) * plotH);
+        const yAdd = PAD_T + plotH - hAdd;
+        const yInt = yAdd - hInt;
+        const showLabel = i === 0 || i === pts.length - 1 || i === Math.floor(pts.length / 2);
+        const xLbl = showLabel
+          ? `<text class="chart-axis-text" x="${cx.toFixed(1)}" y="${H - 6}" text-anchor="middle">P${p.period}</text>`
+          : "";
+        return `<g class="chart-bar-group" data-idx="${i}">
+          <rect class="chart-bar-p" x="${x.toFixed(1)}" y="${yAdd.toFixed(1)}" width="${barW.toFixed(1)}" height="${hAdd.toFixed(1)}" rx="2.5" fill="url(#termGradAdd)" />
+          ${hInt > 0.4 ? `<rect class="chart-bar-i" x="${x.toFixed(1)}" y="${yInt.toFixed(1)}" width="${barW.toFixed(1)}" height="${hInt.toFixed(1)}" rx="2.5" fill="url(#termGradInt)" />` : ""}
+          <rect class="chart-bar-hit" x="${(PAD_L + i * slotW).toFixed(1)}" y="${PAD_T}" width="${slotW.toFixed(1)}" height="${plotH}" />
+          ${xLbl}
+        </g>`;
+      }).join("");
+
+      const curvePts = pts.map((p, i) => ({
+        x: PAD_L + i * slotW + slotW / 2,
+        y: PAD_T + plotH - (p.total / maxY) * plotH,
+      }));
+      const trendPath = pts.length > 1 ? smoothBezierPath(curvePts) : "";
+
+      container.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Term deposit growth stacked bar chart">
+          <defs>
+            <linearGradient id="termGradAdd" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#38bdf8" />
+              <stop offset="100%" stop-color="#0284c7" />
+            </linearGradient>
+            <linearGradient id="termGradInt" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#2dd4bf" />
+              <stop offset="100%" stop-color="#0d9488" />
+            </linearGradient>
+          </defs>
+          ${gridLines}
+          ${bars}
+          ${trendPath ? `<path d="${trendPath}" fill="none" stroke="rgba(2, 132, 199, 0.55)" stroke-width="1.6" stroke-linecap="round" pointer-events="none" />` : ""}
+        </svg>
+        <div class="chart-tooltip" id="termChartTip"></div>`;
+
+      const tip = document.getElementById("termChartTip");
+      if (!tip) return;
+      const showTip = (idx) => {
+        const p = pts[idx];
+        if (!p) return;
+        const pctLeft = ((PAD_L + idx * slotW + slotW / 2) / W) * 100;
+        const pctTop = Math.max(18, ((PAD_T + plotH - (p.total / maxY) * plotH) / H) * 100);
+        tip.style.left = `${Math.min(82, Math.max(18, pctLeft))}%`;
+        tip.style.top = `${pctTop}%`;
+        tip.innerHTML = `<strong>Period ${p.period}</strong>
+          <div class="chart-tooltip-row"><span>Total Added</span><span>${escapeHtml(formatMoney(p.added, cur))}</span></div>
+          <div class="chart-tooltip-row"><span>Net Int.</span><span>${escapeHtml(formatMoney(p.intr, cur))}</span></div>
+          <div class="chart-tooltip-row" style="border-top:1px solid rgba(255,255,255,0.16);margin-top:2px;padding-top:2px;"><span>Value</span><span>${escapeHtml(formatMoney(p.total, cur))}</span></div>`;
+        tip.classList.add("show");
+      };
+      container.querySelectorAll(".chart-bar-group").forEach((g) => {
+        const idx = Number(g.dataset.idx);
+        g.addEventListener("pointerenter", () => showTip(idx));
+        g.addEventListener("click", () => showTip(idx));
+      });
+      container.addEventListener("pointerleave", () => tip.classList.remove("show"));
+    }
+
+    function buildSummaryPrintHtml(title, rows, footerNote) {
+      const trs = rows.map(([k, v]) => `<tr><td style="padding:8px 0;border-bottom:1px solid #e2e8f0;color:#475569;">${escapeHtml(k)}</td><td style="padding:8px 0;border-bottom:1px solid #e2e8f0;text-align:right;font-weight:700;color:#0f172a;">${escapeHtml(v)}</td></tr>`).join("");
+      return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${escapeHtml(title)}</title>
+        <style>body{font-family:Inter,system-ui,sans-serif;max-width:640px;margin:28px auto;padding:0 20px;color:#0f172a;}
+        h1{font-size:20px;margin:0 0 4px;} .sub{color:#64748b;font-size:13px;margin-bottom:20px;}
+        table{width:100%;border-collapse:collapse;font-size:14px;}
+        .note{margin-top:18px;font-size:12px;color:#64748b;}
+        @media print{button{display:none;}}</style></head><body>
+        <h1>${escapeHtml(title)}</h1>
+        <div class="sub">Generated by Qikcalculator · ${escapeHtml(new Date().toLocaleDateString())}</div>
+        <table>${trs}</table>
+        <div class="note">${escapeHtml(footerNote || "")}</div>
+        <div style="margin-top:20px;"><button onclick="window.print()" style="padding:8px 16px;background:#0284c7;color:#fff;border:none;border-radius:8px;cursor:pointer;font-weight:600;">Print</button></div>
+      </body></html>`;
+    }
+
     function recalcTerm() {
       const s = computeTermState();
       document.getElementById("termMaturityValue").textContent = formatHeroMoney(s.maturityValue, s.currency);
@@ -4127,6 +4965,28 @@
       document.getElementById("termDonutPVal").textContent = formatMoney(s.totalAdded, s.currency);
       document.getElementById("termDonutIVal").textContent = formatMoney(s.netInterest, s.currency);
       document.getElementById("termDonutTVal").textContent = formatMoney(s.whtAmount, s.currency);
+      const compDeltaEl = document.getElementById("termCompDelta");
+      if (compDeltaEl) {
+        if (s.compounding === "annual") {
+          compDeltaEl.hidden = true;
+        } else {
+          const annualNet = computeTermNetInterestForMode("annual");
+          const diff = s.netInterest - annualNet;
+          compDeltaEl.hidden = false;
+          const sign = diff >= 0 ? "+" : "";
+          compDeltaEl.innerHTML = `<strong>${escapeHtml(s.compoundingLabel)} vs Annual:</strong> ${sign}${escapeHtml(formatMoney(diff, s.currency))} net interest over ${s.termMonths} month${s.termMonths === 1 ? "" : "s"}.`;
+        }
+      }
+      const termWarnEl = document.getElementById("termWarnNote");
+      if (termWarnEl) {
+        if (s.annualRate > 20) {
+          termWarnEl.hidden = false;
+          termWarnEl.textContent = `Heads up: ${s.annualRate.toFixed(2)}% annual rate is unusually high for a standard bank deposit.`;
+        } else {
+          termWarnEl.hidden = true;
+        }
+      }
+      renderTermGrowthChart(s);
       const MAX_ROWS = 240;
       const rowsToRender = s.breakdownRows.slice(0, MAX_ROWS);
       const capped = s.breakdownRows.length > MAX_ROWS;
@@ -4160,6 +5020,27 @@
         el.addEventListener("change", () => { recalcTerm(); saveTermDraft(); });
       });
       attachPresetPills(termMonthsEl);
+      document.getElementById("termPrintBtn")?.addEventListener("click", () => {
+        const s = computeTermState();
+        const win = window.open("", "_blank");
+        if (!win) { showToast("Allow pop-ups to print summary"); return; }
+        const rows = [
+          ["Principal Amount", formatMoney(s.principal, s.currency)],
+          ["Total Added", formatMoney(s.totalAdded, s.currency)],
+          ["Interest Rate", `${s.rawRate}% (${s.rateMode})`],
+          ["Term", `${s.termMonths} months`],
+          ["Compounding", s.compoundingLabel],
+          ["Gross Interest", formatMoney(s.totalInterest, s.currency)],
+          ["Withholding Tax (" + s.whtRate + "%)", `−${formatMoney(s.whtAmount, s.currency)}`],
+          ["Net Interest", formatMoney(s.netInterest, s.currency)],
+          ["Effective Annual Yield", `${s.effectiveAnnualYield.toFixed(2)}%`],
+          ["Maturity Value", formatMoney(s.maturityValue, s.currency)],
+          ["Maturity Date", s.maturityDate.toLocaleDateString()],
+        ];
+        win.document.open();
+        win.document.write(buildSummaryPrintHtml("Term Deposit Summary", rows, "Simulation only. Actual bank terms and tax treatment may differ."));
+        win.document.close();
+      });
       document.getElementById("termResetBtn").addEventListener("click", () => {
         termCurrencyEl.value = "USD"; termPrincipalEl.value = "1000";
         termRateModeEl.value = "annual"; termRateEl.value = "4.5"; termMonthsEl.value = "12"; termCompoundingEl.value = "monthly"; termManualAddEl.value = "0"; termWhtModeEl.value = "kh-resident"; syncTermWhtFromMode();
@@ -4288,6 +5169,125 @@
         debtFreeDate, nextInvoiceDate,
       };
     }
+
+    function renderCcCurveChart(s) {
+      const wrap = document.getElementById("ccCurveChart");
+      if (!wrap) return;
+      if (!s.rows || s.rows.length < 2) {
+        wrap.innerHTML = '<div style="font-size:0.74rem;color:var(--text-muted);padding:64px 0;text-align:center;">Set a higher payment to view payoff curve</div>';
+        return;
+      }
+      const cur = s.currency || "USD";
+      let cumInt = 0;
+      const full = s.rows.map((r) => {
+        cumInt += r.interest;
+        return { month: r.month, bal: r.balance, intr: cumInt };
+      });
+      const MAX = 36;
+      let pts = full;
+      if (full.length > MAX) {
+        const samp = [];
+        for (let k = 0; k < MAX; k++) {
+          const idx = Math.round((k / (MAX - 1)) * (full.length - 1));
+          samp.push(full[idx]);
+        }
+        pts = samp;
+      }
+      const W = 380, H = 164;
+      const PAD_L = 48, PAD_R = 12, PAD_T = 14, PAD_B = 24;
+      const plotW = W - PAD_L - PAD_R;
+      const plotH = H - PAD_T - PAD_B;
+      const maxY = Math.max(s.balance, cumInt, 1) * 1.08;
+      const xFor = (i) => PAD_L + (i / (pts.length - 1)) * plotW;
+      const yFor = (v) => PAD_T + plotH - (v / maxY) * plotH;
+
+      const balPts = pts.map((p, i) => ({ x: xFor(i), y: yFor(p.bal) }));
+      const intPts = pts.map((p, i) => ({ x: xFor(i), y: yFor(p.intr) }));
+      const balLine = smoothBezierPath(balPts);
+      const intLine = smoothBezierPath(intPts);
+      const balArea = `${balLine} L ${xFor(pts.length - 1).toFixed(1)} ${(PAD_T + plotH).toFixed(1)} L ${PAD_L} ${(PAD_T + plotH).toFixed(1)} Z`;
+      const intArea = `${intLine} L ${xFor(pts.length - 1).toFixed(1)} ${(PAD_T + plotH).toFixed(1)} L ${PAD_L} ${(PAD_T + plotH).toFixed(1)} Z`;
+
+      const gridLines = [0, 0.5, 1].map((t) => {
+        const y = PAD_T + plotH * (1 - t);
+        return `<line class="chart-grid-line" x1="${PAD_L}" y1="${y.toFixed(1)}" x2="${W - PAD_R}" y2="${y.toFixed(1)}" />
+                <text class="chart-axis-text" x="${PAD_L - 6}" y="${(y + 3).toFixed(1)}" text-anchor="end">${escapeHtml(formatCompactAxis(maxY * t, cur))}</text>`;
+      }).join("");
+      const xTicks = [0, Math.floor((pts.length - 1) / 2), pts.length - 1].map((i) =>
+        `<text class="chart-axis-text" x="${xFor(i).toFixed(1)}" y="${H - 6}" text-anchor="middle">M${pts[i].month}</text>`
+      ).join("");
+
+      wrap.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Credit card payoff curve">
+          <defs>
+            <linearGradient id="ccGradBal" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0284c7" stop-opacity="0.28" />
+              <stop offset="100%" stop-color="#0284c7" stop-opacity="0.02" />
+            </linearGradient>
+            <linearGradient id="ccGradInt" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ef4444" stop-opacity="0.26" />
+              <stop offset="100%" stop-color="#ef4444" stop-opacity="0.02" />
+            </linearGradient>
+          </defs>
+          ${gridLines}
+          ${xTicks}
+          <path d="${balArea}" fill="url(#ccGradBal)" />
+          <path d="${intArea}" fill="url(#ccGradInt)" />
+          <path d="${balLine}" fill="none" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round" />
+          <path d="${intLine}" fill="none" stroke="#ef4444" stroke-width="2.3" stroke-linecap="round" />
+          <line id="ccCrosshair" class="chart-crosshair" x1="0" y1="${PAD_T}" x2="0" y2="${PAD_T + plotH}" style="opacity:0;" />
+          <circle id="ccDotBal" r="4" fill="#0284c7" stroke="#fff" stroke-width="1.5" style="opacity:0;" />
+          <circle id="ccDotInt" r="4" fill="#ef4444" stroke="#fff" stroke-width="1.5" style="opacity:0;" />
+          <rect id="ccChartHit" x="${PAD_L}" y="${PAD_T}" width="${plotW}" height="${plotH}" fill="transparent" style="cursor:crosshair;" />
+        </svg>
+        <div class="chart-tooltip" id="ccChartTip"></div>`;
+
+      const hit = document.getElementById("ccChartHit");
+      const tip = document.getElementById("ccChartTip");
+      const cross = document.getElementById("ccCrosshair");
+      const dotB = document.getElementById("ccDotBal");
+      const dotI = document.getElementById("ccDotInt");
+      const svg = wrap.querySelector("svg");
+      if (!hit || !tip || !svg) return;
+      const updateAt = (clientX) => {
+        const rect = svg.getBoundingClientRect();
+        const relX = ((clientX - rect.left) / rect.width) * W;
+        const t = Math.max(0, Math.min(1, (relX - PAD_L) / plotW));
+        const idx = Math.round(t * (pts.length - 1));
+        const p = pts[idx];
+        const cx = xFor(idx), cyB = yFor(p.bal), cyI = yFor(p.intr);
+        cross.setAttribute("x1", cx.toFixed(1)); cross.setAttribute("x2", cx.toFixed(1)); cross.style.opacity = "0.75";
+        dotB.setAttribute("cx", cx.toFixed(1)); dotB.setAttribute("cy", cyB.toFixed(1)); dotB.style.opacity = "1";
+        dotI.setAttribute("cx", cx.toFixed(1)); dotI.setAttribute("cy", cyI.toFixed(1)); dotI.style.opacity = "1";
+        tip.style.left = `${Math.min(82, Math.max(18, (cx / W) * 100))}%`;
+        tip.style.top = `${Math.max(18, (Math.min(cyB, cyI) / H) * 100)}%`;
+        tip.innerHTML = `<strong>Month ${p.month}</strong>
+          <div class="chart-tooltip-row"><span>Balance</span><span>${escapeHtml(formatMoney(p.bal, cur))}</span></div>
+          <div class="chart-tooltip-row"><span>Cum. Int.</span><span>${escapeHtml(formatMoney(p.intr, cur))}</span></div>`;
+        tip.classList.add("show");
+      };
+      hit.addEventListener("pointermove", (e) => updateAt(e.clientX));
+      hit.addEventListener("click", (e) => updateAt(e.clientX));
+      wrap.addEventListener("pointerleave", () => {
+        tip.classList.remove("show");
+        cross.style.opacity = "0"; dotB.style.opacity = "0"; dotI.style.opacity = "0";
+      });
+    }
+
+    function ccCurrencyScale(cur) {
+      if (cur === "KHR") return 4000;
+      if (cur === "THB") return 35;
+      return 1;
+    }
+
+    function updateCcBoostPillLabels(cur) {
+      const scale = ccCurrencyScale(cur);
+      document.querySelectorAll("#ccBoostPills .boost-pill").forEach((b) => {
+        const base = Number(b.dataset.boost) || 25;
+        b.textContent = `+${formatMoney(base * scale, cur)}/mo`;
+      });
+    }
+
     function recalcCC() {
       const s = computeCcState();
       document.getElementById("ccPaymentBigValue").textContent = formatMoney(s.payment, s.currency);
@@ -4357,6 +5357,18 @@
           tbody.innerHTML = html + (capped ? `<tr><td colspan="5" style="text-align:center;color:var(--text-muted);font-style:italic;padding:12px;">Showing first ${MAX_ROWS} of ${s.rows.length} months.</td></tr>` : "");
         }
       }
+      const ccWarnEl = document.getElementById("ccWarnNote");
+      if (ccWarnEl) {
+        const firstMonthInt = s.balance * ((Math.min(100, Math.max(0, numVal(ccAprEl))) / 100) / 12);
+        if (s.balance > 0 && s.payment > 0 && s.payment <= firstMonthInt) {
+          ccWarnEl.hidden = false;
+          ccWarnEl.textContent = `Payment doesn't cover the first month's interest (${formatMoney(firstMonthInt, s.currency)}), so the balance will grow.`;
+        } else {
+          ccWarnEl.hidden = true;
+        }
+      }
+      renderCcCurveChart(s);
+      updateCcBoostPillLabels(s.currency);
       updateDtiHint("ccDtiBadge", s.payment, s.currency, numVal(ccNetIncomeEl));
       if (document.activeElement !== ccTargetMonthsEl) {
         if (Number.isFinite(s.months) && s.months > 0 && s.months < 1200) ccTargetMonthsEl.value = s.months;
@@ -4403,6 +5415,29 @@
         syncCcSlider(); saveCcDraft(); recalcCC();
         showToast("Credit card simulator reset");
       });
+      document.querySelectorAll("#ccBoostPills .boost-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const cur = ccCurrencyEl.value || "USD";
+          const boostAmt = (Number(btn.dataset.boost) || 25) * ccCurrencyScale(cur);
+          const before = computeCcState();
+          const newPay = Math.max(0, (parseFloat(ccPaymentNumEl.value) || 0) + boostAmt);
+          const cfg = CURRENCY_MAP[cur] || CURRENCY_MAP.USD;
+          ccPaymentNumEl.value = newPay.toFixed(cfg.decimals);
+          syncCcSlider(); recalcCC(); saveCcDraft();
+          const after = computeCcState();
+          const note = document.getElementById("ccBoostNote");
+          if (note && Number.isFinite(after.months) && Number.isFinite(before.months)) {
+            const mSaved = Math.max(0, before.months - after.months);
+            const iSaved = Math.max(0, before.totalInterest - after.totalInterest);
+            note.hidden = false;
+            note.innerHTML = `Boosted <strong>+${escapeHtml(formatMoney(boostAmt, cur))}/mo</strong> → save <strong>${mSaved} month${mSaved === 1 ? "" : "s"}</strong> and <strong>${escapeHtml(formatMoney(iSaved, cur))}</strong> interest.`;
+          } else if (note && Number.isFinite(after.months)) {
+            note.hidden = false;
+            note.innerHTML = `Boosted <strong>+${escapeHtml(formatMoney(boostAmt, cur))}/mo</strong> → payoff in <strong>${after.months} months</strong>.`;
+          }
+          showToast(`Added +${formatMoney(boostAmt, cur)}/mo`);
+        });
+      });
       loadCcDraft();
       if (!ccInvoiceDateEl.value) ccInvoiceDateEl.value = toDateInputValue(new Date());
       syncCcSlider(); recalcCC();
@@ -4417,6 +5452,7 @@
     const loanNetIncomeEl = document.getElementById("loanNetIncome");
     const loanPaymentSliderEl = document.getElementById("loanPaymentSlider");
     const loanPaymentNumEl = document.getElementById("loanPaymentNum");
+    const loanExtraPayEl = document.getElementById("loanExtraPay");
     let loanMethod = "annuity";
     const METHOD_DESC = {
       annuity: `<strong>Annuity (equal payment):</strong> You pay the same amount every month. Early payments are mostly interest; later payments are mostly principal. Total interest is typically higher than Linear.`,
@@ -4425,7 +5461,7 @@
     function saveLoanDraft() {
       safeStorage.set(LOAN_DRAFT_KEY, {
         currency: loanCurrencyEl.value, amount: loanAmountEl.value,
-        apr: loanAprEl.value, term: loanTermEl.value, method: loanMethod, netIncome: loanNetIncomeEl.value,
+        apr: loanAprEl.value, term: loanTermEl.value, method: loanMethod, netIncome: loanNetIncomeEl.value, extraPay: loanExtraPayEl?.value || "0",
       });
     }
     function loadLoanDraft() {
@@ -4436,6 +5472,7 @@
       if (d.apr != null) loanAprEl.value = d.apr;
       if (d.term != null) loanTermEl.value = d.term;
       if (d.netIncome != null) loanNetIncomeEl.value = d.netIncome;
+      if (d.extraPay != null && loanExtraPayEl) loanExtraPayEl.value = d.extraPay;
       if (d.method === "linear" || d.method === "annuity") {
         loanMethod = d.method; updateLoanMethodButtons();
       }
@@ -4505,6 +5542,32 @@
       if (diff > 0) compareEl.innerHTML = `Compared to <strong>${otherLabel}</strong>: you'd pay <strong>${formatMoney(absDiff, current.currency)}</strong> less interest with ${otherLabel}.`;
       else compareEl.innerHTML = `Compared to <strong>${otherLabel}</strong>: ${otherLabel} would cost <strong>${formatMoney(absDiff, current.currency)}</strong> more in interest.`;
     }
+
+    function computeLoanExtraImpact(s) {
+      const extra = Math.max(0, parseFloat(loanExtraPayEl?.value) || 0);
+      if (extra <= 0 || s.principal <= 0 || s.termMonths <= 0) return null;
+      const monthlyRate = (s.annualApr || 0) / 100 / 12;
+      let bal = s.principal, totInt = 0, months = 0;
+      const basePay = s.method === "annuity" ? s.fixedPayment : 0;
+      const linPrin = s.principal / s.termMonths;
+      while (bal > 0.005 && months < 1200) {
+        months++;
+        const intr = bal * monthlyRate;
+        let pay = s.method === "annuity" ? (basePay + extra) : (linPrin + intr + extra);
+        let prin = pay - intr;
+        if (prin >= bal) { prin = bal; pay = bal + intr; bal = 0; }
+        else { bal -= prin; }
+        totInt += intr;
+      }
+      return {
+        extra,
+        newMonths: months,
+        monthsSaved: Math.max(0, s.termMonths - months),
+        interestSaved: Math.max(0, s.totalInterest - totInt),
+        newTotalInterest: totInt,
+      };
+    }
+
     function recalcLoan() {
       const s = computeLoanState();
       const heroLabelEl = document.getElementById("loanHeroLabel");
@@ -4577,6 +5640,16 @@
         updateSliderFill(loanPaymentSliderEl);
       }
       updateDtiHint("loanDtiBadge", activePay, s.currency, numVal(loanNetIncomeEl));
+      const extraNoteEl = document.getElementById("loanExtraNote");
+      if (extraNoteEl) {
+        const imp = computeLoanExtraImpact(s);
+        if (imp) {
+          extraNoteEl.hidden = false;
+          extraNoteEl.innerHTML = `With <strong>+${escapeHtml(formatMoney(imp.extra, s.currency))}/mo</strong> extra: paid off in <strong>${imp.newMonths} mo</strong> (save <strong>${imp.monthsSaved} mo</strong> &amp; <strong>${escapeHtml(formatMoney(imp.interestSaved, s.currency))}</strong> interest).`;
+        } else {
+          extraNoteEl.hidden = true;
+        }
+      }
       renderLoanMethodExplain();
       updateStickyResult();
     }
@@ -4764,7 +5837,7 @@ function solveLoanTermFromPayment(payment) {
         if (solved) { loanTermEl.value = String(solved); attachPresetPills(loanTermEl); }
         recalcLoan(); saveLoanDraft();
       });
-      [loanCurrencyEl, loanAmountEl, loanAprEl, loanTermEl, loanNetIncomeEl].forEach((el) => {
+      [loanCurrencyEl, loanAmountEl, loanAprEl, loanTermEl, loanNetIncomeEl, loanExtraPayEl].filter(Boolean).forEach((el) => {
         el.addEventListener("input", () => { debouncedLoanRecalc(); debouncedLoanSave(); });
         el.addEventListener("change", () => { recalcLoan(); saveLoanDraft(); });
       });
@@ -4791,9 +5864,33 @@ function solveLoanTermFromPayment(payment) {
         renderLoanCompare(computeLoanState());
         showToast("Comparison cleared");
       });
+      document.getElementById("loanPrintBtn")?.addEventListener("click", () => {
+        const s = computeLoanState();
+        const imp = computeLoanExtraImpact(s);
+        const win = window.open("", "_blank");
+        if (!win) { showToast("Allow pop-ups to print summary"); return; }
+        const rows = [
+          ["Loan Amount", formatMoney(s.principal, s.currency)],
+          ["APR", `${(s.annualApr || 0).toFixed(2)}%`],
+          ["Term", `${s.termMonths} months`],
+          ["Payment Method", s.method === "annuity" ? "Annuity (fixed)" : "Linear (decreasing)"],
+          [s.method === "annuity" ? "Monthly Payment" : "First Payment", formatMoney(s.method === "annuity" ? s.fixedPayment : s.firstPayment, s.currency)],
+          ["Total Interest", formatMoney(s.totalInterest, s.currency)],
+          ["Total Paid", formatMoney(s.totalPaid, s.currency)],
+          ["Effective APR", `${s.effectiveApr.toFixed(2)}%`],
+        ];
+        if (imp) {
+          rows.push(["Extra Payment / mo", `+${formatMoney(imp.extra, s.currency)}`]);
+          rows.push(["New Payoff Term", `${imp.newMonths} months (${imp.monthsSaved} mo saved)`]);
+          rows.push(["Interest Saved", formatMoney(imp.interestSaved, s.currency)]);
+        }
+        win.document.open();
+        win.document.write(buildSummaryPrintHtml("Loan Repayment Summary", rows, "Simulation only. Actual loan terms, origination fees, and insurance may differ."));
+        win.document.close();
+      });
       document.getElementById("loanResetBtn").addEventListener("click", () => {
         loanCurrencyEl.value = "USD"; loanAmountEl.value = "10000";
-        loanAprEl.value = "8.5"; loanTermEl.value = "36"; loanNetIncomeEl.value = "";
+        loanAprEl.value = "8.5"; loanTermEl.value = "36"; loanNetIncomeEl.value = ""; if (loanExtraPayEl) loanExtraPayEl.value = "0";
         loanMethod = "annuity"; updateLoanMethodButtons();
         saveLoanDraft(); recalcLoan(); attachPresetPills(loanTermEl);
         showToast("Loan simulator reset");
@@ -4808,6 +5905,10 @@ function solveLoanTermFromPayment(payment) {
     const dateWorkWeekEl = document.getElementById("dateWorkWeek");
     const dateHoursPerDayEl = document.getElementById("dateHoursPerDay");
     const dateIncludeEndEl = document.getElementById("dateIncludeEnd");
+    const dateHolidaysEl = document.getElementById("dateHolidays");
+    const addBaseDateEl = document.getElementById("addBaseDate");
+    const addDaysCountEl = document.getElementById("addDaysCount");
+    const addResultDateEl = document.getElementById("addResultDate");
     const shiftStartEl = document.getElementById("shiftStart");
     const shiftEndEl = document.getElementById("shiftEnd");
     const shiftBreakEl = document.getElementById("shiftBreak");
@@ -4820,6 +5921,9 @@ function solveLoanTermFromPayment(payment) {
         includeEnd: dateIncludeEndEl.checked,
         shiftStart: shiftStartEl.value, shiftEnd: shiftEndEl.value,
         shiftBreak: shiftBreakEl.value,
+        holidays: dateHolidaysEl?.value || "0",
+        addBase: addBaseDateEl?.value || "",
+        addDays: addDaysCountEl?.value || "30",
       });
     }
     function loadDateDraft() {
@@ -4833,7 +5937,9 @@ function solveLoanTermFromPayment(payment) {
       if (d.shiftStart) shiftStartEl.value = d.shiftStart;
       if (d.shiftEnd) shiftEndEl.value = d.shiftEnd;
       if (d.shiftBreak != null) shiftBreakEl.value = d.shiftBreak;
-
+      if (d.holidays != null && dateHolidaysEl) dateHolidaysEl.value = d.holidays;
+      if (d.addBase && addBaseDateEl) addBaseDateEl.value = d.addBase;
+      if (d.addDays != null && addDaysCountEl) addDaysCountEl.value = d.addDays;
     }
     function setThisMonthDates(offsetMonths = 0) {
       const now = new Date();
@@ -4882,15 +5988,18 @@ function solveLoanTermFromPayment(payment) {
           guard++;
         }
       }
-      const totalWorkHours = workDays * hrsPerDay;
+      const holidays = Math.max(0, Math.floor(parseFloat(dateHolidaysEl?.value) || 0));
+      const netWorkDays = Math.max(0, workDays - holidays);
+      const totalWorkHours = netWorkDays * hrsPerDay;
       const weeks = Math.floor(totalDays / 7);
       const remDays = totalDays % 7;
 
       document.getElementById("dateTotalDays").textContent = `${totalDays} day${totalDays === 1 ? "" : "s"}`;
       document.getElementById("dateRangeSub").textContent = rangeSub;
       document.getElementById("dateTotalHours").textContent = `${totalWorkHours.toLocaleString("en-US", { maximumFractionDigits: 1 })} hrs`;
-      document.getElementById("dateWorkDays").textContent = String(workDays);
-      document.getElementById("dateWorkWeekSub").textContent = workWeek === 7 ? "7-day schedule" : workWeek === 6 ? "Mon–Sat schedule" : "Mon–Fri schedule";
+      document.getElementById("dateWorkDays").textContent = String(netWorkDays);
+      const wkLabel = workWeek === 7 ? "7-day schedule" : workWeek === 6 ? "Mon–Sat schedule" : "Mon–Fri schedule";
+      document.getElementById("dateWorkWeekSub").textContent = holidays > 0 ? `${wkLabel} (−${holidays} holiday${holidays === 1 ? "" : "s"})` : wkLabel;
       document.getElementById("dateOffDays").textContent = String(offDays);
       document.getElementById("dateWeeksDays").textContent = `${weeks}w ${remDays}d`;
       document.getElementById("dateAllHours").textContent = `${(totalDays * 24).toLocaleString("en-US")} hrs`;
@@ -4904,10 +6013,21 @@ function solveLoanTermFromPayment(payment) {
       updateStickyResult();
     }
     const debouncedDateSave = debounce(saveDateDraft, 300);
+
+    function recalcDateAdd() {
+      if (!addBaseDateEl || !addDaysCountEl || !addResultDateEl) return;
+      const b = parseDateInput(addBaseDateEl.value);
+      const n = parseInt(addDaysCountEl.value, 10) || 0;
+      if (!b) { addResultDateEl.textContent = "—"; return; }
+      const d = new Date(b);
+      d.setDate(d.getDate() + n);
+      addResultDateEl.textContent = d.toLocaleDateString(undefined, { weekday: "short", year: "numeric", month: "short", day: "numeric" });
+    }
+
     function initDateHours() {
       if (!dateStartEl.value || !dateEndEl.value) setThisMonthDates(0);
       [dateStartEl, dateEndEl, dateWorkWeekEl, dateHoursPerDayEl, dateIncludeEndEl,
-       shiftStartEl, shiftEndEl, shiftBreakEl].forEach((el) => {
+       dateHolidaysEl, shiftStartEl, shiftEndEl, shiftBreakEl].forEach((el) => {
         if (!el) return;
         el.addEventListener("input", () => { recalcDateHours(); debouncedDateSave(); });
         el.addEventListener("change", () => { recalcDateHours(); saveDateDraft(); });
@@ -4935,11 +6055,21 @@ function solveLoanTermFromPayment(payment) {
         showToast(`Added ${sh.decimalHrs.toFixed(2)}h to ${reg.name}`);
       });
       document.getElementById("dateResetBtn").addEventListener("click", () => {
-        dateWorkWeekEl.value = "5"; dateHoursPerDayEl.value = "8"; dateIncludeEndEl.checked = true;
+        dateWorkWeekEl.value = "5"; dateHoursPerDayEl.value = "8"; dateIncludeEndEl.checked = true; if (dateHolidaysEl) dateHolidaysEl.value = "0";
         shiftStartEl.value = "08:00"; shiftEndEl.value = "17:30"; shiftBreakEl.value = "60";
         setThisMonthDates(0); showToast("Date & Hours reset");
       });
-      loadDateDraft(); recalcDateHours();
+      if (addBaseDateEl && addDaysCountEl) {
+        [addBaseDateEl, addDaysCountEl].forEach((el) => {
+          el.addEventListener("input", () => { recalcDateAdd(); debouncedDateSave(); });
+          el.addEventListener("change", () => { recalcDateAdd(); saveDateDraft(); });
+        });
+        attachPresetPills(addDaysCountEl);
+      }
+      loadDateDraft();
+      if (addBaseDateEl && !addBaseDateEl.value) addBaseDateEl.value = toDateInputValue(new Date());
+      recalcDateAdd();
+      recalcDateHours();
     }
 
     function initFxQuickPill() {
@@ -5048,24 +6178,344 @@ function solveLoanTermFromPayment(payment) {
       });
 
       // Loan starter presets
-      const LOAN_PRESETS = {
-        personal: { amount: "3000", apr: "12", term: "24" },
-        auto: { amount: "18000", apr: "8.5", term: "60" },
-        home: { amount: "80000", apr: "7.5", term: "180" },
-      };
-      document.querySelectorAll("[data-loan-preset]").forEach((btn) => {
+
+    }
+
+
+    function initExperiencePolish() {
+      // #11: Sliding active tab pill on desktop top bar
+      const tabStrip = document.querySelector(".topbar .mode-tabs");
+      let pill = null;
+      if (tabStrip) {
+        pill = document.createElement("span");
+        pill.className = "tab-sliding-pill";
+        pill.setAttribute("aria-hidden", "true");
+        tabStrip.prepend(pill);
+      }
+      function moveSlidingPill() {
+        if (!tabStrip || !pill) return;
+        const activeBtn = tabStrip.querySelector(".tab-btn.active");
+        if (!activeBtn) { pill.style.opacity = "0"; return; }
+        pill.style.opacity = "1";
+        pill.style.width = `${activeBtn.offsetWidth}px`;
+        pill.style.transform = `translateX(${activeBtn.offsetLeft}px)`;
+        if (window.innerWidth <= 640 && activeBtn.scrollIntoView) {
+          activeBtn.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
+        }
+      }
+      // Keep #15 skip-link href synced to active tab
+      const skipLink = document.querySelector(".skip-link");
+      function syncSkipLink() {
+        if (!skipLink) return;
+        const activeBtn = document.querySelector(".tab-btn.active");
+        if (activeBtn && activeBtn.dataset.view) skipLink.href = `#${activeBtn.dataset.view}`;
+      }
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
-          const p = LOAN_PRESETS[btn.dataset.loanPreset];
-          if (!p) return;
-          loanAmountEl.value = p.amount;
-          loanAprEl.value = p.apr;
-          loanTermEl.value = p.term;
-          attachPresetPills(loanTermEl);
-          saveLoanDraft(); recalcLoan();
-          showToast(`Applied ${btn.textContent} preset`);
+          requestAnimationFrame(() => { moveSlidingPill(); syncSkipLink(); });
         });
       });
+      window.addEventListener("resize", () => requestAnimationFrame(moveSlidingPill));
+      tabStrip?.addEventListener("scroll", () => requestAnimationFrame(moveSlidingPill), { passive: true });
 
+      // Animated sliding-pill custom dropdowns for all <select> elements
+      let openMenuCtx = null;
+      const menuEl = document.createElement("div");
+      menuEl.className = "qik-dd-menu";
+      menuEl.setAttribute("role", "listbox");
+      document.body.appendChild(menuEl);
+
+      function closeDropdown() {
+        if (!openMenuCtx) return;
+        openMenuCtx.wrap.classList.remove("open");
+        openMenuCtx.trigger.setAttribute("aria-expanded", "false");
+        menuEl.classList.remove("open", "open-up");
+        openMenuCtx = null;
+      }
+
+      function positionMenu() {
+        if (!openMenuCtx) return;
+        const rect = openMenuCtx.trigger.getBoundingClientRect();
+        const spaceBelow = window.innerHeight - rect.bottom - 12;
+        const spaceAbove = rect.top - 12;
+        const desiredH = Math.min(244, menuEl.scrollHeight || 200);
+        const openUp = spaceBelow < desiredH && spaceAbove > spaceBelow;
+        const maxH = Math.max(120, Math.min(244, openUp ? spaceAbove : spaceBelow));
+        menuEl.style.maxHeight = `${maxH}px`;
+        menuEl.style.width = `${Math.max(rect.width, 130)}px`;
+        const left = Math.max(8, Math.min(window.innerWidth - Math.max(rect.width, 130) - 8, rect.left));
+        menuEl.style.left = `${left}px`;
+        if (openUp) {
+          menuEl.classList.add("open-up");
+          menuEl.style.top = `${Math.max(8, rect.top - Math.min(desiredH, maxH) - 6)}px`;
+        } else {
+          menuEl.classList.remove("open-up");
+          menuEl.style.top = `${rect.bottom + 6}px`;
+        }
+      }
+
+      function moveDdPill(list, pillEl, optEl) {
+        if (!list || !pillEl || !optEl) { if (pillEl) pillEl.style.opacity = "0"; return; }
+        list.querySelectorAll(".qik-dd-opt.is-highlighted").forEach((o) => o.classList.remove("is-highlighted"));
+        optEl.classList.add("is-highlighted");
+        pillEl.style.opacity = "1";
+        pillEl.style.height = `${optEl.offsetHeight}px`;
+        pillEl.style.transform = `translateY(${optEl.offsetTop}px)`;
+      }
+
+      function openDropdown(ctx) {
+        if (openMenuCtx === ctx) { closeDropdown(); return; }
+        closeDropdown();
+        openMenuCtx = ctx;
+        const sel = ctx.select;
+        const opts = Array.from(sel.options);
+        menuEl.innerHTML = "";
+        const list = document.createElement("div");
+        list.className = "qik-dd-list";
+        const pillEl = document.createElement("span");
+        pillEl.className = "qik-dd-pill";
+        list.appendChild(pillEl);
+
+        let selectedOptEl = null;
+        const optBtns = opts.map((opt, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "qik-dd-opt" + (idx === sel.selectedIndex ? " is-selected" : "");
+          btn.setAttribute("role", "option");
+          btn.setAttribute("aria-selected", idx === sel.selectedIndex ? "true" : "false");
+          btn.dataset.idx = String(idx);
+          btn.innerHTML = `<span>${escapeHtml(opt.textContent)}</span><span class="qik-dd-check" aria-hidden="true">✓</span>`;
+          btn.addEventListener("pointerenter", () => moveDdPill(list, pillEl, btn));
+          btn.addEventListener("click", () => {
+            sel.selectedIndex = idx;
+            sel.dispatchEvent(new Event("input", { bubbles: true }));
+            sel.dispatchEvent(new Event("change", { bubbles: true }));
+            ctx.syncLabel();
+            closeDropdown();
+          });
+          list.appendChild(btn);
+          if (idx === sel.selectedIndex) selectedOptEl = btn;
+          return btn;
+        });
+
+        menuEl.appendChild(list);
+        ctx.list = list;
+        ctx.pill = pillEl;
+        ctx.optBtns = optBtns;
+        ctx.activeIdx = Math.max(0, sel.selectedIndex);
+        ctx.wrap.classList.add("open");
+        ctx.trigger.setAttribute("aria-expanded", "true");
+        positionMenu();
+        requestAnimationFrame(() => {
+          menuEl.classList.add("open");
+          const target = selectedOptEl || optBtns[0];
+          if (target) {
+            moveDdPill(list, pillEl, target);
+            if (target.scrollIntoView) target.scrollIntoView({ block: "nearest" });
+          }
+        });
+      }
+
+      function enhanceSelect(sel) {
+        if (!sel || sel.dataset.qikDd === "1") return;
+        sel.dataset.qikDd = "1";
+        const wrap = document.createElement("div");
+        wrap.className = "qik-dd";
+        sel.parentNode.insertBefore(wrap, sel);
+        wrap.appendChild(sel);
+        sel.classList.add("qik-dd-native");
+        sel.setAttribute("tabindex", "-1");
+
+        const trigger = document.createElement("button");
+        trigger.type = "button";
+        trigger.className = "qik-dd-trigger";
+        trigger.setAttribute("aria-haspopup", "listbox");
+        trigger.setAttribute("aria-expanded", "false");
+        if (sel.getAttribute("aria-label")) trigger.setAttribute("aria-label", sel.getAttribute("aria-label"));
+        trigger.innerHTML = `<span class="qik-dd-label"></span><svg class="qik-dd-caret" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8l4 4 4-4"/></svg>`;
+        wrap.appendChild(trigger);
+
+        const labelEl = trigger.querySelector(".qik-dd-label");
+        const syncLabel = () => {
+          const cur = sel.options[sel.selectedIndex];
+          labelEl.textContent = cur ? cur.textContent : "";
+        };
+        const ctx = { select: sel, wrap, trigger, syncLabel };
+        syncLabel();
+
+        trigger.addEventListener("click", (e) => { e.stopPropagation(); openDropdown(ctx); });
+        trigger.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+            e.preventDefault();
+            if (openMenuCtx !== ctx) { openDropdown(ctx); return; }
+            const dir = e.key === "ArrowDown" ? 1 : -1;
+            const next = Math.max(0, Math.min(ctx.optBtns.length - 1, ctx.activeIdx + dir));
+            ctx.activeIdx = next;
+            const btn = ctx.optBtns[next];
+            if (btn) {
+              moveDdPill(ctx.list, ctx.pill, btn);
+              btn.scrollIntoView({ block: "nearest" });
+            }
+          } else if ((e.key === "Enter" || e.key === " ") && openMenuCtx === ctx) {
+            e.preventDefault();
+            ctx.optBtns[ctx.activeIdx]?.click();
+          } else if (e.key === "Escape" && openMenuCtx === ctx) {
+            closeDropdown();
+          }
+        });
+        sel.addEventListener("change", syncLabel);
+        sel.addEventListener("input", syncLabel);
+        const mo = new MutationObserver(syncLabel);
+        mo.observe(sel, { childList: true, subtree: true, characterData: true });
+      }
+
+      document.querySelectorAll("select").forEach(enhanceSelect);
+      document.addEventListener("click", (e) => {
+        if (openMenuCtx && !menuEl.contains(e.target) && !openMenuCtx.wrap.contains(e.target)) closeDropdown();
+      });
+      window.addEventListener("scroll", (e) => {
+        if (openMenuCtx && !menuEl.contains(e.target)) positionMenu();
+      }, true);
+      window.addEventListener("resize", () => {
+        if (openMenuCtx) positionMenu();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && openMenuCtx) closeDropdown();
+      });
+
+      setTimeout(() => { moveSlidingPill(); syncSkipLink(); }, 60);
+
+      // #10: Gentle mobile swipe left/right between tabs
+      const tabOrder = Array.from(document.querySelectorAll(".topbar .tab-btn")).map((b) => b.dataset.view).filter(Boolean);
+      let touchStartX = 0, touchStartY = 0, touchBlocked = false;
+      document.addEventListener("touchstart", (e) => {
+        if (window.innerWidth > 640 || e.touches.length !== 1) { touchBlocked = true; return; }
+        const t = e.target;
+        touchBlocked = Boolean(t.closest("input, select, textarea, .breakdown-table-wrap, .rich-chart-wrap, .mode-tabs, .calc-keys, .preset-pills"));
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+      document.addEventListener("touchend", (e) => {
+        if (touchBlocked || !e.changedTouches.length || window.innerWidth > 640) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) < 72 || Math.abs(dy) > 48 || Math.abs(dx) < Math.abs(dy) * 1.8) return;
+        const curIdx = tabOrder.indexOf(activeView);
+        if (curIdx === -1) return;
+        const nextIdx = dx < 0 ? curIdx + 1 : curIdx - 1;
+        if (nextIdx >= 0 && nextIdx < tabOrder.length) {
+          const targetBtn = document.querySelector(`.tab-btn[data-view="${tabOrder[nextIdx]}"]`);
+          if (targetBtn) targetBtn.click();
+        }
+      }, { passive: true });
+    }
+
+
+    function initUiPolish30() {
+      // #14: Floating Back to Top button
+      const topBtn = document.getElementById("backToTopBtn");
+      if (topBtn) {
+        const syncTopBtn = () => {
+          const show = window.scrollY > 320;
+          topBtn.classList.toggle("show", show);
+        };
+        window.addEventListener("scroll", syncTopBtn, { passive: true });
+        topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+        syncTopBtn();
+      }
+
+      // #4: Currency / percent prefix & suffix marks inside banking inputs
+      const affixSpecs = [
+        { id: "casaInitial", curEl: "casaCurrency" },
+        { id: "casaMonthly", curEl: "casaCurrency" },
+        { id: "casaGoal", curEl: "casaCurrency" },
+        { id: "casaRate", suf: "%" },
+        { id: "termPrincipal", curEl: "termCurrency" },
+        { id: "termManualAdd", curEl: "termCurrency" },
+        { id: "termRate", suf: "%" },
+        { id: "ccBalance", curEl: "ccCurrency" },
+        { id: "ccNetIncome", curEl: "ccCurrency" },
+        { id: "ccPaymentNum", curEl: "ccCurrency" },
+        { id: "ccApr", suf: "%" },
+        { id: "ccMinPct", suf: "%" },
+        { id: "loanAmount", curEl: "loanCurrency" },
+        { id: "loanNetIncome", curEl: "loanCurrency" },
+        { id: "loanPaymentNum", curEl: "loanCurrency" },
+        { id: "loanExtraPay", curEl: "loanCurrency" },
+        { id: "loanApr", suf: "%" },
+      ];
+      const symFor = (cur) => (CURRENCY_MAP[cur] && CURRENCY_MAP[cur].symbol) || "$";
+      affixSpecs.forEach((sp) => {
+        const inp = document.getElementById(sp.id);
+        if (!inp || inp.parentElement.classList.contains("qik-affix-wrap")) return;
+        const wrap = document.createElement("div");
+        wrap.className = "qik-affix-wrap" + (sp.curEl ? " has-prefix" : "") + (sp.suf ? " has-suffix" : "");
+        inp.parentNode.insertBefore(wrap, inp);
+        if (sp.curEl) {
+          const pre = document.createElement("span");
+          pre.className = "qik-affix-pre";
+          const sel = document.getElementById(sp.curEl);
+          const syncPre = () => { pre.textContent = symFor(sel ? sel.value : "USD"); };
+          syncPre();
+          sel?.addEventListener("change", syncPre);
+          sel?.addEventListener("input", syncPre);
+          wrap.appendChild(pre);
+        }
+        wrap.appendChild(inp);
+        if (sp.suf) {
+          const suf = document.createElement("span");
+          suf.className = "qik-affix-suf";
+          suf.textContent = sp.suf;
+          wrap.appendChild(suf);
+        }
+      });
+
+      // #5: Smooth hero number pulse whenever hero text updates
+      document.querySelectorAll(".net-hero-amount").forEach((el) => {
+        let lastText = el.textContent;
+        const mo = new MutationObserver(() => {
+          if (el.textContent === lastText) return;
+          lastText = el.textContent;
+          el.classList.remove("hero-pulse");
+          void el.offsetWidth;
+          el.classList.add("hero-pulse");
+        });
+        mo.observe(el, { childList: true, characterData: true, subtree: true });
+      });
+
+      // #22: Floating live value bubble above range sliders while dragging
+      const attachSliderBubble = (sliderId, valueId) => {
+        const slider = document.getElementById(sliderId);
+        const valEl = document.getElementById(valueId);
+        if (!slider || !valEl || slider.parentElement.classList.contains("slider-bubble-wrap")) return;
+        const wrap = document.createElement("div");
+        wrap.className = "slider-bubble-wrap";
+        slider.parentNode.insertBefore(wrap, slider);
+        wrap.appendChild(slider);
+        const bubble = document.createElement("span");
+        bubble.className = "slider-live-bubble";
+        wrap.appendChild(bubble);
+
+        const updateBubble = () => {
+          const min = parseFloat(slider.min) || 0;
+          const max = parseFloat(slider.max) || 100;
+          const val = parseFloat(slider.value) || 0;
+          const pct = max > min ? (val - min) / (max - min) : 0;
+          bubble.style.left = `calc(${pct * 100}% + ${9 - pct * 18}px)`;
+          bubble.textContent = valEl.textContent || `${val.toFixed(0)}%`;
+        };
+        const show = () => { updateBubble(); bubble.classList.add("show"); };
+        const hide = () => bubble.classList.remove("show");
+        slider.addEventListener("pointerdown", show);
+        slider.addEventListener("touchstart", show, { passive: true });
+        slider.addEventListener("input", show);
+        slider.addEventListener("pointerup", hide);
+        slider.addEventListener("touchend", hide, { passive: true });
+        slider.addEventListener("blur", hide);
+        window.addEventListener("pointerup", hide);
+      };
+      attachSliderBubble("ccPaymentSlider", "ccPaymentBigValue");
+      attachSliderBubble("loanPaymentSlider", "loanPaymentBigValue");
     }
 
     /* ================= BOOTSTRAP ================= */
@@ -5076,7 +6526,7 @@ function solveLoanTermFromPayment(payment) {
         ["otActions", initOtActions], ["attendance", initAttendance],
         ["otRender", () => { renderOtRows(); renderAttendance(); renderOtHistory(); }],
         ["stdCalc", initStdCalculator], ["casa", initCasa], ["term", initTerm],
-        ["cc", initCC], ["loan", initLoan], ["dateHours", initDateHours], ["fxPill", initFxQuickPill], ["v5", initV5Enhancements],
+        ["cc", initCC], ["loan", initLoan], ["dateHours", initDateHours], ["fxPill", initFxQuickPill], ["v5", initV5Enhancements], ["polish", initExperiencePolish], ["ui30", initUiPolish30],
       ];
       for (const [name, fn] of steps) {
         try { fn(); }
