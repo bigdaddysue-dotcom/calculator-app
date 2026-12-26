@@ -1,10 +1,11 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230ea5e9'/%3E%3Cstop offset='100%25' stop-color='%230284c7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-size='26' font-weight='800' fill='%23fff'%3EPC%3C/text%3E%3C/svg%3E" />
-  <title>PayCalc — Salary, Calculator, CASA, Term Deposit, Credit Card &amp; Loan</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230ea5e9'/%3E%3Cstop offset='100%25' stop-color='%230284c7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-size='26' font-weight='800' fill='%23fff'%3EQC%3C/text%3E%3C/svg%3E" />
+  <title>Qikcalculator — Salary, Calculator, CASA, Term Deposit, Credit Card &amp; Loan</title>
   <script>
     (function () {
       try {
@@ -1244,15 +1245,139 @@
     }
     [data-surface="solid"] body { background-image: none !important; }
 
+
+    /* ================= TOPBAR EDGE DARK MODE ================= */
+    .topbar {
+      display: flex; flex-wrap: nowrap; align-items: center;
+      justify-content: space-between; gap: 12px; margin-bottom: 20px;
+    }
+    .brand { flex-shrink: 0; }
+    .controls { flex: 1 1 auto; min-width: 0; justify-content: center; }
+    .theme-edge-btn {
+      width: 40px; height: 40px; padding: 0;
+      display: grid; place-items: center;
+      border-radius: 12px; margin-left: auto; flex-shrink: 0;
+    }
+    @media (max-width: 640px) {
+      .topbar { flex-wrap: nowrap; gap: 8px; }
+      .brand h1 { font-size: 1.08rem; }
+      .controls { flex: 0 0 auto; width: 0; overflow: visible; }
+      .theme-edge-btn { width: 38px; height: 38px; }
+    }
+
+
+    /* ================= FIXED TOP TITLE BAR ================= */
+    body { padding-top: 76px; }
+    .topbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 70;
+      height: 58px; margin: 0; padding: 0 18px;
+      display: flex; flex-wrap: nowrap; align-items: center;
+      justify-content: space-between; gap: 14px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border-bottom: 1px solid var(--glass-border-subtle);
+      box-shadow: 0 8px 24px -16px rgba(15, 23, 42, 0.25), inset 0 -1px 0 rgba(255, 255, 255, 0.25);
+    }
+    .brand h1 {
+      font-size: 1.24rem; font-weight: 800; letter-spacing: -0.03em;
+      color: var(--primary);
+    }
+    .topbar .mode-tabs {
+      background: transparent; border: none; box-shadow: none;
+      backdrop-filter: none; -webkit-backdrop-filter: none; padding: 0;
+    }
+    .theme-edge-btn {
+      position: fixed; top: 9px; right: 14px; z-index: 80;
+      width: 40px; height: 40px; padding: 0;
+      display: grid; place-items: center; border-radius: 12px;
+      margin: 0;
+    }
+    @media (min-width: 781px) {
+      .ot-grid > div:last-child,
+      .bank-grid > div:last-child {
+        top: 74px;
+        max-height: calc(100vh - 94px);
+      }
+    }
+    @media (max-width: 640px) {
+      body { padding-top: 68px; }
+      .topbar { height: 52px; padding: 0 14px; }
+      .brand h1 { font-size: 1.12rem; }
+      .theme-edge-btn { top: 7px; right: 10px; width: 38px; height: 38px; }
+      .controls .mode-tabs {
+        background: var(--glass-bg);
+        border: 1px solid var(--glass-border-subtle);
+        box-shadow: var(--glass-highlight), 0 -4px 26px rgba(15, 23, 42, 0.18);
+        backdrop-filter: blur(24px) saturate(180%);
+        -webkit-backdrop-filter: blur(24px) saturate(180%);
+        padding: 5px;
+      }
+    }
+    .controls { padding-right: 48px; }
+    @media (max-width: 640px) { .controls { padding-right: 0; } }
+
+
+    /* ================= REDESIGNED INTERACTIVE CHARTS ================= */
+    .chart-card-box {
+      position: relative; padding: 14px; border-radius: 14px;
+    }
+    .chart-card-head {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 8px; flex-wrap: wrap; margin-bottom: 10px;
+    }
+    .chart-legend-inline {
+      display: inline-flex; align-items: center;
+      font-size: 0.68rem; font-weight: 500; color: var(--text-muted);
+    }
+    .rich-chart-wrap {
+      position: relative; width: 100%; height: 176px;
+      user-select: none; touch-action: pan-y;
+    }
+    .rich-chart-wrap svg {
+      width: 100%; height: 100%; display: block; overflow: visible;
+    }
+    .chart-grid-line {
+      stroke: var(--border); stroke-width: 1; stroke-dasharray: 3 3; opacity: 0.7;
+    }
+    .chart-axis-text {
+      fill: var(--text-muted); font-size: 9.5px; font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .chart-bar-hit {
+      fill: transparent; cursor: crosshair;
+    }
+    .chart-bar-p, .chart-bar-i {
+      transition: opacity 0.14s ease, filter 0.14s ease;
+    }
+    .chart-bar-group:hover .chart-bar-p,
+    .chart-bar-group:hover .chart-bar-i {
+      filter: brightness(1.08);
+    }
+    .chart-tooltip {
+      position: absolute; pointer-events: none; z-index: 25;
+      min-width: 138px; padding: 8px 10px; border-radius: 10px;
+      background: rgba(15, 23, 42, 0.9); color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      font-size: 0.7rem; line-height: 1.45;
+      transform: translate(-50%, -100%);
+      opacity: 0; transition: opacity 0.12s ease;
+    }
+    .chart-tooltip.show { opacity: 1; }
+    .chart-tooltip strong { display: block; font-size: 0.72rem; margin-bottom: 2px; color: #7dd3fc; }
+    .chart-tooltip-row { display: flex; justify-content: space-between; gap: 10px; font-variant-numeric: tabular-nums; }
+    .chart-crosshair { stroke: var(--primary); stroke-width: 1.2; stroke-dasharray: 3 3; opacity: 0.75; }
+
   </style>
 </head>
 <body>
   <div class="app-shell">
     <header class="topbar">
       <div class="brand">
-        <div class="brand-badge">PC</div>
         <div>
-          <h1>PayCalc</h1>
+          <h1>Qikcalculator</h1>
         </div>
       </div>
       <div class="controls">
@@ -1265,19 +1390,9 @@
           <button type="button" class="tab-btn" data-view="loan-view" role="tab" aria-selected="false" aria-controls="loan-view"><svg class="tab-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><span>Loan</span></button>
           <button type="button" class="tab-btn" data-view="date-view" role="tab" aria-selected="false" aria-controls="date-view"><svg class="tab-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span>Date &amp; Hours</span></button>
         </div>
-        <div class="fx-pill-wrap">
-          <button type="button" class="icon-btn fx-pill" id="fxQuickBtn" aria-label="Edit USD to KHR exchange rate">USD = 4,000 ៛</button>
-          <div class="fx-popover" id="fxPopover" hidden>
-            <label for="fxQuickInput">Exchange Rate (៛ per 1 USD)</label>
-            <div class="fx-pop-row">
-              <input type="number" id="fxQuickInput" min="100" max="10000" step="10" value="4000" inputmode="decimal" />
-              <button type="button" class="btn btn-primary" id="fxQuickApply">Apply</button>
-            </div>
-          </div>
         </div>
-        <button type="button" class="icon-btn" id="contrastToggle" aria-label="Toggle glass or solid high-contrast mode" title="Glass / Solid mode">◐</button>
-        <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
       </div>
+      <button type="button" class="icon-btn theme-edge-btn" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button>
     </header>
 
     <main id="ot-view" class="view active" role="tabpanel">
@@ -1364,7 +1479,7 @@
             <div class="schedule-panel">
               <div class="subsection-heading"><strong>Work schedule</strong><span>Used to calculate your hourly rate</span></div>
               <div class="schedule-fields">
-                <div class="field"><label for="workDays">Working days / month</label><div class="input-with-unit"><input type="number" id="workDays" min="1" max="31" step="0.5" value="26" inputmode="decimal" /><span>days</span></div></div>
+                <div class="field"><label for="workDays">Working days / month</label><div class="input-with-unit"><input type="number" id="workDays" min="1" max="31" step="0.5" value="22" inputmode="decimal" /><span>days</span></div></div>
                 <div class="field"><label for="hoursPerDay">Standard hours / day</label><div class="input-with-unit"><input type="number" id="hoursPerDay" min="1" max="24" step="0.5" value="8" inputmode="decimal" /><span>hours</span></div></div>
               </div>
               <div class="field" style="margin-top:10px;">
@@ -1377,17 +1492,29 @@
             </div>
 
             <details class="collapse-section salary-adjustments">
-              <summary><span class="summary-icon">＋</span> Allowances &amp; deductions <span class="optional-tag">Optional</span></summary>
+              <summary><span class="summary-icon">−</span> Unpaid absence days <span class="optional-tag">Optional</span></summary>
               <div class="collapse-section-body form-grid">
                 <div class="field full">
                   <label for="unpaidAbsenceDays">Unpaid absence days <span class="info-tip" tabindex="0" data-tip="Prorates base pay only. Do not enter paid leave, sick leave, or holidays here.">i</span></label>
                   <input type="number" id="unpaidAbsenceDays" min="0" max="31" step="0.5" value="0" inputmode="decimal" />
                   <small>Only enter unpaid days. Paid leave, sick leave, and holidays do not reduce base pay.</small>
                 </div>
+              </div>
+            </details>
+
+            <details class="collapse-section salary-adjustments">
+              <summary><span class="summary-icon">＋</span> Bonus / allowance <span class="optional-tag">Optional</span></summary>
+              <div class="collapse-section-body form-grid">
                 <div class="field full">
                   <label for="allowanceInput">Bonus / allowance</label>
                   <input type="number" id="allowanceInput" min="0" step="any" placeholder="0" value="0" inputmode="decimal" />
                 </div>
+              </div>
+            </details>
+
+            <details class="collapse-section salary-adjustments">
+              <summary><span class="summary-icon">%</span> Tax &amp; NSSF deductions <span class="optional-tag">Optional</span></summary>
+              <div class="collapse-section-body form-grid">
                 <div class="field full">
                   <label for="taxMode">Tax calculation mode</label>
                   <select id="taxMode">
@@ -1431,9 +1558,16 @@
           </section>
 
           <section class="card">
-            <h2 class="card-title"><span>2. Overtime Hours &amp; Rate Multipliers</span><button type="button" class="btn" id="addTierBtn">+ Add Tier</button></h2>
-            <div class="ot-row-head"><span>OT Category</span><span>Hours</span><span>Rate (%)</span><span style="text-align:right;">Pay</span><span></span></div>
-            <div class="ot-list" id="otList"></div>
+            <details class="collapse-section" style="margin:0;">
+              <summary><span class="summary-icon">⏱</span> 2. Overtime Hours &amp; Rate Multipliers <span class="optional-tag">Click to show</span></summary>
+              <div class="collapse-section-body">
+                <div style="display:flex;justify-content:flex-end;margin-bottom:10px;">
+                  <button type="button" class="btn" id="addTierBtn">+ Add Tier</button>
+                </div>
+                <div class="ot-row-head"><span>OT Category</span><span>Hours</span><span>Rate (%)</span><span style="text-align:right;">Pay</span><span></span></div>
+                <div class="ot-list" id="otList"></div>
+              </div>
+            </details>
             <div class="btn-row">
               <button type="button" class="btn" id="copySalarySummaryBtn">Copy Summary</button>
               <button type="button" class="btn" id="printPayslipBtn">Print Payslip</button>
@@ -1451,7 +1585,6 @@
             <div class="net-hero">
               <div class="hero-top-row"><div class="net-hero-label">Estimate Net Salary</div><button type="button" class="hero-copy-btn" id="copyNetHeroBtn" aria-label="Copy net salary" title="Copy">Copy</button></div>
               <div class="net-hero-amount" id="kpiNetHero">$1,000.00</div>
-              <div class="net-hero-alt" id="kpiNetHeroAlt">≈ 4,000,000 ៛</div>
               <div class="hero-pills">
                 <span class="hero-pill" id="heroPeriodPill">December 2026</span>
                 <span class="hero-pill" id="heroDeductPill">No deductions</span>
@@ -1673,9 +1806,15 @@
               </div>
               <div class="composition-bar" style="display:none;"><div class="composition-base" id="casaCompPrincipal"></div><div class="composition-ot" id="casaCompInterest"></div></div>
             </div>
-            <div class="sparkline-container">
-              <div class="sparkline-label">Balance Growth</div>
-              <div id="casaSparkline" class="sparkline-svg-wrap"></div>
+            <div class="sparkline-container chart-card-box">
+              <div class="sparkline-label chart-card-head">
+                <span>Balance Growth</span>
+                <span class="chart-legend-inline">
+                  <i class="legend-dot" style="background:#0284c7"></i>Deposits
+                  <i class="legend-dot" style="background:#14b8a6;margin-left:8px;"></i>Interest
+                </span>
+              </div>
+              <div id="casaSparkline" class="rich-chart-wrap"></div>
             </div>
             <details class="breakdown-details">
               <summary>Monthly Breakdown</summary>
@@ -2048,15 +2187,15 @@
               <div class="composition-bar" style="display:none;"><div class="composition-base" id="loanCompPrincipal"></div><div class="composition-ot" id="loanCompInterest"></div></div>
             </div>
 
-            <div class="sparkline-container">
-              <div class="sparkline-label" style="display:flex;justify-content:space-between;align-items:center;">
+            <div class="sparkline-container chart-card-box">
+              <div class="sparkline-label chart-card-head">
                 <span>Balance vs. Cumulative Interest</span>
-                <span style="font-size:0.66rem;font-weight:500;">
-                  <i class="legend-dot" style="background:#3b82f6"></i>Balance
+                <span class="chart-legend-inline">
+                  <i class="legend-dot" style="background:#0284c7"></i>Balance
                   <i class="legend-dot" style="background:#f59e0b;margin-left:8px;"></i>Interest
                 </span>
               </div>
-              <div id="loanCurveWrap" class="curve-svg-wrap"></div>
+              <div id="loanCurveWrap" class="rich-chart-wrap"></div>
             </div>
             <div class="breakdown-section">
               <div class="breakdown-section-title"><span>Amortization Schedule</span></div>
@@ -2740,14 +2879,14 @@
 
     function syncWorkingDaysOnLoad() {
       if (workDaysCustomized) return;
-      const wd = getWorkingDaysInMonth(payPeriodEl.value);
-      if (wd != null && wd > 0) { workDaysEl.value = wd; saveDraft(); }
+      workDaysEl.value = "22";
+      saveDraft();
     }
 
     function handlePayPeriodChange() {
       saveEmployeeProfile();
-      const wd = getWorkingDaysInMonth(payPeriodEl.value);
-      if (wd != null && wd > 0) { workDaysEl.value = wd; saveDraft(); recalculateOt(); }
+      if (!workDaysCustomized) { workDaysEl.value = "22"; saveDraft(); }
+      recalculateOt();
       renderAttendance();
     }
 
@@ -2909,7 +3048,7 @@
       const currency = currencyEl.value;
       const basis = payBasisEl.value;
       const salary = numVal(salaryInputEl);
-      const workDays = Math.max(0.5, numVal(workDaysEl) || 26);
+      const workDays = Math.max(0.5, numVal(workDaysEl) || 22);
       const hoursPerDay = Math.max(0.5, numVal(hoursPerDayEl) || 8);
       const unpaidAbsenceDays = Math.min(workDays, numVal(unpaidAbsenceDaysEl));
       const payableDays = Math.max(0, workDays - unpaidAbsenceDays);
@@ -3057,22 +3196,6 @@
       document.getElementById("compositionBase").style.width = `${basePct}%`;
       document.getElementById("compositionOt").style.width = `${otPct}%`;
       document.getElementById("compositionOther").style.width = `${allowancePct}%`;
-
-      // Update hero dual-currency ≈ KHR & micro-pills
-      const altEl = document.getElementById("kpiNetHeroAlt");
-      if (altEl) {
-        if (state.currency === "USD") {
-          const khrEq = state.netPay * state.fx;
-          altEl.textContent = `≈ ${formatMoney(khrEq, "KHR")}`;
-          altEl.hidden = false;
-        } else if (state.currency === "KHR") {
-          const usdEq = state.netPay / state.fx;
-          altEl.textContent = `≈ ${formatMoney(usdEq, "USD")}`;
-          altEl.hidden = false;
-        } else {
-          altEl.hidden = true;
-        }
-      }
       const periodPillEl = document.getElementById("heroPeriodPill");
       if (periodPillEl) periodPillEl.textContent = periodDisplayEl?.textContent || payPeriodEl.value || "Current month";
       const deductPillEl = document.getElementById("heroDeductPill");
@@ -3297,7 +3420,7 @@
         const hasOt = otTiers.some((t) => (Number(t.hours) || 0) > 0);
         if (hasOt && !confirmAction("Reset the OT calculator? Current hours and salary fields will be cleared.")) return;
         currencyEl.value = "USD"; payBasisEl.value = "monthly";
-        salaryInputEl.value = "1000"; workDaysEl.value = "26";
+        salaryInputEl.value = "1000"; workDaysEl.value = "22";
         hoursPerDayEl.value = "8"; paySplitModeEl.value = "single"; unpaidAbsenceDaysEl.value = "0";
         allowanceInputEl.value = "0"; taxModeEl.value = "manual"; taxRateEl.value = "0";
         khResidencyEl.value = "resident"; khDependentsEl.value = "0";
@@ -3386,14 +3509,14 @@
       ];
       const tableRows = rows.map(([label, value]) =>
         `<tr><td>${escapeHtml(label)}</td><td style="text-align:right">${escapeHtml(value)}</td></tr>`).join("");
-      return `<!doctype html><html><head><meta charset="utf-8"><title>PayCalc Payslip</title><style>
+      return `<!doctype html><html><head><meta charset="utf-8"><title>Qikcalculator Payslip</title><style>
         body{font:15px Arial;max-width:760px;margin:40px auto;color:#172033;padding:0 20px}
         h1{margin-bottom:4px}p{color:#667085}.meta{margin:22px 0;line-height:1.8}
         .identity{padding:14px;background:#f3f6fa;border-radius:8px;margin-top:20px}
         table{width:100%;border-collapse:collapse}td{padding:12px;border-bottom:1px solid #ddd}
         tr:last-child{font-weight:bold;font-size:1.1em}.foot{margin-top:28px;font-size:12px;color:#667085}
       </style></head><body>
-        <h1>${escapeHtml(companyNameEl.value || "PayCalc")}</h1>
+        <h1>${escapeHtml(companyNameEl.value || "Qikcalculator")}</h1>
         <p>Salary statement / payslip</p>
         <div class="identity">
           <strong>Employee:</strong> ${escapeHtml(employeeNameEl.value || "Not specified")}<br>
@@ -3669,36 +3792,148 @@
         effectiveApr, rows,
       };
     }
-    function renderCasaSparkline(rows) {
+    /* ================= REDESIGNED CHART HELPERS ================= */
+    function formatCompactAxis(val, cur) {
+      const safe = Math.abs(val);
+      const sym = (CURRENCY_MAP[cur] || CURRENCY_MAP.USD).symbol;
+      let s = "";
+      if (safe >= 1_000_000_000) s = (val / 1_000_000_000).toFixed(1) + "B";
+      else if (safe >= 1_000_000) s = (val / 1_000_000).toFixed(1) + "M";
+      else if (safe >= 1_000) s = (val / 1_000).toFixed(safe >= 10_000 ? 0 : 1) + "k";
+      else s = String(Math.round(val));
+      return cur === "KHR" ? `${s} ${sym}` : `${sym}${s}`;
+    }
+    function smoothBezierPath(pts) {
+      if (!pts.length) return "";
+      if (pts.length === 1) return `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+      let d = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+      for (let i = 0; i < pts.length - 1; i++) {
+        const p0 = pts[Math.max(0, i - 1)];
+        const p1 = pts[i];
+        const p2 = pts[i + 1];
+        const p3 = pts[Math.min(pts.length - 1, i + 2)];
+        const c1x = p1.x + (p2.x - p0.x) / 6;
+        const c1y = p1.y + (p2.y - p0.y) / 6;
+        const c2x = p2.x - (p3.x - p1.x) / 6;
+        const c2y = p2.y - (p3.y - p1.y) / 6;
+        d += ` C ${c1x.toFixed(1)} ${c1y.toFixed(1)}, ${c2x.toFixed(1)} ${c2y.toFixed(1)}, ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
+      }
+      return d;
+    }
+
+    function renderCasaSparkline(rows, state) {
       const container = document.getElementById("casaSparkline");
       if (!container) return;
-      if (!rows || rows.length < 2) {
-        container.innerHTML = '<div style="font-size:0.72rem;color:var(--text-muted);padding:12px 0;">Not enough data to plot</div>';
+      if (!rows || rows.length < 1) {
+        container.innerHTML = '<div style="font-size:0.74rem;color:var(--text-muted);padding:64px 0;text-align:center;">Enter deposit details to view chart</div>';
         return;
       }
-      const MAX = 60;
-      let points = rows;
-      if (points.length > MAX) {
-        const sampled = [];
-        const step = (points.length - 1) / (MAX - 1);
-        for (let i = 0; i < MAX; i++) sampled.push(points[Math.round(i * step)]);
-        points = sampled;
+      const cur = (state && state.currency) || casaCurrencyEl.value || "USD";
+      const initial = (state && state.initial) || 0;
+      const whtFactor = 1 - (((state && state.whtRate) || 0) / 100);
+
+      // Build cumulative stacked series (Deposits vs. Net Interest)
+      let cumDep = initial;
+      let cumInt = 0;
+      let full = rows.map((r) => {
+        cumDep += r.deposit;
+        cumInt += r.interest * whtFactor;
+        return { month: r.month, dep: cumDep, intr: cumInt, bal: cumDep + cumInt };
+      });
+
+      // Downsample cleanly to max 24 crisp bars for readability
+      const MAX_BARS = 24;
+      let pts = full;
+      if (pts.length > MAX_BARS) {
+        const samp = [];
+        for (let i = 0; i < MAX_BARS; i++) {
+          const idx = Math.round((i / (MAX_BARS - 1)) * (full.length - 1));
+          samp.push(full[idx]);
+        }
+        pts = samp;
       }
-      const values = points.map((r) => r.balance);
-      const minV = Math.min(...values);
-      const maxV = Math.max(...values);
-      const range = maxV - minV || 1;
-      const W = 100, H = 40, PAD = 2;
-      const coords = values.map((v, i) => {
-        const x = PAD + (i / (values.length - 1)) * (W - 2 * PAD);
-        const y = H - PAD - ((v - minV) / range) * (H - 2 * PAD);
-        return `${x.toFixed(2)},${y.toFixed(2)}`;
-      }).join(" ");
+
+      const W = 380, H = 164;
+      const PAD_L = 48, PAD_R = 10, PAD_T = 14, PAD_B = 24;
+      const plotW = W - PAD_L - PAD_R;
+      const plotH = H - PAD_T - PAD_B;
+      const maxY = Math.max(...pts.map((p) => p.bal), 1) * 1.08;
+
+      const gridLines = [0, 0.5, 1].map((t) => {
+        const y = PAD_T + plotH * (1 - t);
+        const val = maxY * t;
+        return `<line class="chart-grid-line" x1="${PAD_L}" y1="${y.toFixed(1)}" x2="${W - PAD_R}" y2="${y.toFixed(1)}" />
+                <text class="chart-axis-text" x="${PAD_L - 6}" y="${(y + 3).toFixed(1)}" text-anchor="end">${escapeHtml(formatCompactAxis(val, cur))}</text>`;
+      }).join("");
+
+      const slotW = plotW / pts.length;
+      const barW = Math.max(4, Math.min(22, slotW * 0.68));
+      const bars = pts.map((p, i) => {
+        const cx = PAD_L + i * slotW + slotW / 2;
+        const x = cx - barW / 2;
+        const hDep = Math.max(0, (p.dep / maxY) * plotH);
+        const hInt = Math.max(0, (p.intr / maxY) * plotH);
+        const yDep = PAD_T + plotH - hDep;
+        const yInt = yDep - hInt;
+        const showLabel = i === 0 || i === pts.length - 1 || i === Math.floor(pts.length / 2);
+        const xLbl = showLabel
+          ? `<text class="chart-axis-text" x="${cx.toFixed(1)}" y="${H - 6}" text-anchor="middle">M${p.month}</text>`
+          : "";
+        return `<g class="chart-bar-group" data-idx="${i}">
+          <rect class="chart-bar-p" x="${x.toFixed(1)}" y="${yDep.toFixed(1)}" width="${barW.toFixed(1)}" height="${hDep.toFixed(1)}" rx="2.5" fill="url(#casaGradDep)" />
+          ${hInt > 0.4 ? `<rect class="chart-bar-i" x="${x.toFixed(1)}" y="${yInt.toFixed(1)}" width="${barW.toFixed(1)}" height="${hInt.toFixed(1)}" rx="2.5" fill="url(#casaGradInt)" />` : ""}
+          <rect class="chart-bar-hit" x="${(PAD_L + i * slotW).toFixed(1)}" y="${PAD_T}" width="${slotW.toFixed(1)}" height="${plotH}" />
+          ${xLbl}
+        </g>`;
+      }).join("");
+
+      // Smooth trend overlay curve on top of bars
+      const curvePts = pts.map((p, i) => ({
+        x: PAD_L + i * slotW + slotW / 2,
+        y: PAD_T + plotH - (p.bal / maxY) * plotH,
+      }));
+      const trendPath = smoothBezierPath(curvePts);
+
       container.innerHTML = `
-        <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Balance growth trend">
-          <polyline fill="none" stroke="var(--primary)" stroke-width="1.5"
-            stroke-linecap="round" stroke-linejoin="round" points="${coords}" />
-        </svg>`;
+        <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="CASA balance growth stacked bar chart">
+          <defs>
+            <linearGradient id="casaGradDep" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#38bdf8" />
+              <stop offset="100%" stop-color="#0284c7" />
+            </linearGradient>
+            <linearGradient id="casaGradInt" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#2dd4bf" />
+              <stop offset="100%" stop-color="#0d9488" />
+            </linearGradient>
+          </defs>
+          ${gridLines}
+          ${bars}
+          <path d="${trendPath}" fill="none" stroke="rgba(2, 132, 199, 0.55)" stroke-width="1.6" stroke-linecap="round" pointer-events="none" />
+        </svg>
+        <div class="chart-tooltip" id="casaChartTip"></div>`;
+
+      const tip = document.getElementById("casaChartTip");
+      const svg = container.querySelector("svg");
+      if (!tip || !svg) return;
+      const showTip = (idx) => {
+        const p = pts[idx];
+        if (!p) return;
+        const pctLeft = ((PAD_L + idx * slotW + slotW / 2) / W) * 100;
+        const pctTop = Math.max(18, ((PAD_T + plotH - (p.bal / maxY) * plotH) / H) * 100);
+        tip.style.left = `${Math.min(82, Math.max(18, pctLeft))}%`;
+        tip.style.top = `${pctTop}%`;
+        tip.innerHTML = `<strong>Month ${p.month}</strong>
+          <div class="chart-tooltip-row"><span>Deposits</span><span>${escapeHtml(formatMoney(p.dep, cur))}</span></div>
+          <div class="chart-tooltip-row"><span>Net Int.</span><span>${escapeHtml(formatMoney(p.intr, cur))}</span></div>
+          <div class="chart-tooltip-row" style="border-top:1px solid rgba(255,255,255,0.16);margin-top:2px;padding-top:2px;"><span>Balance</span><span>${escapeHtml(formatMoney(p.bal, cur))}</span></div>`;
+        tip.classList.add("show");
+      };
+      container.querySelectorAll(".chart-bar-group").forEach((g) => {
+        const idx = Number(g.dataset.idx);
+        g.addEventListener("pointerenter", () => showTip(idx));
+        g.addEventListener("click", () => showTip(idx));
+      });
+      container.addEventListener("pointerleave", () => tip.classList.remove("show"));
     }
     function recalcCasa() {
       const s = computeCasaState();
@@ -3727,7 +3962,7 @@
       document.getElementById("casaDonutPVal").textContent = formatMoney(s.totalDeposits, s.currency);
       document.getElementById("casaDonutIVal").textContent = formatMoney(s.netInterest, s.currency);
       document.getElementById("casaDonutTVal").textContent = formatMoney(s.whtAmount, s.currency);
-      renderCasaSparkline(s.rows);
+      renderCasaSparkline(s.rows, s);
       const MAX_ROWS = 240;
       const rowsToRender = s.rows.slice(0, MAX_ROWS);
       const capped = s.rows.length > MAX_ROWS;
@@ -4353,35 +4588,121 @@
       const wrap = document.getElementById("loanCurveWrap");
       if (!wrap) return;
       if (!s.rows || s.rows.length < 2) {
-        wrap.innerHTML = '<div style="font-size:0.74rem;color:var(--text-muted);padding:38px 0;text-align:center;">Enter a loan amount to view curve</div>';
+        wrap.innerHTML = '<div style="font-size:0.74rem;color:var(--text-muted);padding:64px 0;text-align:center;">Enter a loan amount to view chart</div>';
         return;
       }
-      const MAX = 48;
-      let pts = [];
+      const cur = s.currency || "USD";
       let cumInt = 0;
-      s.rows.forEach((r) => { cumInt += r.interest; pts.push({ b: r.balance, i: cumInt }); });
-      if (pts.length > MAX) {
+      const full = s.rows.map((r) => {
+        cumInt += r.interest;
+        return { month: r.month, bal: r.balance, intr: cumInt };
+      });
+      const MAX = 36;
+      let pts = full;
+      if (full.length > MAX) {
         const samp = [];
-        const step = (pts.length - 1) / (MAX - 1);
-        for (let k = 0; k < MAX; k++) samp.push(pts[Math.round(k * step)]);
+        for (let k = 0; k < MAX; k++) {
+          const idx = Math.round((k / (MAX - 1)) * (full.length - 1));
+          samp.push(full[idx]);
+        }
         pts = samp;
       }
-      const maxY = Math.max(s.principal, cumInt, 1);
-      const W = 300, H = 100, PAD = 6;
-      const toXY = (val, idx) => {
-        const x = PAD + (idx / (pts.length - 1)) * (W - 2 * PAD);
-        const y = H - PAD - (val / maxY) * (H - 2 * PAD);
-        return `${x.toFixed(1)},${y.toFixed(1)}`;
-      };
-      const balLine = pts.map((p, idx) => toXY(p.b, idx)).join(" ");
-      const intLine = pts.map((p, idx) => toXY(p.i, idx)).join(" ");
-      const balArea = `${PAD},${H - PAD} ${balLine} ${W - PAD},${H - PAD}`;
+
+      const W = 380, H = 164;
+      const PAD_L = 48, PAD_R = 12, PAD_T = 14, PAD_B = 24;
+      const plotW = W - PAD_L - PAD_R;
+      const plotH = H - PAD_T - PAD_B;
+      const maxY = Math.max(s.principal, cumInt, 1) * 1.08;
+
+      const xFor = (i) => PAD_L + (i / (pts.length - 1)) * plotW;
+      const yFor = (v) => PAD_T + plotH - (v / maxY) * plotH;
+
+      const balPts = pts.map((p, i) => ({ x: xFor(i), y: yFor(p.bal) }));
+      const intPts = pts.map((p, i) => ({ x: xFor(i), y: yFor(p.intr) }));
+      const balLine = smoothBezierPath(balPts);
+      const intLine = smoothBezierPath(intPts);
+      const balArea = `${balLine} L ${xFor(pts.length - 1).toFixed(1)} ${(PAD_T + plotH).toFixed(1)} L ${PAD_L} ${(PAD_T + plotH).toFixed(1)} Z`;
+      const intArea = `${intLine} L ${xFor(pts.length - 1).toFixed(1)} ${(PAD_T + plotH).toFixed(1)} L ${PAD_L} ${(PAD_T + plotH).toFixed(1)} Z`;
+
+      const gridLines = [0, 0.5, 1].map((t) => {
+        const y = PAD_T + plotH * (1 - t);
+        return `<line class="chart-grid-line" x1="${PAD_L}" y1="${y.toFixed(1)}" x2="${W - PAD_R}" y2="${y.toFixed(1)}" />
+                <text class="chart-axis-text" x="${PAD_L - 6}" y="${(y + 3).toFixed(1)}" text-anchor="end">${escapeHtml(formatCompactAxis(maxY * t, cur))}</text>`;
+      }).join("");
+
+      const xTicks = [0, Math.floor((pts.length - 1) / 2), pts.length - 1].map((i) =>
+        `<text class="chart-axis-text" x="${xFor(i).toFixed(1)}" y="${H - 6}" text-anchor="middle">M${pts[i].month}</text>`
+      ).join("");
+
+      // Find crossover point where cumulative interest >= remaining balance
+      let crossSvg = "";
+      const crossIdx = pts.findIndex((p) => p.intr >= p.bal);
+      if (crossIdx > 0) {
+        const cx = xFor(crossIdx), cy = yFor(pts[crossIdx].intr);
+        crossSvg = `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="4.5" fill="#f59e0b" stroke="#fff" stroke-width="1.5" />`;
+      }
+
       wrap.innerHTML = `
-        <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Remaining balance versus cumulative interest">
-          <polygon points="${balArea}" fill="#3b82f6" fill-opacity="0.14"></polygon>
-          <polyline fill="none" stroke="#3b82f6" stroke-width="2.2" stroke-linecap="round" points="${balLine}"></polyline>
-          <polyline fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round" points="${intLine}"></polyline>
-        </svg>`;
+        <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Smooth loan balance versus cumulative interest chart">
+          <defs>
+            <linearGradient id="loanGradBal" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0284c7" stop-opacity="0.30" />
+              <stop offset="100%" stop-color="#0284c7" stop-opacity="0.02" />
+            </linearGradient>
+            <linearGradient id="loanGradInt" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.28" />
+              <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.02" />
+            </linearGradient>
+          </defs>
+          ${gridLines}
+          ${xTicks}
+          <path d="${balArea}" fill="url(#loanGradBal)" />
+          <path d="${intArea}" fill="url(#loanGradInt)" />
+          <path d="${balLine}" fill="none" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round" />
+          <path d="${intLine}" fill="none" stroke="#f59e0b" stroke-width="2.3" stroke-linecap="round" />
+          ${crossSvg}
+          <line id="loanCrosshair" class="chart-crosshair" x1="0" y1="${PAD_T}" x2="0" y2="${PAD_T + plotH}" style="opacity:0;" />
+          <circle id="loanDotBal" r="4" fill="#0284c7" stroke="#fff" stroke-width="1.5" style="opacity:0;" />
+          <circle id="loanDotInt" r="4" fill="#f59e0b" stroke="#fff" stroke-width="1.5" style="opacity:0;" />
+          <rect id="loanChartHit" x="${PAD_L}" y="${PAD_T}" width="${plotW}" height="${plotH}" fill="transparent" style="cursor:crosshair;" />
+        </svg>
+        <div class="chart-tooltip" id="loanChartTip"></div>`;
+
+      const hit = document.getElementById("loanChartHit");
+      const tip = document.getElementById("loanChartTip");
+      const cross = document.getElementById("loanCrosshair");
+      const dotB = document.getElementById("loanDotBal");
+      const dotI = document.getElementById("loanDotInt");
+      const svg = wrap.querySelector("svg");
+      if (!hit || !tip || !svg) return;
+
+      const updateAt = (clientX) => {
+        const rect = svg.getBoundingClientRect();
+        const relX = ((clientX - rect.left) / rect.width) * W;
+        const t = Math.max(0, Math.min(1, (relX - PAD_L) / plotW));
+        const idx = Math.round(t * (pts.length - 1));
+        const p = pts[idx];
+        const cx = xFor(idx), cyB = yFor(p.bal), cyI = yFor(p.intr);
+        cross.setAttribute("x1", cx.toFixed(1));
+        cross.setAttribute("x2", cx.toFixed(1));
+        cross.style.opacity = "0.75";
+        dotB.setAttribute("cx", cx.toFixed(1)); dotB.setAttribute("cy", cyB.toFixed(1)); dotB.style.opacity = "1";
+        dotI.setAttribute("cx", cx.toFixed(1)); dotI.setAttribute("cy", cyI.toFixed(1)); dotI.style.opacity = "1";
+        tip.style.left = `${Math.min(82, Math.max(18, (cx / W) * 100))}%`;
+        tip.style.top = `${Math.max(18, (Math.min(cyB, cyI) / H) * 100)}%`;
+        tip.innerHTML = `<strong>Month ${p.month}</strong>
+          <div class="chart-tooltip-row"><span>Balance</span><span>${escapeHtml(formatMoney(p.bal, cur))}</span></div>
+          <div class="chart-tooltip-row"><span>Cum. Int.</span><span>${escapeHtml(formatMoney(p.intr, cur))}</span></div>`;
+        tip.classList.add("show");
+      };
+      hit.addEventListener("pointermove", (e) => updateAt(e.clientX));
+      hit.addEventListener("click", (e) => updateAt(e.clientX));
+      wrap.addEventListener("pointerleave", () => {
+        tip.classList.remove("show");
+        cross.style.opacity = "0";
+        dotB.style.opacity = "0";
+        dotI.style.opacity = "0";
+      });
     }
     function renderLoanCompare(s) {
       const card = document.getElementById("loanCompareCard");
@@ -4654,18 +4975,7 @@ function solveLoanTermFromPayment(payment) {
     }
 
     function initV5Enhancements() {
-      // High-contrast solid/glass toggle
-      const contrastBtn = document.getElementById("contrastToggle");
-      const savedSurface = safeStorage.getString("paycalc_surface") || "glass";
-      root.setAttribute("data-surface", savedSurface);
-      if (contrastBtn) {
-        contrastBtn.addEventListener("click", () => {
-          const next = root.getAttribute("data-surface") === "solid" ? "glass" : "solid";
-          root.setAttribute("data-surface", next);
-          safeStorage.setString("paycalc_surface", next);
-          showToast(next === "solid" ? "Solid high-contrast mode" : "Glass mode enabled");
-        });
-      }
+      root.setAttribute("data-surface", "glass");
 
       // Persist <details> open/closed state
       document.querySelectorAll("details").forEach((det, i) => {
@@ -4704,7 +5014,7 @@ function solveLoanTermFromPayment(payment) {
       document.getElementById("copySalarySummaryBtn")?.addEventListener("click", async () => {
         const s = computeOtState();
         const lines = [
-          `PayCalc Salary Summary (${periodDisplayEl?.textContent || payPeriodEl.value})`,
+          `Qikcalculator Salary Summary (${periodDisplayEl?.textContent || payPeriodEl.value})`,
           employeeNameEl.value.trim() ? `Employee: ${employeeNameEl.value.trim()}` : null,
           `Base Pay: ${formatMoney(s.basePay, s.currency)}`,
           s.totalOtPay > 0 ? `Overtime (${s.totalOtHours}h): ${formatMoney(s.totalOtPay, s.currency)}` : null,
@@ -4726,7 +5036,7 @@ function solveLoanTermFromPayment(payment) {
         const s = computeLoanState();
         const pay = s.method === "annuity" ? s.fixedPayment : s.firstPayment;
         const lines = [
-          `PayCalc Loan Summary`,
+          `Qikcalculator Loan Summary`,
           `Amount: ${formatMoney(s.principal, s.currency)} | APR: ${s.apr}% | Term: ${s.termMonths} mo (${s.method})`,
           `Monthly Payment: ${formatMoney(pay, s.currency)}`,
           `Total Interest: ${formatMoney(s.totalInterest, s.currency)}`,
@@ -4778,3 +5088,4 @@ function solveLoanTermFromPayment(payment) {
   </script>
 </body>
 </html>
+```
