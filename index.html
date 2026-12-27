@@ -179,6 +179,7 @@
       transition: border-color 0.15s ease, background-color 0.15s ease;
     }
     input[type="time"]:focus { border-color: var(--primary); }
+    .date-manual-input, .time-manual-input { font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
     .quick-date-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
     .sub-hero {
       padding: 14px 16px; border-radius: 12px;
@@ -1694,17 +1695,25 @@
     }
 
     /* #4: Auto currency/percent prefix/suffix marks */
-    .qik-affix-wrap { position: relative; display: flex; align-items: center; width: 100%; }
-    .qik-affix-wrap input { width: 100%; }
-    .qik-affix-wrap.has-prefix input { padding-left: 30px !important; }
-    .qik-affix-wrap.has-suffix input { padding-right: 30px !important; }
+    .qik-affix-wrap { position: relative; display: flex; align-items: center; width: 100%; isolation: isolate; }
+    .qik-affix-wrap input { width: 100%; position: relative; z-index: 1; }
+    .qik-affix-wrap.has-prefix input { padding-left: 32px !important; }
+    .qik-affix-wrap.has-suffix input { padding-right: 32px !important; }
     .qik-affix-pre, .qik-affix-suf {
       position: absolute; top: 50%; transform: translateY(-50%);
-      font-size: 0.84rem; font-weight: 700; color: var(--text-muted);
+      z-index: 3;
+      font-size: 0.88rem; font-weight: 800; color: #0284c7;
       pointer-events: none; user-select: none; line-height: 1;
+      opacity: 1;
     }
-    .qik-affix-pre { left: 11px; }
-    .qik-affix-suf { right: 11px; }
+    :root[data-theme="dark"] .qik-affix-pre,
+    :root[data-theme="dark"] .qik-affix-suf,
+    [data-theme="dark"] .qik-affix-pre,
+    [data-theme="dark"] .qik-affix-suf {
+      color: #38bdf8;
+    }
+    .qik-affix-pre { left: 12px; }
+    .qik-affix-suf { right: 12px; }
 
     /* #6: Dashboard card title SVG icon harmony */
     .card-title-with-ico { display: inline-flex; align-items: center; gap: 7px; }
@@ -1924,6 +1933,96 @@
     /* #28: Cleaner Donut chart center label spacing */
     .donut-center strong { line-height: 1.08; letter-spacing: -0.025em; }
     .donut-center span { line-height: 1.15; margin-bottom: 1px; }
+
+    /* === Mobile View Spacing & Unified Loan / Credit Card Sizing === */
+    @media (max-width: 640px) {
+      body { padding-top: 86px; }
+      .topbar {
+        height: 68px;
+        padding: 0 20px;
+      }
+      .brand h1 {
+        font-size: 1.32rem;
+        letter-spacing: -0.025em;
+        padding-left: 2px;
+      }
+      .theme-edge-btn { top: 14px; right: 16px; }
+      .app-shell { padding: 0 12px; width: 100%; max-width: 100%; box-sizing: border-box; overflow-x: hidden; }
+      .view, .bank-grid, .ot-grid, .std-wrap {
+        width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box;
+      }
+      .card {
+        width: 100%; max-width: 100%; min-width: 0;
+        padding: 16px 15px;
+        box-sizing: border-box;
+        overflow: hidden;
+      }
+      .card-title {
+        margin-bottom: 14px;
+        padding-top: 2px;
+        line-height: 1.35;
+        font-size: 1rem;
+      }
+      #cc-view .bank-grid,
+      #loan-view .bank-grid,
+      #casa-view .bank-grid,
+      #term-view .bank-grid,
+      #date-view .bank-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+      #cc-view .form-grid,
+      #loan-view .form-grid,
+      #casa-view .form-grid,
+      #term-view .form-grid,
+      #date-view .form-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      #cc-view .field, #loan-view .field,
+      #cc-view .field input, #loan-view .field input,
+      #cc-view .qik-dd, #loan-view .qik-dd,
+      #cc-view .qik-affix-wrap, #loan-view .qik-affix-wrap {
+        width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box;
+      }
+      #cc-view .net-hero, #loan-view .net-hero,
+      #casa-view .net-hero, #term-view .net-hero,
+      #ot-view .net-hero, #date-view .net-hero {
+        padding: 15px 16px;
+        border-radius: 16px;
+      }
+      #cc-view .net-hero-amount, #loan-view .net-hero-amount,
+      #casa-view .net-hero-amount, #term-view .net-hero-amount,
+      #ot-view .net-hero-amount, #date-view .net-hero-amount {
+        font-size: 1.9rem;
+      }
+      #cc-view .pay-kpis, #loan-view .pay-kpis,
+      #casa-view .pay-kpis, #term-view .pay-kpis,
+      #ot-view .pay-kpis, #date-view .pay-kpis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+      #cc-view .slider-value-row, #loan-view .slider-value-row {
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      #cc-view .slider-value-row strong, #loan-view .slider-value-row strong {
+        font-size: 1.05rem;
+      }
+      #cc-view .boost-pills, #loan-view .preset-pills {
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      #cc-view .rich-chart-wrap svg, #loan-view .rich-chart-wrap svg,
+      #casa-view .rich-chart-wrap svg, #term-view .rich-chart-wrap svg {
+        width: 100%; height: auto; max-width: 100%;
+      }
+      .btn-row {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .btn-row .btn { flex: 1 1 auto; }
+    }
   </style>
 </head>
 <body>
@@ -1937,8 +2036,8 @@
       </div>
       <div class="controls">
         <div class="mode-tabs" role="tablist" aria-label="Calculator Mode">
-          <button type="button" class="tab-btn active" data-view="ot-view" role="tab" aria-selected="true" aria-controls="ot-view"><svg class="tab-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/></svg><span>Salary</span></button>
-          <button type="button" class="tab-btn" data-view="std-view" role="tab" aria-selected="false" aria-controls="std-view"><svg class="tab-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8.01" y2="10"/><line x1="12" y1="10" x2="12.01" y2="10"/><line x1="16" y1="10" x2="16.01" y2="10"/><line x1="8" y1="14" x2="8.01" y2="14"/><line x1="12" y1="14" x2="12.01" y2="14"/><line x1="16" y1="14" x2="16.01" y2="14"/><line x1="8" y1="18" x2="16" y2="18"/></svg><span>Calculator</span></button>
+          <button type="button" class="tab-btn active" data-view="std-view" role="tab" aria-selected="true" aria-controls="std-view"><svg class="tab-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8.01" y2="10"/><line x1="12" y1="10" x2="12.01" y2="10"/><line x1="16" y1="10" x2="16.01" y2="10"/><line x1="8" y1="14" x2="8.01" y2="14"/><line x1="12" y1="14" x2="12.01" y2="14"/><line x1="16" y1="14" x2="16.01" y2="14"/><line x1="8" y1="18" x2="16" y2="18"/></svg><span>Calculator</span></button>
+          <button type="button" class="tab-btn" data-view="ot-view" role="tab" aria-selected="false" aria-controls="ot-view"><svg class="tab-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/></svg><span>Salary</span></button>
           <button type="button" class="tab-btn" data-view="casa-view" role="tab" aria-selected="false" aria-controls="casa-view"><svg class="tab-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5z"/><path d="M2 9v1c0 1.1.9 2 2 2h1"/></svg><span>CASA</span></button>
           <button type="button" class="tab-btn" data-view="term-view" role="tab" aria-selected="false" aria-controls="term-view"><svg class="tab-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg><span>Term Deposit</span></button>
           <button type="button" class="tab-btn" data-view="cc-view" role="tab" aria-selected="false" aria-controls="cc-view"><svg class="tab-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg><span>Credit Card</span></button>
@@ -1950,7 +2049,7 @@
       <button type="button" class="icon-btn theme-edge-btn" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button>
     </header>
 
-    <main id="ot-view" class="view active" role="tabpanel">
+    <main id="ot-view" class="view" role="tabpanel">
       <div class="ot-grid">
         <div>
           <section class="card">
@@ -2068,47 +2167,12 @@
             </details>
 
             <details class="collapse-section salary-adjustments">
-              <summary><span class="summary-icon">%</span> Tax &amp; NSSF</summary>
+              <summary><span class="summary-icon">%</span> Tax Deduction</summary>
               <div class="collapse-section-body form-grid">
-                <div class="field full">
-                  <label for="taxMode">Tax Calculation Mode</label>
-                  <select id="taxMode">
-                    <option value="manual" selected>Manual tax rate (%)</option>
-                    <option value="cambodia">Cambodia Tax on Salary (ToS 2026)</option>
-                  </select>
-                </div>
                 <div class="field full" id="manualTaxWrap">
                   <label for="taxRateInput">Manual Tax Rate (%)</label>
                   <input type="number" id="taxRateInput" min="0" max="100" step="0.01" placeholder="0" value="0" inputmode="decimal" />
                   <small>Enter an estimated percentage. Tax is deducted from gross pay.</small>
-                </div>
-                <div class="field full tax-mode-box" id="cambodiaTaxBox" hidden>
-                  <div class="form-grid">
-                    <div class="field">
-                      <label for="khResidency">Residency</label>
-                      <select id="khResidency">
-                        <option value="resident" selected>Resident (0%–20%)</option>
-                        <option value="non-resident">Non-resident (20% flat)</option>
-                      </select>
-                    </div>
-                    <div class="field">
-                      <label for="khDependents">Dependents <span class="info-tip" tabindex="0" data-tip="KHR 150,000 rebate per qualifying non-working spouse or dependent child (resident only).">i</span></label>
-                      <input type="number" id="khDependents" min="0" max="20" step="1" value="0" inputmode="numeric" />
-                    </div>
-                    <div class="field full">
-                      <label for="fxUsdKhr">Exchange rate (KHR per 1 USD)</label>
-                      <input type="number" id="fxUsdKhr" min="100" max="10000" step="10" value="4000" inputmode="decimal" />
-                    </div>
-                  </div>
-                  <label class="check-row">
-                    <input type="checkbox" id="khNssfEnabled" />
-                    <span>Deduct NSSF employee pension (2%, max 30,000 ៛/mo)</span>
-                  </label>
-                  <label class="check-row">
-                    <input type="checkbox" id="khEmployerNssfEnabled" />
-                    <span>Show Employer NSSF estimate (~2.6%, not deducted from net)</span>
-                  </label>
-                  <div class="tax-note-line" id="cambodiaTaxPreview">Auto-calculated using progressive KHR brackets (0% up to 1.5M ៛).</div>
                 </div>
               </div>
             </details>
@@ -2128,8 +2192,7 @@
               </div>
             </details>
             <div class="btn-row">
-              <button type="button" class="btn" id="copySalarySummaryBtn">Copy Summary</button>
-              <button type="button" class="btn" id="printPayslipBtn">Print Payslip</button>
+              <button type="button" class="btn" id="printPayslipBtn">Save as PDF</button>
               <button type="button" class="btn btn-danger" id="resetOtBtn">Reset</button>
             </div>
           </section>
@@ -2171,7 +2234,6 @@
               <div class="pay-kpi"><span>Tax Deduction</span><strong id="kpiTax">$0.00</strong><small id="kpiTaxRate">0.00% estimated rate</small></div>
               <div class="pay-kpi"><span>Bonus / Allowance</span><strong id="kpiAllowance">$0.00</strong><small>Additional earnings</small></div>
               <div class="pay-kpi"><span>Effective Hourly Rate</span><strong id="kpiEffectiveHourly">$5.68 / hr</strong><small>Gross ÷ total hours</small></div>
-              <div class="pay-kpi" id="employerNssfKpi" hidden><span>Employer NSSF (Est.)</span><strong id="kpiEmployerNssf">$0.00</strong><small>Paid by employer · capped at 1.5M ៛ wage</small></div>
             </div>
             <div class="pay-composition">
               <div class="composition-head"><strong>Gross Pay Composition</strong><span id="compositionTotal">$1,000.00</span></div>
@@ -2217,19 +2279,13 @@
       </div>
     </main>
 
-    <section id="std-view" class="view" role="tabpanel">
+    <section id="std-view" class="view active" role="tabpanel">
       <div class="std-wrap">
         <div class="card">
           <div class="calc-display" id="calcDisplay" title="Click to copy result">
             <span class="copy-badge" id="copyBadge">Copied</span>
             <div class="calc-expr" id="calcExpr">&nbsp;</div>
             <div class="calc-value" id="calcValue" aria-live="polite">0</div>
-          </div>
-          <div class="send-to-bar">
-            <span>Send to:</span>
-            <button type="button" class="send-chip" data-send="salary">Base Salary</button>
-            <button type="button" class="send-chip" data-send="allowance">Allowance</button>
-            <button type="button" class="send-chip" data-send="loan">Loan Amount</button>
           </div>
           <div class="calc-keys" id="calcKeys">
             <button type="button" class="key fn" data-action="clear" id="clearKey">AC</button>
@@ -2313,13 +2369,20 @@
                   <button type="button" class="preset-pill" data-value="60">5Y</button>
                 </div>
               </div>
-              <div class="field full">
+              <div class="field">
                 <label for="casaGoal">Savings Goal Target (optional)</label>
                 <input type="number" id="casaGoal" min="0" step="any" placeholder="e.g. 5000" inputmode="decimal" />
+              </div>
+              <div class="field">
+                <label for="casaGoalDate">Target Date (optional)</label>
+                <input type="text" id="casaGoalDate" class="date-manual-input" inputmode="numeric" placeholder="DD/MM/YYYY" maxlength="10" autocomplete="off" />
+              </div>
+              <div class="field full">
                 <div class="delta-note" id="casaGoalNote" hidden></div>
               </div>
             </div>
             <div class="btn-row">
+              <button type="button" class="btn" id="casaPrintBtn">Save as PDF</button>
               <button type="button" class="btn btn-danger" id="casaResetBtn">Reset</button>
             </div>
           </section>
@@ -2327,7 +2390,7 @@
         <div>
           <section class="card">
             <div class="dashboard-head">
-              <h2 class="card-title"><span class="card-title-with-ico"><svg class="card-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>Projection</span></h2>
+              <h2 class="card-title"><span class="card-title-with-ico"><svg class="card-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>Dashboard</span></h2>
             </div>
             <div class="net-hero">
               <div class="net-hero-label">Final Balance</div>
@@ -2462,7 +2525,7 @@
               </div>
             </div>
             <div class="btn-row">
-              <button type="button" class="btn" id="termPrintBtn">Print</button>
+              <button type="button" class="btn" id="termPrintBtn">Save as PDF</button>
               <button type="button" class="btn btn-danger" id="termResetBtn">Reset</button>
             </div>
           </section>
@@ -2470,7 +2533,7 @@
         <div>
           <section class="card">
             <div class="dashboard-head">
-              <h2 class="card-title"><span class="card-title-with-ico"><svg class="card-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Maturity Projection</span></h2>
+              <h2 class="card-title"><span class="card-title-with-ico"><svg class="card-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Dashboard</span></h2>
             </div>
             <div class="net-hero">
               <div class="net-hero-label">Maturity Value</div>
@@ -2560,7 +2623,7 @@
 
               <div class="field">
                 <label for="ccInvoiceDate">Invoice Date<span class="info-tip" tabindex="0" data-tip="Pick the day your invoice generates each month. Example: 20 Dec 2026 → invoice generates on the 20th of every month.">i</span></label>
-                <input type="date" id="ccInvoiceDate" />
+                <input type="text" id="ccInvoiceDate" class="date-manual-input" inputmode="numeric" placeholder="DD/MM/YYYY" maxlength="10" autocomplete="off" />
               </div>
               <div class="field">
                 <label for="ccNetIncome">Estimated Net Income <span class="info-tip" tabindex="0" data-tip="Used for your Debt-to-Income ratio. Type it in or send from Salary.">i</span></label>
@@ -2593,6 +2656,7 @@
               </div>
             </div>
             <div class="btn-row">
+              <button type="button" class="btn" id="ccPrintBtn">Save as PDF</button>
               <button type="button" class="btn btn-danger" id="ccResetBtn">Reset</button>
             </div>
           </section>
@@ -2600,7 +2664,7 @@
         <div>
           <section class="card">
             <div class="dashboard-head">
-              <h2 class="card-title"><span class="card-title-with-ico"><svg class="card-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>Payoff Projection</span></h2>
+              <h2 class="card-title"><span class="card-title-with-ico"><svg class="card-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>Credit Card Payoff Summary</span></h2>
             </div>
             <div class="net-hero">
               <div class="net-hero-label">Months to Pay Off</div>
@@ -2725,8 +2789,7 @@
               </div>
             </div>
             <div class="btn-row">
-              <button type="button" class="btn" id="copyLoanSummaryBtn">Copy Summary</button>
-              <button type="button" class="btn" id="loanPrintBtn">Print</button>
+              <button type="button" class="btn" id="loanPrintBtn">Save as PDF</button>
               <button type="button" class="btn btn-danger" id="loanResetBtn">Reset</button>
             </div>
           </section>
@@ -2810,11 +2873,11 @@
             <div class="form-grid">
               <div class="field">
                 <label for="dateStart">Start Date</label>
-                <input type="date" id="dateStart" />
+                <input type="text" id="dateStart" class="date-manual-input" inputmode="numeric" placeholder="DD/MM/YYYY" maxlength="10" autocomplete="off" />
               </div>
               <div class="field">
                 <label for="dateEnd">End Date</label>
-                <input type="date" id="dateEnd" />
+                <input type="text" id="dateEnd" class="date-manual-input" inputmode="numeric" placeholder="DD/MM/YYYY" maxlength="10" autocomplete="off" />
               </div>
               <div class="field">
                 <label for="dateWorkWeek">Working Week</label>
@@ -2852,7 +2915,7 @@
             <div class="form-grid">
               <div class="field">
                 <label for="addBaseDate">Base Date</label>
-                <input type="date" id="addBaseDate" />
+                <input type="text" id="addBaseDate" class="date-manual-input" inputmode="numeric" placeholder="DD/MM/YYYY" maxlength="10" autocomplete="off" />
               </div>
               <div class="field">
                 <label for="addDaysCount">Add / Subtract Days</label>
@@ -2878,12 +2941,12 @@
             <h2 class="card-title"><span><span class="step-badge">3</span>Shift Hour Counter</span></h2>
             <div class="form-grid">
               <div class="field">
-                <label for="shiftStart">Start Time</label>
-                <input type="time" id="shiftStart" value="08:00" />
+                <label for="shiftStart">Start Time (24h)</label>
+                <input type="text" id="shiftStart" class="time-manual-input" inputmode="numeric" placeholder="HH:MM" maxlength="5" autocomplete="off" value="08:00" />
               </div>
               <div class="field">
-                <label for="shiftEnd">End Time</label>
-                <input type="time" id="shiftEnd" value="17:30" />
+                <label for="shiftEnd">End Time (24h)</label>
+                <input type="text" id="shiftEnd" class="time-manual-input" inputmode="numeric" placeholder="HH:MM" maxlength="5" autocomplete="off" value="17:30" />
               </div>
               <div class="field full">
                 <label for="shiftBreak">Break (minutes)</label>
@@ -2893,6 +2956,24 @@
             <div class="btn-row">
               <button type="button" class="btn btn-primary" id="sendShiftOtBtn">Send Hours to Salary OT</button>
               <button type="button" class="btn btn-danger" id="dateResetBtn">Reset</button>
+            </div>
+          </section>
+
+          <section class="card">
+            <h2 class="card-title"><span><span class="step-badge">4</span>Tenure / Age Calculator</span></h2>
+            <div class="form-grid">
+              <div class="field">
+                <label for="tenureStart">Start / Birth Date</label>
+                <input type="text" id="tenureStart" class="date-manual-input" inputmode="numeric" placeholder="DD/MM/YYYY" maxlength="10" autocomplete="off" />
+              </div>
+              <div class="field">
+                <label for="tenureAsOf">As of Date</label>
+                <input type="text" id="tenureAsOf" class="date-manual-input" inputmode="numeric" placeholder="DD/MM/YYYY" maxlength="10" autocomplete="off" />
+              </div>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn" id="tenureTodayBtn">Set As of Today</button>
+              <button type="button" class="btn btn-danger" id="tenureClearBtn">Clear</button>
             </div>
           </section>
         </div>
@@ -2925,12 +3006,19 @@
                 <div class="pay-kpi kpi-accent"><span>Decimal Hours</span><strong id="shiftDecimal">8.50 hrs</strong><small>For payroll entry</small></div>
               </div>
             </div>
+
+            <div class="breakdown-section">
+              <div class="breakdown-section-title"><span>Tenure / Age Breakdown</span></div>
+              <div class="pay-kpis">
+                <div class="pay-kpi"><span>Exact Tenure / Age</span><strong id="tenureExact">—</strong><small id="tenureSub">Enter a start date</small></div>
+                <div class="pay-kpi"><span>Total Days</span><strong id="tenureTotalDays">—</strong><small id="tenureNextAnniv">Next anniversary: —</small></div>
+              </div>
+            </div>
             <p class="feature-note">Total hours = (Working Days − Holidays) × Hours / Day.</p>
           </section>
         </div>
       </div>
     </section>
-  </div>
 
   <div class="sticky-result" id="stickyResult" hidden>
     <div class="sticky-result-text">
@@ -3057,21 +3145,30 @@
     }
     function parseDateInput(val) {
       if (!val || typeof val !== "string") return null;
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(val)) return null;
-      const parts = val.split("-").map(Number);
-      const d = new Date(parts[0], parts[1] - 1, parts[2]);
-      return isNaN(d.getTime()) ? null : d;
+      const s = val.trim();
+      let day, month, year;
+      if (/^\d{2}\/\d{2}\/\d{4}$/.test(s)) {
+        [day, month, year] = s.split("/").map(Number);
+      } else if (/^\d{4}-\d{2}-\d{2}$/.test(s)) {
+        [year, month, day] = s.split("-").map(Number);
+      } else {
+        return null;
+      }
+      if (month < 1 || month > 12 || day < 1 || day > 31) return null;
+      const d = new Date(year, month - 1, day);
+      if (isNaN(d.getTime()) || d.getFullYear() !== year || d.getMonth() !== month - 1 || d.getDate() !== day) return null;
+      return d;
     }
     function toDateInputValue(d) {
-      if (!d) return "";
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, "0");
+      if (!d || isNaN(d.getTime())) return "";
       const day = String(d.getDate()).padStart(2, "0");
-      return `${y}-${m}-${day}`;
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const y = d.getFullYear();
+      return `${day}/${m}/${y}`;
     }
     function formatDateShort(d) {
-      if (!d) return "—";
-      return d.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+      if (!d || isNaN(d.getTime())) return "—";
+      return toDateInputValue(d);
     }
     function nextInvoiceFromAnchor(anchor, today) {
       if (!anchor) return null;
@@ -3093,7 +3190,7 @@
     /* ================= THEME, TABS & ACCENTS ================= */
     const root = document.documentElement;
     const themeToggle = document.getElementById("themeToggle");
-    let activeView = "ot-view";
+    let activeView = "std-view";
 
     const PREMIER_BLUE_THEME = {
       light: { primary: "#0284c7", hover: "#0369a1", soft: "#e0f2fe", heroFrom: "#0ea5e9", heroMid: "#0284c7", heroTo: "#0369a1", btnFrom: "#0ea5e9", btnTo: "#0284c7" },
@@ -3141,6 +3238,55 @@
     const tabBtns = document.querySelectorAll(".tab-btn");
     const views = document.querySelectorAll(".view");
 
+    /* ================= 180ms KPI COUNT-UP EASING ================= */
+    const _animFrames = new WeakMap();
+    function animateNumericEl(el, duration = 180) {
+      if (!el || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+      const finalText = (el.textContent || "").trim();
+      const match = finalText.match(/^([^\d]*?)(\d[\d,]*(?:\.\d+)?)(.*)$/);
+      if (!match) return;
+      const [, prefix, numRaw, suffix] = match;
+      const normalized = numRaw.replace(/−/g, "-").replace(/,/g, "");
+      const target = parseFloat(normalized);
+      if (!Number.isFinite(target) || target === 0) return;
+      const decimals = (normalized.split(".")[1] || "").length;
+      const hasCommas = numRaw.includes(",");
+      const useMinusGlyph = numRaw.startsWith("−");
+      const prev = _animFrames.get(el);
+      if (prev) cancelAnimationFrame(prev);
+      const startVal = Number(el.dataset.lastAnimVal);
+      const from = Number.isFinite(startVal) && Math.abs(startVal - target) > 1e-6 ? startVal : target * 0.88;
+      if (Math.abs(from - target) < 1e-6) { el.dataset.lastAnimVal = String(target); return; }
+      const t0 = performance.now();
+      const tick = (now) => {
+        const p = Math.min(1, (now - t0) / duration);
+        const eased = 1 - Math.pow(1 - p, 3);
+        const cur = p < 1 ? from + (target - from) * eased : target;
+        let numStr = cur.toFixed(decimals);
+        if (hasCommas) {
+          const parts = numStr.split(".");
+          parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+          numStr = parts.join(".");
+        }
+        if (useMinusGlyph && numStr.startsWith("-")) numStr = "−" + numStr.slice(1);
+        el.textContent = p < 1 ? `${prefix}${numStr}${suffix}` : finalText;
+        if (p < 1) {
+          _animFrames.set(el, requestAnimationFrame(tick));
+        } else {
+          el.dataset.lastAnimVal = String(target);
+          _animFrames.delete(el);
+        }
+      };
+      _animFrames.set(el, requestAnimationFrame(tick));
+    }
+    function animateViewKpis(viewId) {
+      const view = document.getElementById(viewId);
+      if (!view) return;
+      view.querySelectorAll(".net-hero-amount, .pay-kpi strong, .sub-hero strong, .gross-strip strong").forEach((el) => {
+        animateNumericEl(el, 180);
+      });
+    }
+
     function initTabs() {
       tabBtns.forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -3155,6 +3301,7 @@
           applyTabTheme(activeView);
           if (activeView === "cc-view" && typeof recalcCC === "function") recalcCC();
           if (activeView === "loan-view" && typeof recalcLoan === "function") recalcLoan();
+          if (typeof animateViewKpis === "function") requestAnimationFrame(() => animateViewKpis(activeView));
           updateStickyResult();
         });
       });
@@ -3239,6 +3386,7 @@
           syncPills(inputEl);
           inputEl.dispatchEvent(new Event("input", { bubbles: true }));
           inputEl.dispatchEvent(new Event("change", { bubbles: true }));
+          if (typeof animateViewKpis === "function") setTimeout(() => animateViewKpis(activeView), 16);
         });
         inputEl.addEventListener("input", () => syncPills(inputEl));
       }
@@ -3454,7 +3602,7 @@
     employeeNameEl.value = savedProfile.name || "";
     employeeIdEl.value = savedProfile.id || "";
     companyNameEl.value = savedProfile.company || "";
-    setPayPeriodValue(savedProfile.period || toDateInputValue(new Date()).slice(0, 7));
+    setPayPeriodValue(savedProfile.period || (() => { const n = new Date(); return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}`; })());
 
     const DRAFT_KEY = "paycalc_draft";
 
@@ -3466,9 +3614,9 @@
         hoursPerDay: hoursPerDayEl.value, paySplitMode: paySplitModeEl?.value || "single",
         unpaidAbsenceDays: unpaidAbsenceDaysEl.value,
         allowance: allowanceInputEl.value,
-        taxMode: taxModeEl.value, taxRate: taxRateEl.value,
-        khResidency: khResidencyEl.value, khDependents: khDependentsEl.value,
-        fxUsdKhr: fxUsdKhrEl.value, khNssfEnabled: khNssfEnabledEl.checked, khEmployerNssfEnabled: Boolean(khEmployerNssfEnabledEl?.checked),
+        taxMode: "manual", taxRate: taxRateEl.value,
+        khResidency: "resident", khDependents: "0",
+        fxUsdKhr: "4000", khNssfEnabled: false, khEmployerNssfEnabled: false,
       });
     }
     function loadDraft() {
@@ -3483,13 +3631,10 @@
       setSelectValue(paySplitModeEl, d.paySplitMode);
       if (d.unpaidAbsenceDays != null) unpaidAbsenceDaysEl.value = d.unpaidAbsenceDays;
       if (d.allowance != null) allowanceInputEl.value = d.allowance;
-      setSelectValue(taxModeEl, d.taxMode);
+      /* manual tax only */
       if (d.taxRate != null) taxRateEl.value = d.taxRate;
-      setSelectValue(khResidencyEl, d.khResidency);
-      if (d.khDependents != null) khDependentsEl.value = d.khDependents;
-      if (d.fxUsdKhr != null) fxUsdKhrEl.value = d.fxUsdKhr;
-      if (d.khNssfEnabled != null) khNssfEnabledEl.checked = Boolean(d.khNssfEnabled);
-      if (d.khEmployerNssfEnabled != null && khEmployerNssfEnabledEl) khEmployerNssfEnabledEl.checked = Boolean(d.khEmployerNssfEnabled);
+      /* manual tax only */
+      /* manual tax only */
     }
     function saveEmployeeProfile() {
       safeStorage.set("paycalc_employee_profile", {
@@ -3576,7 +3721,9 @@
       let isPainting = false;
       const paintDate = (date) => {
         if (!date) return;
-        const paintStatus = document.getElementById("paintStatus").value;
+        const paintStatusEl = document.getElementById("paintStatus");
+        if (!paintStatusEl) return;
+        const paintStatus = paintStatusEl.value;
         const idx = attendanceEntries.findIndex((en) => en.date === date);
         if (paintStatus === "clear") { if (idx !== -1) attendanceEntries.splice(idx, 1); }
         else if (ATTENDANCE_LABELS[paintStatus]) {
@@ -3703,7 +3850,7 @@
       });
 
       const gross = basePay + totalOtPay + allowance;
-      const taxMode = taxModeEl ? taxModeEl.value : "manual";
+      const taxMode = "manual";
       const fx = Math.max(100, parseFloat(fxUsdKhrEl?.value) || 4000);
       const grossKhr = currency === "KHR" ? gross : convertCurrency(gross, currency, "KHR");
 
@@ -3942,8 +4089,8 @@
     const debouncedSaveDraft = debounce(saveDraft, 300);
 
     [currencyEl, payBasisEl, salaryInputEl, workDaysEl, hoursPerDayEl, paySplitModeEl,
-      unpaidAbsenceDaysEl, allowanceInputEl, taxModeEl, taxRateEl,
-      khResidencyEl, khDependentsEl, fxUsdKhrEl, khNssfEnabledEl, khEmployerNssfEnabledEl].filter(Boolean).forEach((el) => {
+      unpaidAbsenceDaysEl, allowanceInputEl, taxRateEl,
+      ].filter(Boolean).forEach((el) => {
       if (!el) return;
       const syncCrossTabs = () => {
         if (typeof recalcCC === "function") recalcCC();
@@ -4012,7 +4159,7 @@
         otHistory.unshift({
           gross: formatMoney(s.netPay, s.currency) + " net",
           detail: `${empLabel}${periodLabel} · Gross ${formatMoney(s.gross, s.currency)} · ${s.totalOtHours}h OT`,
-          time: new Date().toLocaleDateString(undefined, { month: "short", day: "numeric" }),
+          time: formatDateShort(new Date()),
           employee: employeeNameEl.value.trim(),
           employeeId: employeeIdEl.value.trim(),
           company: companyNameEl.value.trim(),
@@ -4022,9 +4169,9 @@
             salary: salaryInputEl.value, workDays: workDaysEl.value,
             hoursPerDay: hoursPerDayEl.value, paySplitMode: paySplitModeEl.value,
             unpaidAbsenceDays: unpaidAbsenceDaysEl.value, allowance: allowanceInputEl.value,
-            taxMode: taxModeEl.value, taxRate: taxRateEl.value,
-            khResidency: khResidencyEl.value, khDependents: khDependentsEl.value,
-            fxUsdKhr: fxUsdKhrEl.value, khNssfEnabled: khNssfEnabledEl.checked, khEmployerNssfEnabled: Boolean(khEmployerNssfEnabledEl?.checked),
+            taxMode: "manual", taxRate: taxRateEl.value,
+            khResidency: "resident", khDependents: "0",
+            fxUsdKhr: "4000", khNssfEnabled: false, khEmployerNssfEnabled: false,
             tiers: otTiers.map((t) => ({ ...t })),
           },
         });
@@ -4065,9 +4212,9 @@
         currencyEl.value = "USD"; payBasisEl.value = "monthly";
         salaryInputEl.value = "1000"; workDaysEl.value = "22";
         hoursPerDayEl.value = "8"; paySplitModeEl.value = "single"; unpaidAbsenceDaysEl.value = "0";
-        allowanceInputEl.value = "0"; taxModeEl.value = "manual"; taxRateEl.value = "0";
-        khResidencyEl.value = "resident"; khDependentsEl.value = "0";
-        fxUsdKhrEl.value = "4000"; khNssfEnabledEl.checked = false; if (khEmployerNssfEnabledEl) khEmployerNssfEnabledEl.checked = false;
+        allowanceInputEl.value = "0"; taxRateEl.value = "0";
+        /* manual tax only */
+        /* manual tax only */
         workDaysCustomized = false; unpaidSource = null;
         otTiers = DEFAULT_TIERS.map((t) => ({ ...t }));
         saveDraft(); renderOtRows(); renderAttendance();
@@ -4102,12 +4249,12 @@
         setSelectValue(paySplitModeEl, sn.paySplitMode);
         if (sn.unpaidAbsenceDays != null) unpaidAbsenceDaysEl.value = sn.unpaidAbsenceDays;
         if (sn.allowance != null) allowanceInputEl.value = sn.allowance;
-        setSelectValue(taxModeEl, sn.taxMode);
+        /* manual tax only */
         if (sn.taxRate != null) taxRateEl.value = sn.taxRate;
-        setSelectValue(khResidencyEl, sn.khResidency);
-        if (sn.khDependents != null) khDependentsEl.value = sn.khDependents;
-        if (sn.fxUsdKhr != null) fxUsdKhrEl.value = sn.fxUsdKhr;
-        if (sn.khNssfEnabled != null) khNssfEnabledEl.checked = Boolean(sn.khNssfEnabled);
+        /* manual tax only */
+        /* manual tax only */
+        /* manual tax only */
+        /* manual tax only */
         if (Array.isArray(sn.tiers) && sn.tiers.length) otTiers = sn.tiers.map(normalizeTier);
         if (item.employee) employeeNameEl.value = item.employee;
         if (item.employeeId) employeeIdEl.value = item.employeeId;
@@ -4167,7 +4314,7 @@
           <strong>Pay Period:</strong> ${escapeHtml(periodDisplayEl?.textContent || payPeriodEl.value || "Not specified")}
         </div>
         <div class="meta">
-          Generated: ${escapeHtml(new Date().toLocaleDateString())}<br>
+          Generated: ${escapeHtml(formatDateShort(new Date()))}<br>
           Currency: ${escapeHtml(s.currency)}<br>
           Pay basis: ${escapeHtml(s.basis)}<br>
           Schedule: ${s.payableDays} payable days of ${numVal(workDaysEl)} working days
@@ -4362,14 +4509,19 @@
       });
       document.addEventListener("keydown", (e) => {
         if (activeView !== "std-view") return;
-        if (["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        const ae = document.activeElement;
+        if (ae && (["INPUT", "SELECT", "TEXTAREA"].includes(ae.tagName) || ae.isContentEditable)) return;
         let selector = null;
         if (/^[0-9]$/.test(e.key)) { inputDigit(e.key); selector = `[data-digit="${e.key}"]`; }
-        else if (e.key === ".") { inputDecimal(); selector = `[data-action="decimal"]`; }
-        else if (["+", "-", "*", "/"].includes(e.key)) { e.preventDefault(); inputOperator(e.key); selector = `[data-op="${e.key}"]`; }
+        else if (e.key === "." || e.key === ",") { inputDecimal(); selector = `[data-action="decimal"]`; }
+        else if (e.key === "+" || e.key === "-") { e.preventDefault(); inputOperator(e.key); selector = `[data-op="${e.key}"]`; }
+        else if (e.key === "−") { e.preventDefault(); inputOperator("-"); selector = `[data-op="-"]`; }
+        else if (e.key === "*" || e.key === "x" || e.key === "X" || e.key === "×") { e.preventDefault(); inputOperator("*"); selector = `[data-op="*"]`; }
+        else if (e.key === "/" || e.key === "÷") { e.preventDefault(); inputOperator("/"); selector = `[data-op="/"]`; }
         else if (e.key === "Enter" || e.key === "=") { e.preventDefault(); inputEquals(); selector = `[data-action="equals"]`; }
-        else if (e.key === "Backspace") { handleCalcAction("backspace"); selector = `[data-action="backspace"]`; }
-        else if (e.key === "Escape") { handleCalcAction("clear"); selector = `[data-action="clear"]`; }
+        else if (e.key === "Backspace") { e.preventDefault(); handleCalcAction("backspace"); selector = `[data-action="backspace"]`; }
+        else if (e.key === "Escape" || e.key === "c" || e.key === "C") { handleCalcAction("clear"); selector = `[data-action="clear"]`; }
         else if (e.key === "%") { handleCalcAction("percent"); selector = `[data-action="percent"]`; }
         if (selector) {
           const keyEl = document.querySelector(selector);
@@ -4389,12 +4541,13 @@
     const casaWhtEl = document.getElementById("casaWht");
     const casaMonthsEl = document.getElementById("casaMonths");
     const casaGoalEl = document.getElementById("casaGoal");
+    const casaGoalDateEl = document.getElementById("casaGoalDate");
 
     function saveCasaDraft() {
       safeStorage.set(CASA_DRAFT_KEY, {
         currency: casaCurrencyEl.value,
         initial: casaInitialEl.value, monthly: casaMonthlyEl.value,
-        rate: casaRateEl.value, whtMode: casaWhtModeEl.value, wht: casaWhtEl.value, months: casaMonthsEl.value, goal: casaGoalEl?.value || "",
+        rate: casaRateEl.value, whtMode: casaWhtModeEl.value, wht: casaWhtEl.value, months: casaMonthsEl.value, goal: casaGoalEl?.value || "", goalDate: casaGoalDateEl?.value || "",
       });
     }
     function loadCasaDraft() {
@@ -4408,6 +4561,7 @@
       if (d.wht != null) casaWhtEl.value = d.wht;
       if (d.months != null) casaMonthsEl.value = d.months;
       if (d.goal != null && casaGoalEl) casaGoalEl.value = d.goal;
+      if (d.goalDate && casaGoalDateEl) { const pd = parseDateInput(d.goalDate); casaGoalDateEl.value = pd ? toDateInputValue(pd) : d.goalDate; }
     }
     function computeCasaState() {
       const currency = casaCurrencyEl.value;
@@ -4639,11 +4793,55 @@
           ? `<tr><td colspan="4" style="text-align:center;color:var(--text-muted);font-style:italic;padding:12px;">Showing first ${MAX_ROWS} of ${s.rows.length} months.</td></tr>`
           : "");
       }
+      function simulateCasaBalance(initial, monthly, months, annualRate, whtRate) {
+        let bal = initial;
+        const r = Math.max(0, annualRate) / 100 / 12;
+        const w = Math.min(1, Math.max(0, whtRate / 100));
+        for (let i = 0; i < months; i++) {
+          const interest = bal * r * (1 - w);
+          bal += interest + monthly;
+        }
+        return bal;
+      }
+      function solveCasaMonthlyForGoal(goalVal, initial, months, annualRate, whtRate) {
+        if (months <= 0) return null;
+        if (simulateCasaBalance(initial, 0, months, annualRate, whtRate) >= goalVal) return 0;
+        let lo = 0, hi = Math.max(1, goalVal);
+        while (simulateCasaBalance(initial, hi, months, annualRate, whtRate) < goalVal && hi < 1e12) hi *= 2;
+        for (let i = 0; i < 60; i++) {
+          const mid = (lo + hi) / 2;
+          if (simulateCasaBalance(initial, mid, months, annualRate, whtRate) >= goalVal) hi = mid;
+          else lo = mid;
+        }
+        return hi;
+      }
       const goalNoteEl = document.getElementById("casaGoalNote");
       if (goalNoteEl && casaGoalEl) {
         const goalVal = Math.max(0, parseFloat(casaGoalEl.value) || 0);
+        const goalDateRaw = casaGoalDateEl ? casaGoalDateEl.value.trim() : "";
+        const goalDateObj = goalDateRaw ? parseDateInput(goalDateRaw) : null;
         if (goalVal <= 0) {
           goalNoteEl.hidden = true;
+        } else if (goalDateRaw && !goalDateObj) {
+          goalNoteEl.hidden = false;
+          goalNoteEl.innerHTML = `Enter a valid target date in <strong>DD/MM/YYYY</strong> format.`;
+        } else if (goalDateObj) {
+          const now = new Date(); now.setHours(0, 0, 0, 0);
+          const diffDays = Math.round((goalDateObj - now) / 86400000);
+          const targetMonths = Math.max(1, Math.round(diffDays / 30.4375));
+          goalNoteEl.hidden = false;
+          if (s.initial >= goalVal) {
+            goalNoteEl.innerHTML = `Goal of <strong>${escapeHtml(formatMoney(goalVal, s.currency))}</strong> is already reached with your initial deposit.`;
+          } else if (diffDays <= 0) {
+            goalNoteEl.innerHTML = `Pick a future target date after <strong>${escapeHtml(formatDateShort(now))}</strong>.`;
+          } else {
+            const req = solveCasaMonthlyForGoal(goalVal, s.initial, targetMonths, s.annualRate, s.whtRate);
+            const diff = s.monthly - req;
+            const status = diff >= 0
+              ? `Your current deposit is on track (+${escapeHtml(formatMoney(diff, s.currency))}/mo cushion).`
+              : `Increase by <strong>${escapeHtml(formatMoney(-diff, s.currency))}/mo</strong> to hit it on time.`;
+            goalNoteEl.innerHTML = `To reach <strong>${escapeHtml(formatMoney(goalVal, s.currency))}</strong> by <strong>${escapeHtml(formatDateShort(goalDateObj))}</strong> (~${targetMonths} mo), save <strong>${escapeHtml(formatMoney(req, s.currency))}/mo</strong>. ${status}`;
+          }
         } else {
           const g = computeCasaGoalMonths(goalVal, s.initial, s.monthly, s.annualRate, s.whtRate);
           goalNoteEl.hidden = false;
@@ -4675,7 +4873,7 @@
       }
       casaWhtModeEl.addEventListener("change", () => { syncCasaWhtFromMode(); recalcCasa(); saveCasaDraft(); });
       casaWhtEl.addEventListener("input", () => { if (casaWhtModeEl.value !== "manual") casaWhtModeEl.value = "manual"; });
-      [casaCurrencyEl, casaInitialEl, casaMonthlyEl, casaRateEl, casaWhtEl, casaMonthsEl, casaGoalEl].filter(Boolean).forEach((el) => {
+      [casaCurrencyEl, casaInitialEl, casaMonthlyEl, casaRateEl, casaWhtEl, casaMonthsEl, casaGoalEl, casaGoalDateEl].filter(Boolean).forEach((el) => {
         el.addEventListener("input", () => { debouncedCasaRecalc(); debouncedCasaSave(); });
         el.addEventListener("change", () => { recalcCasa(); saveCasaDraft(); });
       });
@@ -4685,11 +4883,40 @@
       updateCasaMonthlyPresetLabels();
       document.getElementById("casaResetBtn").addEventListener("click", () => {
         casaCurrencyEl.value = "USD"; casaInitialEl.value = "1000";
-        casaMonthlyEl.value = "100"; casaRateEl.value = "2.5"; casaWhtModeEl.value = "kh-resident"; syncCasaWhtFromMode(); casaMonthsEl.value = "12"; if (casaGoalEl) casaGoalEl.value = "";
+        casaMonthlyEl.value = "100"; casaRateEl.value = "2.5"; casaWhtModeEl.value = "kh-resident"; syncCasaWhtFromMode(); casaMonthsEl.value = "12"; if (casaGoalEl) casaGoalEl.value = ""; if (casaGoalDateEl) casaGoalDateEl.value = "";
         saveCasaDraft(); recalcCasa();
         attachPresetPills(casaMonthlyEl); attachPresetPills(casaMonthsEl);
         updateCasaMonthlyPresetLabels();
         showToast("CASA simulator reset");
+      });
+      document.getElementById("casaPrintBtn")?.addEventListener("click", () => {
+        const s = computeCasaState();
+        const chartSvg = document.querySelector("#casa-view .chart-container svg")?.outerHTML || "";
+        openDashboardPdf({
+          title: "CASA Dashboard",
+          subtitle: `${s.months}-month projection`,
+          heroLabel: "Final Balance",
+          heroValue: formatMoney(s.finalBalance, s.currency),
+          heroSub: `After ${s.months} month${s.months === 1 ? "" : "s"} · ${formatDateShort(addMonths(new Date(), s.months))}`,
+          kpis: [
+            ["Initial Deposit", formatMoney(s.initial, s.currency), "Starting balance"],
+            ["Monthly Contribution", formatMoney(s.monthly, s.currency), "Added each month"],
+            ["Net Interest Earned", formatMoney(s.netInterest, s.currency), s.whtRate > 0 ? `After ${s.whtRate}% tax` : "No tax"],
+            ["Total Contributed", formatMoney(s.totalDeposits, s.currency), "Principal + top-ups"],
+            ["Gross Interest", formatMoney(s.grossInterest, s.currency), "Before tax"],
+            ["Effective APR", `${s.effectiveApr.toFixed(2)}%`, `Monthly: ${(s.monthlyRate * 100).toFixed(4)}%`],
+          ],
+          extraHtml: chartSvg ? `<div class="chart-box">${chartSvg}</div>` : "",
+          rows: [
+            ["Currency", s.currency],
+            ["Nominal Annual Rate", `${s.annualRate.toFixed(2)}%`],
+            ["Withholding Tax Rate", `${s.whtRate}%`],
+            ["Tax Withheld", formatMoney(s.whtAmount, s.currency)],
+            ["Total Deposits", formatMoney(s.totalDeposits, s.currency)],
+            ["Projected Final Balance", formatMoney(s.finalBalance, s.currency)],
+          ],
+          footerNote: "Simulation only. Actual bank rates, compounding, and tax treatment may vary.",
+        });
       });
       loadCasaDraft(); syncCasaWhtFromMode(); recalcCasa();
     }
@@ -4921,26 +5148,72 @@
     }
 
     function buildSummaryPrintHtml(title, rows, footerNote) {
-      const trs = rows.map(([k, v]) => `<tr><td style="padding:8px 0;border-bottom:1px solid #e2e8f0;color:#475569;">${escapeHtml(k)}</td><td style="padding:8px 0;border-bottom:1px solid #e2e8f0;text-align:right;font-weight:700;color:#0f172a;">${escapeHtml(v)}</td></tr>`).join("");
+      return buildDashboardPrintHtml({ title, rows, footerNote });
+    }
+    function buildDashboardPrintHtml({ title, subtitle, heroLabel, heroValue, heroSub, kpis = [], rows = [], extraHtml = "", footerNote = "" }) {
+      const kpiHtml = kpis.length
+        ? `<div class="kpi-grid">${kpis.map(([lbl, val, sub]) => `<div class="kpi-card"><div class="kpi-lbl">${escapeHtml(lbl)}</div><div class="kpi-val">${escapeHtml(val)}</div>${sub ? `<div class="kpi-sub">${escapeHtml(sub)}</div>` : ""}</div>`).join("")}</div>`
+        : "";
+      const heroHtml = heroValue != null
+        ? `<div class="hero"><div class="hero-lbl">${escapeHtml(heroLabel || "")}</div><div class="hero-val">${escapeHtml(heroValue)}</div>${heroSub ? `<div class="hero-sub">${escapeHtml(heroSub)}</div>` : ""}</div>`
+        : "";
+      const trs = rows.map(([k, v], i) => `<tr class="${i % 2 ? "alt" : ""}"><td>${escapeHtml(k)}</td><td class="r">${escapeHtml(v)}</td></tr>`).join("");
+      const tableHtml = rows.length ? `<h2>Summary Details</h2><table>${trs}</table>` : "";
       return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${escapeHtml(title)}</title>
-        <style>body{font-family:Inter,system-ui,sans-serif;max-width:640px;margin:28px auto;padding:0 20px;color:#0f172a;}
-        h1{font-size:20px;margin:0 0 4px;} .sub{color:#64748b;font-size:13px;margin-bottom:20px;}
-        table{width:100%;border-collapse:collapse;font-size:14px;}
-        .note{margin-top:18px;font-size:12px;color:#64748b;}
-        @media print{button{display:none;}}</style></head><body>
-        <h1>${escapeHtml(title)}</h1>
-        <div class="sub">Generated by Qikcalculator · ${escapeHtml(new Date().toLocaleDateString())}</div>
-        <table>${trs}</table>
-        <div class="note">${escapeHtml(footerNote || "")}</div>
-        <div style="margin-top:20px;"><button onclick="window.print()" style="padding:8px 16px;background:#0284c7;color:#fff;border:none;border-radius:8px;cursor:pointer;font-weight:600;">Print</button></div>
+        <style>
+          @page{size:A4;margin:14mm;}
+          *{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+          body{font-family:Inter,system-ui,-apple-system,sans-serif;max-width:740px;margin:20px auto;padding:0 18px;color:#0f172a;background:#fff;}
+          .top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #0284c7;padding-bottom:10px;margin-bottom:18px;}
+          .brand{font-size:13px;font-weight:700;color:#0284c7;letter-spacing:0.04em;text-transform:uppercase;}
+          h1{font-size:22px;margin:2px 0 0;color:#0f172a;}
+          .sub{color:#64748b;font-size:12px;text-align:right;}
+          .hero{background:linear-gradient(135deg,#0ea5e9,#0369a1);color:#fff;border-radius:14px;padding:18px 22px;margin-bottom:16px;}
+          .hero-lbl{font-size:11px;text-transform:uppercase;letter-spacing:0.06em;opacity:0.9;font-weight:600;}
+          .hero-val{font-size:32px;font-weight:800;margin:4px 0;font-variant-numeric:tabular-nums;}
+          .hero-sub{font-size:13px;opacity:0.92;}
+          .kpi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px;}
+          .kpi-card{background:#f0f9ff;border:1px solid #bae6fd;border-radius:10px;padding:11px 12px;}
+          .kpi-lbl{font-size:11px;color:#475569;font-weight:600;}
+          .kpi-val{font-size:16px;font-weight:800;color:#0f172a;margin-top:3px;font-variant-numeric:tabular-nums;}
+          .kpi-sub{font-size:10px;color:#64748b;margin-top:2px;}
+          h2{font-size:14px;color:#0f172a;margin:16px 0 8px;}
+          table{width:100%;border-collapse:collapse;font-size:13px;}
+          td{padding:8px 10px;border-bottom:1px solid #e2e8f0;color:#334155;}
+          td.r{text-align:right;font-weight:700;color:#0f172a;font-variant-numeric:tabular-nums;}
+          tr.alt td{background:#f8fafc;}
+          .chart-box{margin:16px 0;padding:12px;border:1px solid #e2e8f0;border-radius:12px;text-align:center;}
+          .chart-box svg{max-width:100%;height:auto;max-height:220px;}
+          .note{margin-top:16px;padding-top:10px;border-top:1px solid #e2e8f0;font-size:11px;color:#64748b;}
+          .actions{margin-top:18px;display:flex;gap:8px;}
+          @media print{.actions{display:none;} body{margin:0;padding:0;}}
+        </style></head><body>
+        <div class="top">
+          <div><div class="brand">Qikcalculator</div><h1>${escapeHtml(title)}</h1></div>
+          <div class="sub">${escapeHtml(subtitle || "Dashboard Report")}<br>${escapeHtml(formatDateShort(new Date()))}</div>
+        </div>
+        ${heroHtml}${kpiHtml}${extraHtml}${tableHtml}
+        ${footerNote ? `<div class="note">${escapeHtml(footerNote)}</div>` : ""}
+        <div class="actions">
+          <button onclick="window.print()" style="padding:9px 18px;background:#0284c7;color:#fff;border:none;border-radius:8px;cursor:pointer;font-weight:600;">Save as PDF / Print</button>
+          <button onclick="window.close()" style="padding:9px 14px;background:#e2e8f0;color:#0f172a;border:none;border-radius:8px;cursor:pointer;font-weight:600;">Close</button>
+        </div>
+        <script>window.addEventListener("load",function(){setTimeout(function(){try{window.print();}catch(e){}},250);});<\/script>
       </body></html>`;
+    }
+    function openDashboardPdf(payload) {
+      const win = window.open("", "_blank");
+      if (!win) { showToast("Allow pop-ups to save as PDF"); return; }
+      win.document.open();
+      win.document.write(buildDashboardPrintHtml(payload));
+      win.document.close();
     }
 
     function recalcTerm() {
       const s = computeTermState();
       document.getElementById("termMaturityValue").textContent = formatHeroMoney(s.maturityValue, s.currency);
       document.getElementById("termMaturitySub").textContent =
-        `Matures on ${s.maturityDate.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" })}`;
+        `Matures on ${formatDateShort(s.maturityDate)}`;
       document.getElementById("termPrincipalDisplay").textContent = formatMoney(s.principal, s.currency);
       document.getElementById("termTotalInterest").textContent = formatMoney(s.netInterest, s.currency);
       if (termRateLabelEl) termRateLabelEl.textContent = s.rateMode === "monthly" ? "Monthly Interest Rate (%)" : "Annual Interest Rate (%)";
@@ -5022,24 +5295,32 @@
       attachPresetPills(termMonthsEl);
       document.getElementById("termPrintBtn")?.addEventListener("click", () => {
         const s = computeTermState();
-        const win = window.open("", "_blank");
-        if (!win) { showToast("Allow pop-ups to print summary"); return; }
-        const rows = [
-          ["Principal Amount", formatMoney(s.principal, s.currency)],
-          ["Total Added", formatMoney(s.totalAdded, s.currency)],
-          ["Interest Rate", `${s.rawRate}% (${s.rateMode})`],
-          ["Term", `${s.termMonths} months`],
-          ["Compounding", s.compoundingLabel],
-          ["Gross Interest", formatMoney(s.totalInterest, s.currency)],
-          ["Withholding Tax (" + s.whtRate + "%)", `−${formatMoney(s.whtAmount, s.currency)}`],
-          ["Net Interest", formatMoney(s.netInterest, s.currency)],
-          ["Effective Annual Yield", `${s.effectiveAnnualYield.toFixed(2)}%`],
-          ["Maturity Value", formatMoney(s.maturityValue, s.currency)],
-          ["Maturity Date", s.maturityDate.toLocaleDateString()],
-        ];
-        win.document.open();
-        win.document.write(buildSummaryPrintHtml("Term Deposit Summary", rows, "Simulation only. Actual bank terms and tax treatment may differ."));
-        win.document.close();
+        const chartSvg = document.querySelector("#termGrowthChart svg")?.outerHTML || "";
+        openDashboardPdf({
+          title: "Term Deposit Dashboard",
+          subtitle: `${s.termMonths}-month deposit`,
+          heroLabel: "Maturity Value",
+          heroValue: formatMoney(s.maturityValue, s.currency),
+          heroSub: `Matures on ${formatDateShort(s.maturityDate)}`,
+          kpis: [
+            ["Principal Amount", formatMoney(s.principal, s.currency), "Opening deposit"],
+            ["Net Interest", formatMoney(s.netInterest, s.currency), s.whtRate > 0 ? `After ${s.whtRate}% tax` : "No tax"],
+            ["Effective Annual Yield", `${s.effectiveAnnualYield.toFixed(2)}%`, s.compoundingLabel],
+            ["Total Added", formatMoney(s.totalAdded, s.currency), "Principal + top-ups"],
+            ["Gross Interest", formatMoney(s.totalInterest, s.currency), "Before withholding"],
+            ["Tax Withheld", formatMoney(s.whtAmount, s.currency), `${s.whtRate}% WHT`],
+          ],
+          extraHtml: chartSvg ? `<div class="chart-box">${chartSvg}</div>` : "",
+          rows: [
+            ["Currency", s.currency],
+            ["Interest Rate", `${s.rawRate}% (${s.rateMode})`],
+            ["Term", `${s.termMonths} months`],
+            ["Compounding", s.compoundingLabel],
+            ["Maturity Date", formatDateShort(s.maturityDate)],
+            ["Maturity Value", formatMoney(s.maturityValue, s.currency)],
+          ],
+          footerNote: "Simulation only. Actual bank terms and tax treatment may differ.",
+        });
       });
       document.getElementById("termResetBtn").addEventListener("click", () => {
         termCurrencyEl.value = "USD"; termPrincipalEl.value = "1000";
@@ -5080,7 +5361,7 @@
       if (d.apr != null) ccAprEl.value = d.apr;
       if (d.minPct != null) ccMinPctEl.value = d.minPct;
       if (d.netIncome != null) ccNetIncomeEl.value = d.netIncome;
-      if (d.invoiceDate) ccInvoiceDateEl.value = d.invoiceDate;
+      if (d.invoiceDate) { const pd = parseDateInput(d.invoiceDate); ccInvoiceDateEl.value = pd ? toDateInputValue(pd) : d.invoiceDate; }
       if (d.payment != null) ccPaymentNumEl.value = d.payment;
     }
     function computeCcMinPayment() {
@@ -5414,6 +5695,34 @@
         ccPaymentNumEl.value = "150"; ccTargetMonthsEl.value = "";
         syncCcSlider(); saveCcDraft(); recalcCC();
         showToast("Credit card simulator reset");
+      });
+      document.getElementById("ccPrintBtn")?.addEventListener("click", () => {
+        const g = (id) => (document.getElementById(id)?.textContent || "—").trim();
+        const chartSvg = document.querySelector("#ccCurveChart svg")?.outerHTML || "";
+        const donutSvg = document.querySelector("#cc-view .donut-svg-box")?.outerHTML || "";
+        openDashboardPdf({
+          title: "Credit Card Payoff Dashboard",
+          subtitle: `Invoice anchor ${ccInvoiceDateEl?.value || formatDateShort(new Date())}`,
+          heroLabel: "Months to Pay Off",
+          heroValue: g("ccMonthsToPayoff"),
+          heroSub: g("ccMonthsSub"),
+          kpis: [
+            ["Current Balance", g("ccBalanceDisplay"), "Starting debt"],
+            ["Monthly Repayment", g("ccPaymentDisplay"), "Planned payment"],
+            ["Total Interest", g("ccTotalInterest"), "Lifetime interest"],
+            ["Total Paid", g("ccTotalPaid"), "Principal + interest"],
+            ["Debt-Free Date", g("ccDebtFreeDate"), g("ccDebtFreeSub")],
+            ["Minimum Payment", g("ccMinPayment"), g("ccMinPaymentSub")],
+          ],
+          extraHtml: chartSvg ? `<div class="chart-box">${chartSvg}</div>` : (donutSvg ? `<div class="chart-box">${donutSvg}</div>` : ""),
+          rows: [
+            ["Currency", ccCurrencyEl?.value || "USD"],
+            ["APR", `${ccAprEl?.value || "0"}%`],
+            ["Next Invoice Date", g("ccNextInvoice")],
+            ["Payoff Comparison", g("ccComparisonNote")],
+          ],
+          footerNote: "Simulation only. Actual statement dates, fees, and daily interest calculations may differ.",
+        });
       });
       document.querySelectorAll("#ccBoostPills .boost-pill").forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -5867,14 +6176,14 @@ function solveLoanTermFromPayment(payment) {
       document.getElementById("loanPrintBtn")?.addEventListener("click", () => {
         const s = computeLoanState();
         const imp = computeLoanExtraImpact(s);
-        const win = window.open("", "_blank");
-        if (!win) { showToast("Allow pop-ups to print summary"); return; }
+        const heroVal = formatMoney(s.method === "annuity" ? s.fixedPayment : s.firstPayment, s.currency);
+        const chartSvg = document.querySelector("#loan-view .chart-container svg")?.outerHTML || "";
         const rows = [
+          ["Currency", s.currency],
           ["Loan Amount", formatMoney(s.principal, s.currency)],
           ["APR", `${(s.annualApr || 0).toFixed(2)}%`],
           ["Term", `${s.termMonths} months`],
           ["Payment Method", s.method === "annuity" ? "Annuity (fixed)" : "Linear (decreasing)"],
-          [s.method === "annuity" ? "Monthly Payment" : "First Payment", formatMoney(s.method === "annuity" ? s.fixedPayment : s.firstPayment, s.currency)],
           ["Total Interest", formatMoney(s.totalInterest, s.currency)],
           ["Total Paid", formatMoney(s.totalPaid, s.currency)],
           ["Effective APR", `${s.effectiveApr.toFixed(2)}%`],
@@ -5884,9 +6193,24 @@ function solveLoanTermFromPayment(payment) {
           rows.push(["New Payoff Term", `${imp.newMonths} months (${imp.monthsSaved} mo saved)`]);
           rows.push(["Interest Saved", formatMoney(imp.interestSaved, s.currency)]);
         }
-        win.document.open();
-        win.document.write(buildSummaryPrintHtml("Loan Repayment Summary", rows, "Simulation only. Actual loan terms, origination fees, and insurance may differ."));
-        win.document.close();
+        openDashboardPdf({
+          title: "Loan Repayment Dashboard",
+          subtitle: s.method === "annuity" ? "Annuity (fixed payment)" : "Linear (decreasing payment)",
+          heroLabel: s.method === "annuity" ? "Monthly Payment" : "First Month Payment",
+          heroValue: heroVal,
+          heroSub: `${s.termMonths} months at ${(s.annualApr || 0).toFixed(2)}% APR`,
+          kpis: [
+            ["Loan Amount", formatMoney(s.principal, s.currency), "Principal borrowed"],
+            ["Total Interest", formatMoney(s.totalInterest, s.currency), "Interest cost"],
+            ["Total Paid", formatMoney(s.totalPaid, s.currency), "Principal + interest"],
+            ["Effective APR", `${s.effectiveApr.toFixed(2)}%`, "Annualized cost"],
+            ["Extra Payment", imp ? `+${formatMoney(imp.extra, s.currency)}/mo` : "None", imp ? `${imp.monthsSaved} mo saved` : "Standard schedule"],
+            ["Interest Saved", imp ? formatMoney(imp.interestSaved, s.currency) : formatMoney(0, s.currency), imp ? `Payoff in ${imp.newMonths} mo` : "No extra payment"],
+          ],
+          extraHtml: chartSvg ? `<div class="chart-box">${chartSvg}</div>` : "",
+          rows,
+          footerNote: "Simulation only. Actual loan terms, origination fees, and insurance may differ.",
+        });
       });
       document.getElementById("loanResetBtn").addEventListener("click", () => {
         loanCurrencyEl.value = "USD"; loanAmountEl.value = "10000";
@@ -5912,6 +6236,8 @@ function solveLoanTermFromPayment(payment) {
     const shiftStartEl = document.getElementById("shiftStart");
     const shiftEndEl = document.getElementById("shiftEnd");
     const shiftBreakEl = document.getElementById("shiftBreak");
+    const tenureStartEl = document.getElementById("tenureStart");
+    const tenureAsOfEl = document.getElementById("tenureAsOf");
 
 
     function saveDateDraft() {
@@ -5924,13 +6250,15 @@ function solveLoanTermFromPayment(payment) {
         holidays: dateHolidaysEl?.value || "0",
         addBase: addBaseDateEl?.value || "",
         addDays: addDaysCountEl?.value || "30",
+        tenureStart: tenureStartEl?.value || "",
+        tenureAsOf: tenureAsOfEl?.value || "",
       });
     }
     function loadDateDraft() {
       const d = safeStorage.get(DATE_DRAFT_KEY);
       if (!d || typeof d !== "object") return;
-      if (d.start) dateStartEl.value = d.start;
-      if (d.end) dateEndEl.value = d.end;
+      if (d.start) { const pd = parseDateInput(d.start); dateStartEl.value = pd ? toDateInputValue(pd) : d.start; }
+      if (d.end) { const pd = parseDateInput(d.end); dateEndEl.value = pd ? toDateInputValue(pd) : d.end; }
       setSelectValue(dateWorkWeekEl, d.workWeek);
       if (d.hoursPerDay != null) dateHoursPerDayEl.value = d.hoursPerDay;
       if (d.includeEnd != null) dateIncludeEndEl.checked = Boolean(d.includeEnd);
@@ -5938,8 +6266,10 @@ function solveLoanTermFromPayment(payment) {
       if (d.shiftEnd) shiftEndEl.value = d.shiftEnd;
       if (d.shiftBreak != null) shiftBreakEl.value = d.shiftBreak;
       if (d.holidays != null && dateHolidaysEl) dateHolidaysEl.value = d.holidays;
-      if (d.addBase && addBaseDateEl) addBaseDateEl.value = d.addBase;
+      if (d.addBase && addBaseDateEl) { const pd = parseDateInput(d.addBase); addBaseDateEl.value = pd ? toDateInputValue(pd) : d.addBase; }
       if (d.addDays != null && addDaysCountEl) addDaysCountEl.value = d.addDays;
+      if (d.tenureStart && tenureStartEl) { const pd = parseDateInput(d.tenureStart); tenureStartEl.value = pd ? toDateInputValue(pd) : d.tenureStart; }
+      if (d.tenureAsOf && tenureAsOfEl) { const pd = parseDateInput(d.tenureAsOf); tenureAsOfEl.value = pd ? toDateInputValue(pd) : d.tenureAsOf; }
     }
     function setThisMonthDates(offsetMonths = 0) {
       const now = new Date();
@@ -5949,18 +6279,36 @@ function solveLoanTermFromPayment(payment) {
       dateEndEl.value = toDateInputValue(last);
       recalcDateHours(); saveDateDraft();
     }
+    function parseTimeInput(val) {
+      const m = String(val || "").trim().match(/^(\d{1,2}):(\d{2})$/);
+      if (!m) return null;
+      const h = parseInt(m[1], 10);
+      const min = parseInt(m[2], 10);
+      if (!Number.isFinite(h) || !Number.isFinite(min) || h < 0 || h > 23 || min < 0 || min > 59) return null;
+      return { h, min, totalMin: h * 60 + min };
+    }
+    function formatTimeMask(raw) {
+      let s = String(raw || "").trim();
+      const hasSingleColon = /^\d:$/.test(s);
+      if (/^\d:/.test(s)) s = "0" + s;
+      const digits = s.replace(/\D/g, "").slice(0, 4);
+      if (hasSingleColon) return `${digits}:`;
+      if (digits.length > 2) return `${digits.slice(0, 2)}:${digits.slice(2)}`;
+      return digits;
+    }
     function computeShiftHours() {
-      const [sh, sm] = (shiftStartEl.value || "00:00").split(":").map(Number);
-      const [eh, em] = (shiftEndEl.value || "00:00").split(":").map(Number);
-      let startMin = (sh || 0) * 60 + (sm || 0);
-      let endMin = (eh || 0) * 60 + (em || 0);
+      const s = parseTimeInput(shiftStartEl ? shiftStartEl.value : "");
+      const e = parseTimeInput(shiftEndEl ? shiftEndEl.value : "");
+      const brk = Math.max(0, parseInt(shiftBreakEl ? shiftBreakEl.value : "0", 10) || 0);
+      if (!s || !e) return { valid: false, netMin: 0, decimalHrs: 0, brk, overnight: false };
+      let startMin = s.totalMin;
+      let endMin = e.totalMin;
       let overnight = false;
       if (endMin < startMin) { endMin += 24 * 60; overnight = true; }
       const rawMin = Math.max(0, endMin - startMin);
-      const brk = Math.max(0, parseInt(shiftBreakEl.value, 10) || 0);
       const netMin = Math.max(0, rawMin - brk);
       const decimalHrs = netMin / 60;
-      return { netMin, decimalHrs, brk, overnight };
+      return { valid: true, netMin, decimalHrs, brk, overnight };
     }
     function recalcDateHours() {
       const s = parseDateInput(dateStartEl.value);
@@ -6005,15 +6353,72 @@ function solveLoanTermFromPayment(payment) {
       document.getElementById("dateAllHours").textContent = `${(totalDays * 24).toLocaleString("en-US")} hrs`;
 
       const sh = computeShiftHours();
-      const hh = Math.floor(sh.netMin / 60);
-      const mm = sh.netMin % 60;
-      document.getElementById("shiftDuration").textContent = `${hh}h ${String(mm).padStart(2, "0")}m`;
-      document.getElementById("shiftSpanNote").textContent = sh.brk > 0 ? `${sh.brk} min break deducted` : "No break deducted";
-      document.getElementById("shiftDecimal").textContent = `${sh.decimalHrs.toFixed(2)} hrs`;
+      if (!sh.valid) {
+        document.getElementById("shiftDuration").textContent = "—";
+        document.getElementById("shiftSpanNote").textContent = "Enter valid HH:MM (00:00–23:59)";
+        document.getElementById("shiftDecimal").textContent = "—";
+      } else {
+        const hh = Math.floor(sh.netMin / 60);
+        const mm = sh.netMin % 60;
+        const brkNote = sh.brk > 0 ? `${sh.brk} min break deducted` : "No break deducted";
+        document.getElementById("shiftDuration").textContent = `${hh}h ${String(mm).padStart(2, "0")}m`;
+        document.getElementById("shiftSpanNote").textContent = sh.overnight ? `Overnight · ${brkNote}` : brkNote;
+        document.getElementById("shiftDecimal").textContent = `${sh.decimalHrs.toFixed(2)} hrs`;
+      }
       updateStickyResult();
     }
     const debouncedDateSave = debounce(saveDateDraft, 300);
 
+    function computeTenure(startD, asOfD) {
+      if (!startD || !asOfD) return null;
+      const s = new Date(startD.getFullYear(), startD.getMonth(), startD.getDate());
+      const e = new Date(asOfD.getFullYear(), asOfD.getMonth(), asOfD.getDate());
+      if (e < s) return { future: true, years: 0, months: 0, days: 0, totalDays: 0, nextAnniv: null };
+      let years = e.getFullYear() - s.getFullYear();
+      let months = e.getMonth() - s.getMonth();
+      let days = e.getDate() - s.getDate();
+      if (days < 0) {
+        months -= 1;
+        const prevMonthDays = new Date(e.getFullYear(), e.getMonth(), 0).getDate();
+        days += prevMonthDays;
+      }
+      if (months < 0) {
+        years -= 1;
+        months += 12;
+      }
+      const totalDays = Math.round((e - s) / 86400000);
+      let nextAnniv = new Date(e.getFullYear(), s.getMonth(), s.getDate());
+      if (nextAnniv <= e) nextAnniv = new Date(e.getFullYear() + 1, s.getMonth(), s.getDate());
+      return { future: false, years, months, days, totalDays, nextAnniv };
+    }
+    function recalcTenure() {
+      const exactEl = document.getElementById("tenureExact");
+      const subEl = document.getElementById("tenureSub");
+      const daysEl = document.getElementById("tenureTotalDays");
+      const annivEl = document.getElementById("tenureNextAnniv");
+      if (!exactEl || !tenureStartEl || !tenureAsOfEl) return;
+      const s = parseDateInput(tenureStartEl.value);
+      const a = parseDateInput(tenureAsOfEl.value) || new Date();
+      if (!s) {
+        exactEl.textContent = "—";
+        subEl.textContent = tenureStartEl.value.trim() ? "Enter valid DD/MM/YYYY" : "Enter a start date";
+        daysEl.textContent = "—";
+        annivEl.textContent = "Next anniversary: —";
+        return;
+      }
+      const t = computeTenure(s, a);
+      if (t.future) {
+        exactEl.textContent = "—";
+        subEl.textContent = "Start date is after As of date";
+        daysEl.textContent = "—";
+        annivEl.textContent = "Next anniversary: —";
+        return;
+      }
+      exactEl.textContent = `${t.years}y ${t.months}m ${t.days}d`;
+      subEl.textContent = `${formatDateShort(s)} → ${formatDateShort(a)}`;
+      daysEl.textContent = `${t.totalDays.toLocaleString("en-US")} days`;
+      annivEl.textContent = `Next anniversary: ${formatDateShort(t.nextAnniv)}`;
+    }
     function recalcDateAdd() {
       if (!addBaseDateEl || !addDaysCountEl || !addResultDateEl) return;
       const b = parseDateInput(addBaseDateEl.value);
@@ -6021,7 +6426,7 @@ function solveLoanTermFromPayment(payment) {
       if (!b) { addResultDateEl.textContent = "—"; return; }
       const d = new Date(b);
       d.setDate(d.getDate() + n);
-      addResultDateEl.textContent = d.toLocaleDateString(undefined, { weekday: "short", year: "numeric", month: "short", day: "numeric" });
+      addResultDateEl.textContent = formatDateShort(d);
     }
 
     function initDateHours() {
@@ -6046,6 +6451,7 @@ function solveLoanTermFromPayment(payment) {
       });
       document.getElementById("sendShiftOtBtn").addEventListener("click", () => {
         const sh = computeShiftHours();
+        if (!sh.valid) { showToast("Enter valid start and end times (HH:MM)"); return; }
         if (sh.decimalHrs <= 0) { showToast("No hours in this shift"); return; }
         const reg = otTiers.find((t) => t.id === "reg") || otTiers[0];
         if (!reg) return;
@@ -6057,6 +6463,9 @@ function solveLoanTermFromPayment(payment) {
       document.getElementById("dateResetBtn").addEventListener("click", () => {
         dateWorkWeekEl.value = "5"; dateHoursPerDayEl.value = "8"; dateIncludeEndEl.checked = true; if (dateHolidaysEl) dateHolidaysEl.value = "0";
         shiftStartEl.value = "08:00"; shiftEndEl.value = "17:30"; shiftBreakEl.value = "60";
+        if (tenureStartEl) tenureStartEl.value = "";
+        if (tenureAsOfEl) tenureAsOfEl.value = toDateInputValue(new Date());
+        recalcTenure();
         setThisMonthDates(0); showToast("Date & Hours reset");
       });
       if (addBaseDateEl && addDaysCountEl) {
@@ -6066,9 +6475,26 @@ function solveLoanTermFromPayment(payment) {
         });
         attachPresetPills(addDaysCountEl);
       }
+      if (tenureStartEl && tenureAsOfEl) {
+        [tenureStartEl, tenureAsOfEl].forEach((el) => {
+          el.addEventListener("input", () => { recalcTenure(); debouncedDateSave(); });
+          el.addEventListener("change", () => { recalcTenure(); saveDateDraft(); });
+        });
+        document.getElementById("tenureTodayBtn")?.addEventListener("click", () => {
+          tenureAsOfEl.value = toDateInputValue(new Date());
+          recalcTenure(); saveDateDraft();
+        });
+        document.getElementById("tenureClearBtn")?.addEventListener("click", () => {
+          tenureStartEl.value = "";
+          tenureAsOfEl.value = toDateInputValue(new Date());
+          recalcTenure(); saveDateDraft();
+        });
+      }
       loadDateDraft();
       if (addBaseDateEl && !addBaseDateEl.value) addBaseDateEl.value = toDateInputValue(new Date());
+      if (tenureAsOfEl && !tenureAsOfEl.value) tenureAsOfEl.value = toDateInputValue(new Date());
       recalcDateAdd();
+      recalcTenure();
       recalcDateHours();
     }
 
@@ -6451,17 +6877,18 @@ function solveLoanTermFromPayment(payment) {
         const wrap = document.createElement("div");
         wrap.className = "qik-affix-wrap" + (sp.curEl ? " has-prefix" : "") + (sp.suf ? " has-suffix" : "");
         inp.parentNode.insertBefore(wrap, inp);
+        let preEl = null;
         if (sp.curEl) {
-          const pre = document.createElement("span");
-          pre.className = "qik-affix-pre";
+          preEl = document.createElement("span");
+          preEl.className = "qik-affix-pre";
           const sel = document.getElementById(sp.curEl);
-          const syncPre = () => { pre.textContent = symFor(sel ? sel.value : "USD"); };
+          const syncPre = () => { preEl.textContent = symFor(sel ? sel.value : "USD"); };
           syncPre();
           sel?.addEventListener("change", syncPre);
           sel?.addEventListener("input", syncPre);
-          wrap.appendChild(pre);
         }
         wrap.appendChild(inp);
+        if (preEl) wrap.appendChild(preEl);
         if (sp.suf) {
           const suf = document.createElement("span");
           suf.className = "qik-affix-suf";
@@ -6516,6 +6943,23 @@ function solveLoanTermFromPayment(payment) {
       };
       attachSliderBubble("ccPaymentSlider", "ccPaymentBigValue");
       attachSliderBubble("loanPaymentSlider", "loanPaymentBigValue");
+
+      // Auto-format manual DD/MM/YYYY date and HH:MM time inputs in capture phase so masks apply before calculations
+      document.addEventListener("input", (ev) => {
+        const inp = ev.target;
+        if (!inp || inp.tagName !== "INPUT") return;
+        if (inp.classList.contains("date-manual-input")) {
+          const digits = inp.value.replace(/\D/g, "").slice(0, 8);
+          let out = digits;
+          if (digits.length > 4) out = `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4)}`;
+          else if (digits.length > 2) out = `${digits.slice(0, 2)}/${digits.slice(2)}`;
+          if (inp.value !== out) inp.value = out;
+        } else if (inp.classList.contains("time-manual-input")) {
+          const out = formatTimeMask(inp.value);
+          if (inp.value !== out) inp.value = out;
+        }
+      }, true);
+
     }
 
     /* ================= BOOTSTRAP ================= */
