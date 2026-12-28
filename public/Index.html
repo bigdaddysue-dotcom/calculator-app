@@ -2024,6 +2024,28 @@
       .btn-row .btn { flex: 1 1 auto; }
     }
   </style>
+
+<style>
+  .qik-ai-launcher{position:fixed;right:22px;bottom:22px;z-index:9998;border:0;border-radius:999px;padding:13px 18px;background:#0284c7;color:#fff;font:700 14px/1.2 system-ui,sans-serif;box-shadow:0 8px 28px #0284c755;cursor:pointer}
+  .qik-ai-panel{position:fixed;right:22px;bottom:82px;z-index:9999;width:min(390px,calc(100vw - 28px));height:min(590px,calc(100dvh - 115px));display:none;flex-direction:column;background:var(--surface,#fff);color:var(--text,#0f172a);border:1px solid var(--border,#e2e8f0);border-radius:18px;box-shadow:0 18px 60px #0f172a35;overflow:hidden;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+  .qik-ai-panel.open{display:flex}
+  .qik-ai-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:var(--surface-alt,#f8fafc);border-bottom:1px solid var(--border,#e2e8f0)}
+  .qik-ai-head strong{font-size:15px}.qik-ai-head small{display:block;color:var(--text-muted,#64748b);font-size:11px;margin-top:2px}
+  .qik-ai-close{border:0;background:transparent;color:var(--text,#0f172a);font-size:23px;cursor:pointer;padding:2px 7px}
+  .qik-ai-messages{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+  .qik-ai-msg{max-width:91%;padding:10px 12px;border-radius:13px;font-size:13px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+  .qik-ai-msg.user{align-self:flex-end;background:#dbeafe;color:#1e3a8a;border-bottom-right-radius:4px}
+  .qik-ai-msg.assistant{align-self:flex-start;background:var(--surface-alt,#f8fafc);border:1px solid var(--border,#e2e8f0);border-bottom-left-radius:4px}
+  .qik-ai-msg.error{border-color:#fca5a5;color:#b91c1c}
+  .qik-ai-calc{align-self:stretch;border:1px solid var(--border,#e2e8f0);border-radius:12px;padding:11px;background:var(--surface,#fff);font-size:12px}
+  .qik-ai-calc h4{margin:0 0 8px;font-size:13px}.qik-ai-kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px}.qik-ai-kpi{padding:8px;border-radius:9px;background:var(--surface-alt,#f8fafc)}.qik-ai-kpi span{display:block;color:var(--text-muted,#64748b);font-size:10px}.qik-ai-kpi b{display:block;margin-top:3px;font-size:13px;overflow-wrap:anywhere}
+  .qik-ai-applied{margin-top:9px;color:var(--text-muted,#64748b);font-size:11px}
+  .qik-ai-suggestions{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 10px}.qik-ai-suggestions button{border:1px solid var(--border,#e2e8f0);border-radius:999px;background:var(--surface-alt,#f8fafc);color:var(--text,#0f172a);padding:6px 9px;font-size:11px;cursor:pointer}
+  .qik-ai-form{display:flex;gap:8px;padding:11px;border-top:1px solid var(--border,#e2e8f0)}.qik-ai-form textarea{flex:1;min-width:0;resize:none;max-height:90px;border:1px solid var(--border,#cbd5e1);border-radius:11px;background:var(--surface,#fff);color:var(--text,#0f172a);padding:10px;font:13px system-ui,sans-serif}.qik-ai-form button{border:0;border-radius:10px;background:#0284c7;color:#fff;padding:0 14px;font-weight:700;cursor:pointer}.qik-ai-form button:disabled{opacity:.5;cursor:wait}
+  .qik-ai-foot{padding:0 12px 10px;color:var(--text-muted,#64748b);font-size:10px}
+  @media(max-width:520px){.qik-ai-launcher{right:14px;bottom:14px}.qik-ai-panel{right:8px;bottom:72px;width:calc(100vw - 16px);height:calc(100dvh - 90px)}}
+</style>
+
 </head>
 <body>
   <a class="skip-link" href="#ot-view">Skip to calculator</a>
@@ -6979,5 +7001,73 @@ function solveLoanTermFromPayment(payment) {
     }
     initApp();
   </script>
+
+<div id="qikAiPanel" class="qik-ai-panel" role="dialog" aria-label="Qikcalculator AI assistant" aria-modal="false">
+  <div class="qik-ai-head"><div><strong>Qikcalculator AI</strong><small>Loan assistant · calculations use a fixed formula</small></div><button type="button" id="qikAiClose" class="qik-ai-close" aria-label="Close assistant">×</button></div>
+  <div id="qikAiMessages" class="qik-ai-messages" aria-live="polite"><div class="qik-ai-msg assistant">Hi! I can calculate loan repayments and explain the results. Try: “Calculate a $3,500 loan at 7% APR for 12 months.”</div></div>
+  <div class="qik-ai-suggestions"><button type="button" data-prompt="Calculate a USD 3,500 loan at 7% APR for 12 months using annuity.">Example loan</button><button type="button" data-prompt="Compare annuity and linear repayment for a USD 5,000 loan at 8% for 24 months.">Compare methods</button></div>
+  <form id="qikAiForm" class="qik-ai-form"><textarea id="qikAiInput" rows="2" maxlength="1500" placeholder="Ask about a loan…" aria-label="Ask the loan assistant"></textarea><button id="qikAiSend" type="submit">Send</button></form>
+  <div class="qik-ai-foot">Estimates only. Do not enter account numbers, card details, passwords, or other sensitive information.</div>
+</div>
+<button type="button" id="qikAiLauncher" class="qik-ai-launcher" aria-expanded="false">✦ Ask AI</button>
+<script>
+(() => {
+  const panel = document.getElementById('qikAiPanel');
+  const launcher = document.getElementById('qikAiLauncher');
+  const close = document.getElementById('qikAiClose');
+  const form = document.getElementById('qikAiForm');
+  const input = document.getElementById('qikAiInput');
+  const send = document.getElementById('qikAiSend');
+  const messagesEl = document.getElementById('qikAiMessages');
+  const history = [];
+  let busy = false;
+  const money = (value, currency) => new Intl.NumberFormat(undefined, {style:'currency', currency, maximumFractionDigits: currency==='KHR'?0:2}).format(Number(value)||0);
+  function addMessage(role, text, error=false) {
+    const el = document.createElement('div');
+    el.className = `qik-ai-msg ${role}${error?' error':''}`;
+    el.textContent = text;
+    messagesEl.appendChild(el);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+  }
+  function addCalculation(calc) {
+    if (!calc || !calc.result || !calc.inputs) return;
+    const r=calc.result, i=calc.inputs;
+    const card=document.createElement('div'); card.className='qik-ai-calc';
+    const title=document.createElement('h4'); title.textContent=`Verified ${i.method==='linear'?'linear':'annuity'} calculation`; card.appendChild(title);
+    const grid=document.createElement('div'); grid.className='qik-ai-kpis';
+    const items=[['Monthly payment', i.method==='annuity'?money(r.fixedPayment,i.currency):`${money(r.firstPayment,i.currency)} → ${money(r.lastPayment,i.currency)}`],['Total interest',money(r.totalInterest,i.currency)],['Total repayment',money(r.totalPaid,i.currency)],['Effective APR',`${r.effectiveApr.toFixed(2)}%`]];
+    if (r.debtToIncomePercent!==null && r.debtToIncomePercent!==undefined) items.push(['Payment / income',`${r.debtToIncomePercent.toFixed(1)}%`]);
+    for (const [label,value] of items){const box=document.createElement('div');box.className='qik-ai-kpi';const l=document.createElement('span');l.textContent=label;const v=document.createElement('b');v.textContent=value;box.append(l,v);grid.appendChild(box)}
+    card.appendChild(grid);
+    const note=document.createElement('div');note.className='qik-ai-applied';note.textContent='These inputs have also been loaded into the Loan tab.';card.appendChild(note);
+    messagesEl.appendChild(card); messagesEl.scrollTop=messagesEl.scrollHeight;
+    // Keep the existing Loan tab in sync with the verified tool inputs.
+    const set=(id,value)=>{const el=document.getElementById(id);if(!el)return;el.value=String(value);el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));};
+    set('loanCurrency',i.currency); set('loanAmount',i.principal); set('loanApr',i.apr); set('loanTerm',i.termMonths);
+    if (i.monthlyIncome!==null && i.monthlyIncome!==undefined) set('loanNetIncome',i.monthlyIncome);
+    const methodButton=document.querySelector(`.seg-btn[data-method="${i.method}"]`); if(methodButton) methodButton.click();
+    const loanTab=document.querySelector('.tab-btn[data-view="loan-view"]'); if(loanTab) loanTab.click();
+  }
+  function openPanel(){panel.classList.add('open');launcher.setAttribute('aria-expanded','true');input.focus()}
+  function closePanel(){panel.classList.remove('open');launcher.setAttribute('aria-expanded','false')}
+  launcher.addEventListener('click',openPanel); close.addEventListener('click',closePanel);
+  document.querySelectorAll('.qik-ai-suggestions button').forEach(b=>b.addEventListener('click',()=>{input.value=b.dataset.prompt;input.focus()}));
+  form.addEventListener('submit', async (event)=>{
+    event.preventDefault(); if(busy)return;
+    const message=input.value.trim(); if(!message)return;
+    history.push({role:'user',content:message}); addMessage('user',message); input.value=''; busy=true;send.disabled=true;send.textContent='…';
+    const pending=document.createElement('div');pending.className='qik-ai-msg assistant';pending.textContent='Working out the loan…';messagesEl.appendChild(pending);messagesEl.scrollTop=messagesEl.scrollHeight;
+    try {
+      const response=await fetch('/api/chat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({messages:history.slice(-10)})});
+      const data=await response.json(); if(!response.ok) throw new Error(data.error||'The AI service could not complete your request.');
+      pending.remove(); const reply=String(data.reply||'I could not produce a response.'); history.push({role:'assistant',content:reply}); addMessage('assistant',reply); if(data.calculation)addCalculation(data.calculation);
+    } catch(err){pending.remove();addMessage('assistant',err.message||'Something went wrong. Please try again.',true);history.pop();}
+    finally{busy=false;send.disabled=false;send.textContent='Send';input.focus()}
+  });
+  input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();form.requestSubmit()}});
+})();
+</script>
+
 </body>
 </html>
+

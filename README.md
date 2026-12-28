@@ -1,20 +1,18 @@
-# Simple Web Calculator
+# Qikcalculator
 
-A responsive calculator built with HTML, CSS, and JavaScript.
+Qikcalculator is a browser-based financial calculator with Salary, Standard Calculator, CASA, Term Deposit, Credit Card, Loan, and Date/Hours sections. The production site is served as Cloudflare Worker static assets from `public/`.
 
-## Features
+## AI loan assistant
 
-- Addition, subtraction, multiplication, and division
-- Decimal values, percentages, and sign changes
-- Keyboard support
-- Responsive design
+The first AI feature is a loan assistant. It uses the OpenAI Responses API with function calling: the model interprets natural-language questions, while `worker.js` validates inputs and calculates repayment figures deterministically. The browser never receives the OpenAI API key. See [AI-SETUP.md](./AI-SETUP.md) for deployment and setup instructions.
 
-## Run
+## Local development
 
-Open `index.html` in a browser, or use a local server:
+1. Install Node.js (LTS).
+2. Run `npm install`.
+3. Copy `.dev.vars.example` to `.dev.vars` and add your own OpenAI API key to the local file. Never commit `.dev.vars`.
+4. Run `npm run dev`.
 
-```bash
-python3 -m http.server 8000
-```
+## Deploy
 
-Then visit `http://localhost:8000`.
+Set the production secret with `npx wrangler secret put OPENAI_API_KEY`, then run `npm run deploy`. Check the existing Cloudflare Worker configuration before deploying over a live service.
