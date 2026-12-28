@@ -25,6 +25,13 @@ function json(data, status = 200) {
   return new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
 }
 
+async function parseJsonSafe(res) {
+  const raw = await res.text();
+  if (!raw) return {};
+  try { return JSON.parse(raw); }
+  catch { return { error: { message: `Upstream returned non-JSON (${res.status}).` } }; }
+}
+
 function calculateLoan(args) {
   const { currency, principal, apr, term_months: termMonths, method, monthly_income: monthlyIncome } = args;
   if (!LOAN_TOOL.parameters.properties.currency.enum.includes(currency)) throw new Error("Unsupported currency.");
@@ -92,6 +99,14 @@ function getOutputText(response) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === "/api/health") {
+      return json({
+        ok: true,
+        hasAssets: Boolean(env && env.ASSETS),
+        hasApiKey: Boolean(env && env.OPENAI_API_KEY),
+        model: (env && env.OPENAI_MODEL) || "gpt-5-mini"
+      });
+    }
     if (url.pathname === "/api/chat") {
       if (request.method !== "POST") return json({ error: "Method not allowed." }, 405);
       const origin = request.headers.get("Origin");
@@ -112,7 +127,7 @@ export default {
         const headers = { "authorization": `Bearer ${env.OPENAI_API_KEY}`, "content-type": "application/json" };
         const model = env.OPENAI_MODEL || "gpt-5-mini";
         const firstRes = await fetch(apiUrl, { method: "POST", headers, body: JSON.stringify({ model, instructions: SYSTEM_INSTRUCTIONS, input: messages, tools: [LOAN_TOOL], tool_choice: "auto", parallel_tool_calls: false, store: false }) });
-        const first = await firstRes.json();
+        const first = await parseJsonSafe(firstRes);
         if (!firstRes.ok) return json({ error: first.error?.message || "The AI provider returned an error." }, 502);
         const calls = (first.output || []).filter(item => item.type === "function_call");
         if (!calls.length) return json({ reply: getOutputText(first) || "Could you rephrase your loan question?", calculation: null });
@@ -123,12 +138,18 @@ export default {
         try { calculation = calculateLoan(args); } catch (err) { return json({ error: err.message }, 400); }
         const toolOutput = { type: "function_call_output", call_id: calls[0].call_id, output: JSON.stringify(calculation) };
         const secondRes = await fetch(apiUrl, { method: "POST", headers, body: JSON.stringify({ model, instructions: SYSTEM_INSTRUCTIONS, input: [...messages, ...(first.output || []), toolOutput], tools: [LOAN_TOOL], tool_choice: "none", store: false }) });
-        const second = await secondRes.json();
+        const second = await parseJsonSafe(secondRes);
         if (!secondRes.ok) return json({ error: second.error?.message || "The AI could not explain the verified calculation." }, 502);
         return json({ reply: getOutputText(second) || "The calculation is complete. See the verified figures below.", calculation });
       } catch (error) {
         return json({ error: "The AI service could not be reached. Please try again shortly." }, 502);
       }
+    }
+    if (!env || !env.ASSETS || typeof env.ASSETS.fetch !== "function") {
+      return new Response("Static assets binding (ASSETS) is not configured in Cloudflare.", {
+        status: 500,
+        headers: { "content-type": "text/plain; charset=utf-8" }
+      });
     }
     return env.ASSETS.fetch(request);
   }
