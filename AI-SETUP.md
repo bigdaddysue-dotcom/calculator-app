@@ -1,6 +1,6 @@
 # Qikcalculator AI — first phase (Loan assistant)
 
-This adds a floating AI chat assistant. The assistant uses the OpenAI Responses API function-calling flow. The model interprets the question; the Cloudflare Worker validates the inputs and calculates the loan figures in deterministic JavaScript. The OpenAI API key stays in a Cloudflare Worker secret and is never sent to the browser.
+This adds a floating AI chat assistant. The assistant uses the OpenAI Responses API function-calling flow. The model interprets the question; the Cloudflare Worker validates the inputs and calculates the loan figures in deterministic JavaScript. The OpenAI API key stays in a Cloudflare Worker secret and is never sent to the browser..
 
 ## What is included
 
